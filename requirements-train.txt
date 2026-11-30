@@ -1,0 +1,7 @@
+# Full ML / Fine-tuning dependencies (for local/GPU training)
+-r requirements.txt
+torch>=2.0.0
+transformers>=4.35.0
+datasets>=2.14.0
+sentencepiece>=0.1.99
+accelerate>=0.24.0

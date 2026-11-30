@@ -1,0 +1,489 @@
+"""
+Rule-Based ISL Gloss-to-English Translator  —  v2
+==================================================
+Handles:
+  - Proper ISL SOV gloss sequences  (I SCHOOL GO)
+  - English-mixed input             (I DID NOT ATE / I NOT EAT)
+  - Tense: YESTERDAY / TODAY / TOMORROW / DID / WILL
+  - Negation: NEG or NOT
+  - WH-questions: WHERE / WHAT / WHO / WHEN / HOW
+  - Stative sentences: SHE HAPPY / HE DOCTOR
+  - Subject–verb agreement & conjugation
+  - Article & preposition insertion
+"""
+
+# ---------------------------------------------------------------------------
+# Vocabulary tables
+# ---------------------------------------------------------------------------
+
+# Base verb → {subject: present-tense conjugation}
+VERB_CONJUGATIONS = {
+    "GO":        {"I":"go",     "HE":"goes",    "SHE":"goes",    "YOU":"go",    "WE":"go",    "THEY":"go",    "IT":"goes",   "DEFAULT":"go"},
+    "EAT":       {"I":"eat",    "HE":"eats",    "SHE":"eats",    "YOU":"eat",   "WE":"eat",   "THEY":"eat",   "IT":"eats",   "DEFAULT":"eat"},
+    "READ":      {"I":"read",   "HE":"reads",   "SHE":"reads",   "YOU":"read",  "WE":"read",  "THEY":"read",  "IT":"reads",  "DEFAULT":"read"},
+    "DRINK":     {"I":"drink",  "HE":"drinks",  "SHE":"drinks",  "YOU":"drink", "WE":"drink", "THEY":"drink", "IT":"drinks", "DEFAULT":"drink"},
+    "PLAY":      {"I":"play",   "HE":"plays",   "SHE":"plays",   "YOU":"play",  "WE":"play",  "THEY":"play",  "IT":"plays",  "DEFAULT":"play"},
+    "RUN":       {"I":"run",    "HE":"runs",    "SHE":"runs",    "YOU":"run",   "WE":"run",   "THEY":"run",   "IT":"runs",   "DEFAULT":"run"},
+    "SING":      {"I":"sing",   "HE":"sings",   "SHE":"sings",   "YOU":"sing",  "WE":"sing",  "THEY":"sing",  "IT":"sings",  "DEFAULT":"sing"},
+    "DANCE":     {"I":"dance",  "HE":"dances",  "SHE":"dances",  "YOU":"dance", "WE":"dance", "THEY":"dance", "IT":"dances", "DEFAULT":"dance"},
+    "HELP":      {"I":"help",   "HE":"helps",   "SHE":"helps",   "YOU":"help",  "WE":"help",  "THEY":"help",  "IT":"helps",  "DEFAULT":"help"},
+    "LEARN":     {"I":"learn",  "HE":"learns",  "SHE":"learns",  "YOU":"learn", "WE":"learn", "THEY":"learn", "IT":"learns", "DEFAULT":"learn"},
+    "TEACH":     {"I":"teach",  "HE":"teaches", "SHE":"teaches", "YOU":"teach", "WE":"teach", "THEY":"teach", "IT":"teaches","DEFAULT":"teach"},
+    "SLEEP":     {"I":"sleep",  "HE":"sleeps",  "SHE":"sleeps",  "YOU":"sleep", "WE":"sleep", "THEY":"sleep", "IT":"sleeps", "DEFAULT":"sleep"},
+    "WORK":      {"I":"work",   "HE":"works",   "SHE":"works",   "YOU":"work",  "WE":"work",  "THEY":"work",  "IT":"works",  "DEFAULT":"work"},
+    "COME":      {"I":"come",   "HE":"comes",   "SHE":"comes",   "YOU":"come",  "WE":"come",  "THEY":"come",  "IT":"comes",  "DEFAULT":"come"},
+    "WALK":      {"I":"walk",   "HE":"walks",   "SHE":"walks",   "YOU":"walk",  "WE":"walk",  "THEY":"walk",  "IT":"walks",  "DEFAULT":"walk"},
+    "STUDY":     {"I":"study",  "HE":"studies", "SHE":"studies", "YOU":"study", "WE":"study", "THEY":"study", "IT":"studies","DEFAULT":"study"},
+    "LOVE":      {"I":"love",   "HE":"loves",   "SHE":"loves",   "YOU":"love",  "WE":"love",  "THEY":"love",  "IT":"loves",  "DEFAULT":"love"},
+    "LIKE":      {"I":"like",   "HE":"likes",   "SHE":"likes",   "YOU":"like",  "WE":"like",  "THEY":"like",  "IT":"likes",  "DEFAULT":"like"},
+    "KNOW":      {"I":"know",   "HE":"knows",   "SHE":"knows",   "YOU":"know",  "WE":"know",  "THEY":"know",  "IT":"knows",  "DEFAULT":"know"},
+    "UNDERSTAND":{"I":"understand","HE":"understands","SHE":"understands","YOU":"understand","WE":"understand","THEY":"understand","IT":"understands","DEFAULT":"understand"},
+    "LISTEN":    {"I":"listen", "HE":"listens", "SHE":"listens", "YOU":"listen","WE":"listen","THEY":"listen","IT":"listens","DEFAULT":"listen"},
+    "WRITE":     {"I":"write",  "HE":"writes",  "SHE":"writes",  "YOU":"write", "WE":"write", "THEY":"write", "IT":"writes", "DEFAULT":"write"},
+    "DRAW":      {"I":"draw",   "HE":"draws",   "SHE":"draws",   "YOU":"draw",  "WE":"draw",  "THEY":"draw",  "IT":"draws",  "DEFAULT":"draw"},
+    "COUNT":     {"I":"count",  "HE":"counts",  "SHE":"counts",  "YOU":"count", "WE":"count", "THEY":"count", "IT":"counts", "DEFAULT":"count"},
+    "PASS":      {"I":"pass",   "HE":"passes",  "SHE":"passes",  "YOU":"pass",  "WE":"pass",  "THEY":"pass",  "IT":"passes", "DEFAULT":"pass"},
+    "WIN":       {"I":"win",    "HE":"wins",    "SHE":"wins",    "YOU":"win",   "WE":"win",   "THEY":"win",   "IT":"wins",   "DEFAULT":"win"},
+    "ASK":       {"I":"ask",    "HE":"asks",    "SHE":"asks",    "YOU":"ask",   "WE":"ask",   "THEY":"ask",   "IT":"asks",   "DEFAULT":"ask"},
+    "USE":       {"I":"use",    "HE":"uses",    "SHE":"uses",    "YOU":"use",   "WE":"use",   "THEY":"use",   "IT":"uses",   "DEFAULT":"use"},
+    "CARRY":     {"I":"carry",  "HE":"carries", "SHE":"carries", "YOU":"carry", "WE":"carry", "THEY":"carry", "IT":"carries","DEFAULT":"carry"},
+    "MAKE":      {"I":"make",   "HE":"makes",   "SHE":"makes",   "YOU":"make",  "WE":"make",  "THEY":"make",  "IT":"makes",  "DEFAULT":"make"},
+    "COOK":      {"I":"cook",   "HE":"cooks",   "SHE":"cooks",   "YOU":"cook",  "WE":"cook",  "THEY":"cook",  "IT":"cooks",  "DEFAULT":"cook"},
+    "WATCH":     {"I":"watch",  "HE":"watches", "SHE":"watches", "YOU":"watch", "WE":"watch", "THEY":"watch", "IT":"watches","DEFAULT":"watch"},
+    "HAVE":      {"I":"have",   "HE":"has",     "SHE":"has",     "YOU":"have",  "WE":"have",  "THEY":"have",  "IT":"has",    "DEFAULT":"have"},
+    "MEET":      {"I":"meet",   "HE":"meets",   "SHE":"meets",   "YOU":"meet",  "WE":"meet",  "THEY":"meet",  "IT":"meets",  "DEFAULT":"meet"},
+    "SEE":       {"I":"see",    "HE":"sees",    "SHE":"sees",    "YOU":"see",   "WE":"see",   "THEY":"see",   "IT":"sees",   "DEFAULT":"see"},
+    "GIVE":      {"I":"give",   "HE":"gives",   "SHE":"gives",   "YOU":"give",  "WE":"give",  "THEY":"give",  "IT":"gives",  "DEFAULT":"give"},
+    "DO":        {"I":"do",     "HE":"does",    "SHE":"does",    "YOU":"do",    "WE":"do",    "THEY":"do",    "IT":"does",   "DEFAULT":"do"},
+    "TAKE":      {"I":"take",   "HE":"takes",   "SHE":"takes",   "YOU":"take",  "WE":"take",  "THEY":"take",  "IT":"takes",  "DEFAULT":"take"},
+    "BRING":     {"I":"bring",  "HE":"brings",  "SHE":"brings",  "YOU":"bring", "WE":"bring", "THEY":"bring", "IT":"brings", "DEFAULT":"bring"},
+    "BUY":       {"I":"buy",    "HE":"buys",    "SHE":"buys",    "YOU":"buy",   "WE":"buy",   "THEY":"buy",   "IT":"buys",   "DEFAULT":"buy"},
+    "OPEN":      {"I":"open",   "HE":"opens",   "SHE":"opens",   "YOU":"open",  "WE":"open",  "THEY":"open",  "IT":"opens",  "DEFAULT":"open"},
+    "CLOSE":     {"I":"close",  "HE":"closes",  "SHE":"closes",  "YOU":"close", "WE":"close", "THEY":"close", "IT":"closes", "DEFAULT":"close"},
+    "SPEAK":     {"I":"speak",  "HE":"speaks",  "SHE":"speaks",  "YOU":"speak", "WE":"speak", "THEY":"speak", "IT":"speaks", "DEFAULT":"speak"},
+    "TALK":      {"I":"talk",   "HE":"talks",   "SHE":"talks",   "YOU":"talk",  "WE":"talk",  "THEY":"talk",  "IT":"talks",  "DEFAULT":"talk"},
+    "THINK":     {"I":"think",  "HE":"thinks",  "SHE":"thinks",  "YOU":"think", "WE":"think", "THEY":"think", "IT":"thinks", "DEFAULT":"think"},
+    "WANT":      {"I":"want",   "HE":"wants",   "SHE":"wants",   "YOU":"want",  "WE":"want",  "THEY":"want",  "IT":"wants",  "DEFAULT":"want"},
+    "NEED":      {"I":"need",   "HE":"needs",   "SHE":"needs",   "YOU":"need",  "WE":"need",  "THEY":"need",  "IT":"needs",  "DEFAULT":"need"},
+    "WAIT":      {"I":"wait",   "HE":"waits",   "SHE":"waits",   "YOU":"wait",  "WE":"wait",  "THEY":"wait",  "IT":"waits",  "DEFAULT":"wait"},
+    "SHOW":      {"I":"show",   "HE":"shows",   "SHE":"shows",   "YOU":"show",  "WE":"show",  "THEY":"show",  "IT":"shows",  "DEFAULT":"show"},
+    "CALL":      {"I":"call",   "HE":"calls",   "SHE":"calls",   "YOU":"call",  "WE":"call",  "THEY":"call",  "IT":"calls",  "DEFAULT":"call"},
+    "LIVE":      {"I":"live",   "HE":"lives",   "SHE":"lives",   "YOU":"live",  "WE":"live",  "THEY":"live",  "IT":"lives",  "DEFAULT":"live"},
+    "STAY":      {"I":"stay",   "HE":"stays",   "SHE":"stays",   "YOU":"stay",  "WE":"stay",  "THEY":"stay",  "IT":"stays",  "DEFAULT":"stay"},
+    "DREAM":     {"I":"dream",  "HE":"dreams",  "SHE":"dreams",  "YOU":"dream", "WE":"dream", "THEY":"dream", "IT":"dreams", "DEFAULT":"dream"},
+    "RAIN":      {"I":"rain",   "HE":"rains",   "SHE":"rains",   "YOU":"rain",  "WE":"rain",  "THEY":"rain",  "IT":"rains",  "DEFAULT":"rain"},
+}
+
+# Past tense: verb base → past form
+PAST_TENSE = {
+    "GO":"went",   "EAT":"ate",     "READ":"read",    "DRINK":"drank",
+    "PLAY":"played","RUN":"ran",    "SING":"sang",    "DANCE":"danced",
+    "HELP":"helped","LEARN":"learned","TEACH":"taught","SLEEP":"slept",
+    "WORK":"worked","COME":"came",  "WALK":"walked",  "STUDY":"studied",
+    "LOVE":"loved", "LIKE":"liked", "KNOW":"knew",    "UNDERSTAND":"understood",
+    "LISTEN":"listened","WRITE":"wrote","DRAW":"drew", "COUNT":"counted",
+    "PASS":"passed","WIN":"won",    "ASK":"asked",    "USE":"used",
+    "CARRY":"carried","MAKE":"made","COOK":"cooked",  "WATCH":"watched",
+    "HAVE":"had",  "MEET":"met",    "SEE":"saw",      "GIVE":"gave",
+    "DO":"did",    "TAKE":"took",   "BRING":"brought","BUY":"bought",
+    "OPEN":"opened","CLOSE":"closed","SPEAK":"spoke", "TALK":"talked",
+    "THINK":"thought","WANT":"wanted","NEED":"needed","WAIT":"waited",
+    "SHOW":"showed","CALL":"called","LIVE":"lived",   "STAY":"stayed",
+    "DREAM":"dreamed","RAIN":"rained",
+}
+
+# REVERSE past-tense map: inflected form → base verb
+# e.g. "WENT" → "GO", "ATE" → "EAT"
+PAST_TO_BASE = {v.upper(): k for k, v in PAST_TENSE.items()}
+# add irregular edge cases
+PAST_TO_BASE.update({
+    "GONE":"GO", "EATEN":"EAT", "DRUNK":"DRINK",
+    "SUNG":"SING", "RAN":"RUN",
+})
+
+# Auxiliary / helper words to strip during normalization
+# These carry no content in ISL-to-English glossing
+STRIP_AUXILIARIES = {
+    "AM","IS","ARE","WAS","WERE",
+    "DO","DOES","DID",
+    "WILL","WOULD","CAN","COULD","SHALL","SHOULD","MAY","MIGHT",
+    "HAVE","HAS","HAD",    # only when used as aux, not "HAVE" gloss verb
+}
+
+# Location nouns → need "to" before them with motion verbs
+LOCATION_NOUNS = {"SCHOOL","HOME","MARKET","PARK","CINEMA","HOSPITAL",
+                  "CHURCH","TEMPLE","MOSQUE","OFFICE","GARDEN","FIELD",
+                  "LIBRARY","ROOM","CLASS","GROUND"}
+
+# Countable nouns → need "a / an"
+COUNTABLE_NOUNS = {
+    "BOOK","BALL","PEN","PENCIL","BAG","FRIEND","TEACHER","DOCTOR",
+    "STUDENT","BROTHER","SISTER","BOY","GIRL","QUESTION","ANSWER",
+    "DREAM","TRIP","DRAWING","GAME","STORY","LETTER","FLOWER","TREE",
+    "CHAIR","TABLE","CAR","BUS","TRAIN","HOUSE","SHOP","EXAM",
+}
+
+# WH-words
+WH_WORDS = {"WHERE","WHAT","WHO","WHEN","WHY","HOW"}
+
+# Temporal markers
+PAST_MARKERS    = {"YESTERDAY","BEFORE","LAST"}
+FUTURE_MARKERS  = {"TOMORROW","LATER","NEXT"}
+PRESENT_MARKERS = {"TODAY","NOW"}
+
+# Subjects
+SUBJECT_MAP = {
+    "I":"I","HE":"he","SHE":"she","YOU":"you",
+    "WE":"we","THEY":"they","IT":"it",
+}
+
+# Adjectives / stative predicates (use BE)
+ADJECTIVES = {
+    "HAPPY","SAD","ANGRY","TIRED","HUNGRY","THIRSTY","SICK","WELL",
+    "TALL","SHORT","BIG","SMALL","FAST","SLOW","GOOD","BAD",
+    "HOT","COLD","WARM","CLEAN","DIRTY","BUSY","FREE","READY",
+    "AFRAID","BORED","EXCITED","SURPRISED","PROUD","SORRY","FINE",
+}
+
+# Identity nouns (use "a/an" with BE)
+IDENTITY_NOUNS = {
+    "DOCTOR","TEACHER","STUDENT","BOY","GIRL","MAN","WOMAN",
+    "CHILD","FRIEND","BROTHER","SISTER","FATHER","MOTHER",
+    "NURSE","ENGINEER","FARMER","DRIVER",
+}
+
+# BE conjugations
+BE_PRESENT = {"I":"am","HE":"is","SHE":"is","YOU":"are","WE":"are","THEY":"are","IT":"is","DEFAULT":"is"}
+BE_PAST    = {"I":"was","HE":"was","SHE":"was","YOU":"were","WE":"were","THEY":"were","IT":"was","DEFAULT":"was"}
+
+# DO auxiliary for negation / questions
+DO_AUX = {"I":"do","HE":"does","SHE":"does","YOU":"do","WE":"do","THEY":"do","IT":"does","DEFAULT":"do"}
+
+# Motion verbs that take "to LOCATION"
+MOTION_VERBS = {"GO","COME","WALK","RUN","TRAVEL","MOVE","FLY","RIDE"}
+
+
+# ---------------------------------------------------------------------------
+# Helper functions
+# ---------------------------------------------------------------------------
+
+def add_article(word: str) -> str:
+    w = word.lower()
+    return ("an " if w[0] in "aeiou" else "a ") + w
+
+
+def render_object(token: str, verb: str = "") -> str:
+    """Return the English form of a gloss object token."""
+    up = token.upper()
+    if up in LOCATION_NOUNS and verb.upper() in MOTION_VERBS:
+        return "to " + token.lower()
+    if up in COUNTABLE_NOUNS:
+        return add_article(token)
+    return token.lower()
+
+
+def render_predicate(token: str) -> str:
+    """Return the English form of a stative predicate token."""
+    up = token.upper()
+    if up in IDENTITY_NOUNS:
+        return add_article(token)
+    if up in ADJECTIVES:
+        return token.lower()
+    return token.lower()
+
+
+def get_be(subject: str, tense: str) -> str:
+    s = subject.upper()
+    return (BE_PAST if tense == "past" else BE_PRESENT).get(s, "is")
+
+
+def get_do(subject: str) -> str:
+    return DO_AUX.get(subject.upper(), "do")
+
+
+def conjugate(verb: str, subject: str, tense: str) -> str:
+    """Return the correct verb form."""
+    up = verb.upper()
+    s  = subject.upper()
+    if tense == "past":
+        return PAST_TENSE.get(up, verb.lower() + "ed")
+    if tense == "future":
+        return VERB_CONJUGATIONS.get(up, {}).get("DEFAULT", verb.lower())
+    return VERB_CONJUGATIONS.get(up, {}).get(s, VERB_CONJUGATIONS.get(up, {}).get("DEFAULT", verb.lower()))
+
+
+# ---------------------------------------------------------------------------
+# Main Translator
+# ---------------------------------------------------------------------------
+
+class RuleBasedTranslator:
+    """Translates ISL gloss sequences to natural English."""
+
+    def translate(self, gloss_input: str) -> dict:
+        raw_tokens = gloss_input.strip().upper().split()
+        tokens = self._normalize(raw_tokens)
+        return self._translate(tokens, original=" ".join(raw_tokens))
+
+    # ------------------------------------------------------------------
+    # Step 0: Input normalization
+    #   - Replace NOT → NEG
+    #   - Map past-tense forms back to base verb  (ATE→EAT, WENT→GO)
+    #   - Strip auxiliary verbs (DID, AM, IS, ARE…) that add no gloss info
+    #   - Keep tense markers / subjects / known glosses intact
+    # ------------------------------------------------------------------
+    def _normalize(self, tokens: list) -> list:
+        out = []
+        skip_next = False
+        for i, t in enumerate(tokens):
+            if skip_next:
+                skip_next = False
+                continue
+
+            # "DID NOT" or "DO NOT" or "DOES NOT" → NEG  (and mark past if DID)
+            if t in {"DID","DO","DOES","DIDN'T","DON'T","DOESN'T"} and \
+               i + 1 < len(tokens) and tokens[i+1] in {"NOT","NEG"}:
+                if t == "DID":
+                    out.append("YESTERDAY_AUX")   # internal past marker
+                out.append("NEG")
+                skip_next = True
+                continue
+
+            # Bare DID used alone → past tense marker
+            if t == "DID":
+                out.append("YESTERDAY_AUX")
+                continue
+
+            # NOT (bare) → NEG
+            if t in {"NOT","NO","NEG","N'T","DONT","DOESN'T","DIDN'T"}:
+                out.append("NEG")
+                continue
+
+            # Strip plain auxiliaries (IS, AM, ARE, DO, DOES, WILL…)
+            # but KEEP "HAVE" if it looks like a content verb (I HAVE BOOK)
+            if t in STRIP_AUXILIARIES:
+                # keep HAVE only when followed by a noun (content use)
+                if t == "HAVE" and i + 1 < len(tokens) and \
+                   tokens[i+1].upper() not in STRIP_AUXILIARIES | {"NOT","NEG"}:
+                    out.append(t)
+                # else drop it silently
+                continue
+
+            # Map inflected past forms → base verb
+            if t in PAST_TO_BASE:
+                out.append(PAST_TO_BASE[t])
+                continue
+
+            out.append(t)
+
+        return out
+
+    # ------------------------------------------------------------------
+    # Step 1-N: Core translation pipeline
+    # ------------------------------------------------------------------
+    def _translate(self, tokens: list, original: str = "") -> dict:
+
+        # ── 1. Extract tense ──────────────────────────────────────────
+        tense = "present"
+        tense_word = None
+        clean = []
+        for t in tokens:
+            if t in PAST_MARKERS or t == "YESTERDAY_AUX":
+                tense = "past"
+                if t != "YESTERDAY_AUX":
+                    tense_word = t.lower()
+            elif t in FUTURE_MARKERS:
+                tense = "future"
+                tense_word = t.lower()
+            elif t in PRESENT_MARKERS:
+                tense = "present"
+                tense_word = t.lower()
+            else:
+                clean.append(t)
+        tokens = clean
+
+        # ── 2. Extract NEG ────────────────────────────────────────────
+        negative = "NEG" in tokens
+        tokens   = [t for t in tokens if t != "NEG"]
+
+        # ── 3. Extract WH-word ────────────────────────────────────────
+        wh_word = None
+        for t in tokens:
+            if t in WH_WORDS:
+                wh_word = t
+                break
+        tokens = [t for t in tokens if t not in WH_WORDS]
+
+        # ── 4. Identify subject ───────────────────────────────────────
+        subject = "DEFAULT"
+        remaining = []
+        for t in tokens:
+            if subject == "DEFAULT" and t in SUBJECT_MAP:
+                subject = t
+            else:
+                remaining.append(t)
+        tokens = remaining
+
+        # ── 5. Identify verb (last recognizable verb in remaining) ────
+        verb = None
+        objects = []
+        for t in reversed(tokens):
+            if t.upper() in VERB_CONJUGATIONS:
+                verb = t
+                idx  = tokens.index(t)
+                objects = tokens[:idx] + tokens[idx+1:]
+                break
+        if verb is None:
+            objects = tokens   # no verb found; treat all as predicate/object
+
+        subject_eng = SUBJECT_MAP.get(subject, subject.lower()) if subject != "DEFAULT" else ""
+
+        # ── 6. Build English sentence ─────────────────────────────────
+        sent_type = "question" if wh_word else ("negative" if negative else "statement")
+
+        if wh_word:
+            sentence = self._build_question(wh_word, subject_eng, verb, objects, tense, subject)
+        elif verb:
+            sentence = self._build_statement(subject_eng, verb, objects, tense, negative, subject)
+        else:
+            # Stative: only use BE if predicates look like adjectives/nouns
+            if objects and all(o.upper() in ADJECTIVES | IDENTITY_NOUNS for o in objects):
+                sentence = self._build_stative(subject_eng, objects, tense, negative, subject)
+            elif objects:
+                # Unknown verb-like words as predicate — do our best
+                pred = " ".join(o.lower() for o in objects)
+                be   = get_be(subject, tense)
+                if negative:
+                    be += " not"
+                sentence = f"{subject_eng} {be} {pred}" if subject_eng else pred
+            else:
+                sentence = subject_eng or "..."
+
+        # ── 7. Append time word ───────────────────────────────────────
+        end_punc = "?" if wh_word else "."
+        sentence  = sentence.rstrip(".?! ")
+        if tense_word:
+            sentence += f" {tense_word}"
+        sentence += end_punc
+
+        # ── 8. Capitalize ─────────────────────────────────────────────
+        sentence = sentence[0].upper() + sentence[1:] if sentence else sentence
+
+        return {
+            "translation":   sentence,
+            "tense":         tense,
+            "sentence_type": sent_type,
+            "model":         "rule-based",
+            "glosses":       original.split() if original else [],
+        }
+
+    # ------------------------------------------------------------------
+    # Sentence builders
+    # ------------------------------------------------------------------
+
+    def _build_statement(self, subject_eng, verb, objects, tense, negative, subject_key):
+        obj_parts = " ".join(render_object(o, verb) for o in objects)
+        obj_str   = (" " + obj_parts) if obj_parts else ""
+
+        if tense == "future":
+            aux      = "will not" if negative else "will"
+            vb       = VERB_CONJUGATIONS.get(verb.upper(), {}).get("DEFAULT", verb.lower())
+            return f"{subject_eng} {aux} {vb}{obj_str}"
+
+        if negative:
+            if tense == "past":
+                return f"{subject_eng} did not {VERB_CONJUGATIONS.get(verb.upper(), {}).get('DEFAULT', verb.lower())}{obj_str}"
+            do = get_do(subject_key)
+            vb = VERB_CONJUGATIONS.get(verb.upper(), {}).get("DEFAULT", verb.lower())
+            return f"{subject_eng} {do} not {vb}{obj_str}"
+
+        vb = conjugate(verb, subject_key, tense)
+        return f"{subject_eng} {vb}{obj_str}"
+
+    def _build_stative(self, subject_eng, predicates, tense, negative, subject_key):
+        be   = get_be(subject_key, tense)
+        be   = be + " not" if negative else be
+        pred = " ".join(render_predicate(p) for p in predicates)
+        return f"{subject_eng} {be} {pred}"
+
+    def _build_question(self, wh_word, subject_eng, verb, objects, tense, subject_key):
+        wh = wh_word.lower()
+
+        # "NAME WHAT" / "AGE WHAT" → "What is your name?"
+        if wh_word == "WHAT":
+            if objects:
+                field = objects[0].lower()
+                if subject_eng:
+                    poss_map = {"i":"my","he":"his","she":"her","you":"your","we":"our","they":"their","it":"its"}
+                    poss = poss_map.get(subject_eng.lower(), subject_eng.lower()+"'s")
+                    return f"what is {poss} {field}"
+                return f"what is {field}"
+            vb = conjugate(verb, subject_key, tense) if verb else "is"
+            return f"what {subject_eng} {vb}"
+
+        # "LIVE WHERE" / "GO WHERE" → "Where do you live?"
+        if wh_word == "WHERE":
+            do_aux = get_do(subject_key)
+            vb     = VERB_CONJUGATIONS.get(verb.upper() if verb else "", {}).get(
+                         "DEFAULT", verb.lower() if verb else "live")
+            if subject_eng:
+                return f"where {do_aux} {subject_eng} {vb}"
+            return f"where {vb}"
+
+        if wh_word == "WHO":
+            vb = conjugate(verb, subject_key, tense) if verb else "is it"
+            return f"who {vb}"
+
+        if wh_word == "WHEN":
+            do_aux = get_do(subject_key)
+            vb     = VERB_CONJUGATIONS.get(verb.upper() if verb else "", {}).get("DEFAULT", verb.lower() if verb else "")
+            return f"when {do_aux} {subject_eng} {vb}"
+
+        if wh_word == "HOW":
+            if objects:
+                return f"how {subject_eng} {objects[0].lower()}"
+            return f"how is {subject_eng}"
+
+        # generic fallback
+        return f"{wh} {subject_eng} {verb.lower() if verb else ''}"
+
+
+# ---------------------------------------------------------------------------
+# CLI demo
+# ---------------------------------------------------------------------------
+if __name__ == "__main__":
+    t = RuleBasedTranslator()
+
+    tests = [
+        # Core ISL glosses
+        "I SCHOOL GO",
+        "YESTERDAY I SCHOOL GO",
+        "TOMORROW I SCHOOL GO",
+        "HE FOOD EAT",
+        "SHE BOOK READ",
+        "YOU LIVE WHERE",
+        "HE SCHOOL GO NEG",
+        "SHE HAPPY",
+        # Mixed / English-influenced input
+        "I DID NOT EAT",
+        "I DID NOT ATE",
+        "I NOT EAT",
+        "HE DOES NOT GO SCHOOL",
+        "SHE IS HAPPY",
+        "I AM TIRED",
+        "YESTERDAY I WENT SCHOOL",
+        "TOMORROW HE WILL PLAY",
+        "I HAVE BOOK",
+        "YOU NAME WHAT",
+        "THEY WIN GAME",
+        "WE DID NOT COME",
+    ]
+
+    print("=" * 65)
+    print("  ISL Gloss-to-English Translator  v2")
+    print("=" * 65)
+    for g in tests:
+        r = t.translate(g)
+        print(f"  Gloss  : {g}")
+        print(f"  English: {r['translation']}")
+        print(f"  [{r['tense']} | {r['sentence_type']}]")
+        print("-" * 65)

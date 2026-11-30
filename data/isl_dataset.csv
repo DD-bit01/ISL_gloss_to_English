@@ -1,0 +1,100 @@
+gloss,english,tense,sentence_type
+I SCHOOL GO,I go to school.,present,statement
+YESTERDAY I SCHOOL GO,I went to school yesterday.,past,statement
+TOMORROW I SCHOOL GO,I will go to school tomorrow.,future,statement
+HE FOOD EAT,He eats food.,present,statement
+SHE BOOK READ,She reads a book.,present,statement
+YOU LIVE WHERE,Where do you live?,present,question
+HE SCHOOL GO NEG,He does not go to school.,present,negative
+I WATER DRINK,I drink water.,present,statement
+SHE HAPPY,She is happy.,present,statement
+HE TALL,He is tall.,present,statement
+I NAME WHAT,What is my name?,present,question
+YOU NAME WHAT,What is your name?,present,question
+YESTERDAY SHE MARKET GO,She went to the market yesterday.,past,statement
+TOMORROW HE PLAY,He will play tomorrow.,future,statement
+I FOOD EAT NEG,I do not eat food.,present,negative
+SHE SCHOOL GO NEG,She does not go to school.,present,negative
+TODAY I WORK,I work today.,present,statement
+YESTERDAY HE SLEEP,He slept yesterday.,past,statement
+TOMORROW WE PLAY,We will play tomorrow.,future,statement
+I BOOK READ,I read a book.,present,statement
+HE WATER DRINK NEG,He does not drink water.,present,negative
+SHE HAPPY YESTERDAY,She was happy yesterday.,past,statement
+I TIRED,I am tired.,present,statement
+YOU HUNGRY,Are you hungry?,present,question
+HE RUN,He runs.,present,statement
+SHE DANCE,She dances.,present,statement
+I SING,I sing.,present,statement
+WE SCHOOL GO,We go to school.,present,statement
+THEY PLAY,They play.,present,statement
+I BROTHER HAVE,I have a brother.,present,statement
+SHE SISTER HAVE NEG,She does not have a sister.,present,negative
+YOU SCHOOL GO YESTERDAY,Did you go to school yesterday?,past,question
+TOMORROW YOU COME,Will you come tomorrow?,future,question
+I HOME GO,I go home.,present,statement
+HE FRUIT EAT,He eats fruit.,present,statement
+SHE MILK DRINK,She drinks milk.,present,statement
+I TEACHER MEET,I meet the teacher.,present,statement
+HE FRIEND HELP,He helps a friend.,present,statement
+SHE EXAM PASS,She passes the exam.,present,statement
+I HOMEWORK DO,I do homework.,present,statement
+YESTERDAY HE EXAM PASS,He passed the exam yesterday.,past,statement
+TOMORROW SHE EXAM GIVE,She will take the exam tomorrow.,future,statement
+YOU TEACHER,Are you a teacher?,present,question
+HE DOCTOR,He is a doctor.,present,statement
+SHE STUDENT,She is a student.,present,statement
+I BOY,I am a boy.,present,statement
+YOU GIRL,You are a girl.,present,statement
+WE FRIENDS,We are friends.,present,statement
+THEY HAPPY,They are happy.,present,statement
+I NAME RAJU,My name is Raju.,present,statement
+SHE NAME PRIYA,Her name is Priya.,present,statement
+HE NAME AMIT,His name is Amit.,present,statement
+I AGE TEN,I am ten years old.,present,statement
+YOU AGE WHAT,How old are you?,present,question
+I HUNGRY,I am hungry.,present,statement
+SHE THIRSTY,She is thirsty.,present,statement
+HE SICK,He is sick.,present,statement
+I SICK NEG,I am not sick.,present,negative
+YOU HAPPY,You are happy.,present,statement
+WE LEARN,We learn.,present,statement
+THEY RUN,They run.,present,statement
+I PENCIL USE,I use a pencil.,present,statement
+SHE PEN USE,She uses a pen.,present,statement
+HE BALL PLAY,He plays with a ball.,present,statement
+I MOTHER LOVE,I love my mother.,present,statement
+SHE FATHER HELP,She helps her father.,present,statement
+HE SISTER TEACH,He teaches his sister.,present,statement
+I BOOK CARRY,I carry a book.,present,statement
+YESTERDAY WE PARK GO,We went to the park yesterday.,past,statement
+TOMORROW THEY CINEMA GO,They will go to the cinema tomorrow.,future,statement
+YOU MUSIC LIKE,Do you like music?,present,question
+HE CRICKET PLAY,He plays cricket.,present,statement
+SHE DRAWING MAKE,She makes a drawing.,present,statement
+I TV WATCH,I watch TV.,present,statement
+WE LUNCH EAT,We eat lunch.,present,statement
+THEY DINNER COOK,They cook dinner.,present,statement
+I MORNING WALK,I walk in the morning.,present,statement
+SHE EVENING DANCE,She dances in the evening.,present,statement
+HE NIGHT STUDY,He studies at night.,present,statement
+YESTERDAY I RAIN SEE,I saw rain yesterday.,past,statement
+TOMORROW IT RAIN,It will rain tomorrow.,future,statement
+I HELP YOU,I help you.,present,statement
+YOU HELP ME,You help me.,present,statement
+HE UNDERSTAND,He understands.,present,statement
+SHE LEARN FAST,She learns fast.,present,statement
+I SCHOOL LOVE,I love school.,present,statement
+WE TOGETHER PLAY,We play together.,present,statement
+THEY GAME WIN,They win the game.,present,statement
+I ANSWER KNOW,I know the answer.,present,statement
+HE ANSWER KNOW NEG,He does not know the answer.,present,negative
+SHE QUESTION ASK,She asks a question.,present,statement
+I TEACHER LISTEN,I listen to the teacher.,present,statement
+YOU READ,Do you read?,present,question
+HE WRITE,He writes.,present,statement
+SHE DRAW,She draws.,present,statement
+I COUNT,I count.,present,statement
+WE SING TOGETHER,We sing together.,present,statement
+YESTERDAY I DREAM SEE,I saw a dream yesterday.,past,statement
+TOMORROW I TRIP GO,I will go on a trip tomorrow.,future,statement

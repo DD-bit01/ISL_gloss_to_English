@@ -1,0 +1,6 @@
+# UI & App (lightweight for Streamlit Community Cloud)
+streamlit>=1.28.0
+pandas>=2.0.0
+numpy>=1.24.0
+sacrebleu>=2.3.1
+nltk>=3.8.1
