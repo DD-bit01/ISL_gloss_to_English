@@ -259,12 +259,16 @@ class RuleBasedTranslator:
                 continue
 
             # Strip plain auxiliaries (IS, AM, ARE, DO, DOES, WILL…)
-            # but KEEP "HAVE" if it looks like a content verb (I HAVE BOOK)
+            # but KEEP "HAVE" or "DO" when used as a content verb (e.g. I HAVE BOOK, I DO THAT)
             if t in STRIP_AUXILIARIES:
-                # keep HAVE only when followed by a noun (content use)
-                if t == "HAVE" and i + 1 < len(tokens) and \
-                   tokens[i+1].upper() not in STRIP_AUXILIARIES | {"NOT","NEG"}:
+                next_tok = tokens[i+1].upper() if i + 1 < len(tokens) else ""
+                if t == "HAVE" and next_tok and next_tok not in (STRIP_AUXILIARIES | {"NOT", "NEG"}):
                     out.append(t)
+                elif t in {"DO", "DOES"} and next_tok in {"THAT", "THIS", "IT", "HOMEWORK", "WORK", "SOMETHING", "NOTHING"}:
+                    out.append("DO")
+                elif t == "DID" and next_tok in {"THAT", "THIS", "IT", "HOMEWORK", "WORK", "SOMETHING", "NOTHING"}:
+                    out.append("YESTERDAY_AUX")
+                    out.append("DO")
                 # else drop it silently
                 continue
 
