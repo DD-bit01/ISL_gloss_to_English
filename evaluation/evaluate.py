@@ -26,8 +26,6 @@ from src.rule_based_translator import RuleBasedTranslator
 def compute_bleu(references: list[str], hypotheses: list[str]) -> float:
     try:
         from nltk.translate.bleu_score import corpus_bleu, SmoothingFunction
-        import nltk
-        nltk.download("punkt", quiet=True)
         refs = [[ref.lower().split()] for ref in references]
         hyps = [hyp.lower().split() for hyp in hypotheses]
         smooth = SmoothingFunction().method1
