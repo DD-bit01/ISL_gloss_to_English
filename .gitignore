@@ -8,6 +8,7 @@ venv/
 .venv/
 models/mt5_isl/
 models/flan_t5_isl/
+pretrained_mt5_small/
 .DS_Store
 Thumbs.db
 evaluation/results.json

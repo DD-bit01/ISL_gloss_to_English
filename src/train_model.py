@@ -45,11 +45,11 @@ MODEL_CONFIG = {
 def train(model_key: str, epochs: int = 20, batch_size: int = 8, lr: float = 5e-4):
     try:
         import torch
+        from torch.utils.data import Dataset as TorchDataset
         from transformers import (
             AutoTokenizer, AutoModelForSeq2SeqLM,
             DataCollatorForSeq2Seq, Seq2SeqTrainer, Seq2SeqTrainingArguments,
         )
-        from datasets import Dataset
     except ImportError as e:
         print(f"[ERROR] Missing dependency: {e}")
         print("Run:  pip install torch transformers datasets sentencepiece")
@@ -71,59 +71,90 @@ def train(model_key: str, epochs: int = 20, batch_size: int = 8, lr: float = 5e-
     train_data = prepare_for_model(train_raw, cfg["prefix"])
     val_data   = prepare_for_model(val_raw,   cfg["prefix"])
 
-    tokenizer = AutoTokenizer.from_pretrained(cfg["model_name"])
-    model     = AutoModelForSeq2SeqLM.from_pretrained(cfg["model_name"])
+    if model_key == "mt5":
+        local_mt5 = os.path.join(base_dir, "pretrained_mt5_small")
+        model_source = local_mt5 if os.path.isdir(local_mt5) else cfg["model_name"]
+    else:
+        model_source = cfg["model_name"]
 
-    def tokenize_fn(examples):
-        model_inputs = tokenizer(
-            examples["input_text"],
-            max_length=cfg["max_input_length"],
-            truncation=True,
-            padding="max_length",
-        )
-        with tokenizer.as_target_tokenizer():
-            labels = tokenizer(
-                examples["target_text"],
+    tokenizer = AutoTokenizer.from_pretrained(model_source)
+    model     = AutoModelForSeq2SeqLM.from_pretrained(model_source)
+
+    class ISLSeq2SeqDataset(TorchDataset):
+        def __init__(self, items):
+            texts = [x["input_text"] for x in items]
+            targets = [x["target_text"] for x in items]
+            enc = tokenizer(
+                texts,
+                max_length=cfg["max_input_length"],
+                truncation=True,
+                padding="max_length",
+            )
+            lbl = tokenizer(
+                text_target=targets,
                 max_length=cfg["max_target_length"],
                 truncation=True,
                 padding="max_length",
             )
-        model_inputs["labels"] = labels["input_ids"]
-        return model_inputs
+            pad_id = tokenizer.pad_token_id
+            self.input_ids = enc["input_ids"]
+            self.attention_mask = enc["attention_mask"]
+            self.labels = [
+                [(tok if tok != pad_id else -100) for tok in seq]
+                for seq in lbl["input_ids"]
+            ]
 
-    train_dataset = Dataset.from_list(train_data).map(tokenize_fn, batched=True)
-    val_dataset   = Dataset.from_list(val_data).map(tokenize_fn, batched=True)
+        def __len__(self):
+            return len(self.input_ids)
+
+        def __getitem__(self, idx):
+            return {
+                "input_ids": self.input_ids[idx],
+                "attention_mask": self.attention_mask[idx],
+                "labels": self.labels[idx],
+            }
+
+    train_dataset = ISLSeq2SeqDataset(train_data)
+    val_dataset   = ISLSeq2SeqDataset(val_data)
 
     output_dir = os.path.join(base_dir, cfg["output_dir"])
     os.makedirs(output_dir, exist_ok=True)
 
-    training_args = Seq2SeqTrainingArguments(
-        output_dir=output_dir,
-        num_train_epochs=epochs,
-        per_device_train_batch_size=batch_size,
-        per_device_eval_batch_size=batch_size,
-        learning_rate=lr,
-        warmup_steps=10,
-        weight_decay=0.01,
-        logging_dir=os.path.join(output_dir, "logs"),
-        logging_steps=5,
-        evaluation_strategy="epoch",
-        save_strategy="epoch",
-        load_best_model_at_end=True,
-        predict_with_generate=True,
-        fp16=torch.cuda.is_available(),
-        report_to="none",
-    )
+    import inspect
+    arg_params = inspect.signature(Seq2SeqTrainingArguments.__init__).parameters
+    eval_key = "eval_strategy" if "eval_strategy" in arg_params else "evaluation_strategy"
 
-    data_collator = DataCollatorForSeq2Seq(tokenizer, model=model)
+    training_kwargs = {
+        "output_dir": output_dir,
+        "num_train_epochs": epochs,
+        "per_device_train_batch_size": batch_size,
+        "per_device_eval_batch_size": batch_size,
+        "learning_rate": lr,
+        "warmup_steps": 10,
+        "weight_decay": 0.01,
+        "logging_steps": 5,
+        eval_key: "epoch",
+        "save_strategy": "epoch",
+        "save_total_limit": 1,
+        "load_best_model_at_end": True,
+        "predict_with_generate": True,
+        "fp16": torch.cuda.is_available(),
+        "report_to": "none",
+    }
+    training_args = Seq2SeqTrainingArguments(**training_kwargs)
+
+    data_collator = DataCollatorForSeq2Seq(tokenizer, model=model, label_pad_token_id=-100)
+
+    trainer_params = inspect.signature(Seq2SeqTrainer.__init__).parameters
+    tok_key = "processing_class" if "processing_class" in trainer_params else "tokenizer"
 
     trainer = Seq2SeqTrainer(
         model=model,
         args=training_args,
         train_dataset=train_dataset,
         eval_dataset=val_dataset,
-        tokenizer=tokenizer,
         data_collator=data_collator,
+        **{tok_key: tokenizer},
     )
 
     start = time.time()
