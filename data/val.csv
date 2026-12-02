@@ -1,15 +1,39 @@
 gloss,english,tense,sentence_type
-I SCHOOL GO,I go to school.,present,statement
-I COUNT,I count.,present,statement
-I SICK NEG,I am not sick.,present,negative
+WE LUNCH EAT,We eat lunch.,present,statement
+YOU HAPPY,You are happy.,present,statement
+YESTERDAY I PLAY,I played yesterday.,past,statement
+TOMORROW HE WRITE,He will write tomorrow.,future,statement
+YESTERDAY HE SLEEP,He slept yesterday.,past,statement
+I SLEEP,I sleep.,present,statement
+I NAME RAJU,My name is Raju.,present,statement
+HE FOOD EAT NEG,He does not eat food.,present,negative
 YOU READ,Do you read?,present,question
-YOU AGE WHAT,How old are you?,present,question
+TOMORROW I PARK GO,I will go to the park tomorrow.,future,statement
+HE MARKET GO,He goes to the market.,present,statement
+THEY DINNER COOK,They cook dinner.,present,statement
+YESTERDAY HE SCHOOL GO NEG,He did not go to school yesterday.,past,negative
+HE WATER DRINK NEG,He does not drink water.,present,negative
+WE SING TOGETHER,We sing together.,present,statement
+YOU SCHOOL GO YESTERDAY,Did you go to school yesterday?,past,question
+TOMORROW SHE SCHOOL GO,She will go to school tomorrow.,future,statement
+TOMORROW WE WATER DRINK,We will drink water tomorrow.,future,statement
+I WORK,I work.,present,statement
+YOU NAME WHAT,What is your name?,present,question
+I BOOK CARRY,I carry a book.,present,statement
+I THIRSTY,I am thirsty.,present,statement
 I ANSWER KNOW,I know the answer.,present,statement
-SHE DANCE,She dances.,present,statement
-HE CRICKET PLAY,He plays cricket.,present,statement
-HE UNDERSTAND,He understands.,present,statement
-SHE EVENING DANCE,She dances in the evening.,present,statement
-I MOTHER LOVE,I love my mother.,present,statement
-I BROTHER HAVE,I have a brother.,present,statement
-WE SCHOOL GO,We go to school.,present,statement
+I TEACHER LISTEN,I listen to the teacher.,present,statement
+HE RUN,He runs.,present,statement
+YESTERDAY I DREAM SEE,I saw a dream yesterday.,past,statement
+I STUDENT,I am a student.,present,statement
+YOU GO WHERE,Where do you go?,present,question
+WE TOGETHER PLAY,We play together.,present,statement
+YESTERDAY SHE WRITE,She wrote yesterday.,past,statement
+HE SICK NEG,He is not sick.,present,negative
+I HOMEWORK DO,I do homework.,present,statement
+HE HAPPY NEG,He is not happy.,present,negative
 THEY GAME WIN,They win the game.,present,statement
+HE TEACHER,He is a teacher.,present,statement
+YESTERDAY HE CRICKET PLAY,He played cricket yesterday.,past,statement
+YESTERDAY HE EXAM PASS,He passed the exam yesterday.,past,statement
+I DANCE,I dance.,present,statement

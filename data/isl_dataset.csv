@@ -98,3 +98,158 @@ I COUNT,I count.,present,statement
 WE SING TOGETHER,We sing together.,present,statement
 YESTERDAY I DREAM SEE,I saw a dream yesterday.,past,statement
 TOMORROW I TRIP GO,I will go on a trip tomorrow.,future,statement
+I FRUIT EAT,I eat fruit.,present,statement
+SHE FRUIT EAT,She eats fruit.,present,statement
+WE FRUIT EAT,We eat fruit.,present,statement
+THEY FRUIT EAT,They eat fruit.,present,statement
+HE APPLE EAT,He eats an apple.,present,statement
+SHE APPLE EAT,She eats an apple.,present,statement
+I APPLE EAT NEG,I do not eat an apple.,present,negative
+YESTERDAY I APPLE EAT,I ate an apple yesterday.,past,statement
+TOMORROW I APPLE EAT,I will eat an apple tomorrow.,future,statement
+HE MILK DRINK,He drinks milk.,present,statement
+WE MILK DRINK,We drink milk.,present,statement
+I MILK DRINK NEG,I do not drink milk.,present,negative
+YESTERDAY SHE MILK DRINK,She drank milk yesterday.,past,statement
+TOMORROW HE MILK DRINK,He will drink milk tomorrow.,future,statement
+I WATER DRINK NEG,I do not drink water.,present,negative
+SHE WATER DRINK,She drinks water.,present,statement
+WE WATER DRINK,We drink water.,present,statement
+YESTERDAY I WATER DRINK,I drank water yesterday.,past,statement
+TOMORROW WE WATER DRINK,We will drink water tomorrow.,future,statement
+HE BOOK READ,He reads a book.,present,statement
+WE BOOK READ,We read a book.,present,statement
+THEY BOOK READ,They read a book.,present,statement
+I BOOK READ NEG,I do not read a book.,present,negative
+SHE BOOK READ NEG,She does not read a book.,present,negative
+YESTERDAY HE BOOK READ,He read a book yesterday.,past,statement
+TOMORROW I BOOK READ,I will read a book tomorrow.,future,statement
+TOMORROW SHE BOOK READ,She will read a book tomorrow.,future,statement
+I SCHOOL GO NEG,I do not go to school.,present,negative
+WE SCHOOL GO NEG,We do not go to school.,present,negative
+THEY SCHOOL GO,They go to school.,present,statement
+THEY SCHOOL GO NEG,They do not go to school.,present,negative
+HE SCHOOL GO,He goes to school.,present,statement
+SHE SCHOOL GO,She goes to school.,present,statement
+YESTERDAY HE SCHOOL GO,He went to school yesterday.,past,statement
+YESTERDAY SHE SCHOOL GO,She went to school yesterday.,past,statement
+YESTERDAY WE SCHOOL GO,We went to school yesterday.,past,statement
+YESTERDAY THEY SCHOOL GO,They went to school yesterday.,past,statement
+TOMORROW HE SCHOOL GO,He will go to school tomorrow.,future,statement
+TOMORROW SHE SCHOOL GO,She will go to school tomorrow.,future,statement
+TOMORROW WE SCHOOL GO,We will go to school tomorrow.,future,statement
+TOMORROW THEY SCHOOL GO,They will go to school tomorrow.,future,statement
+YESTERDAY I SCHOOL GO NEG,I did not go to school yesterday.,past,negative
+YESTERDAY HE SCHOOL GO NEG,He did not go to school yesterday.,past,negative
+YESTERDAY SHE FOOD EAT,She ate food yesterday.,past,statement
+YESTERDAY HE FOOD EAT,He ate food yesterday.,past,statement
+YESTERDAY WE FOOD EAT,We ate food yesterday.,past,statement
+TOMORROW I FOOD EAT,I will eat food tomorrow.,future,statement
+TOMORROW SHE FOOD EAT,She will eat food tomorrow.,future,statement
+HE FOOD EAT NEG,He does not eat food.,present,negative
+SHE FOOD EAT NEG,She does not eat food.,present,negative
+I HOME GO NEG,I do not go home.,present,negative
+HE HOME GO,He goes home.,present,statement
+SHE HOME GO,She goes home.,present,statement
+WE HOME GO,We go home.,present,statement
+YESTERDAY I HOME GO,I went home yesterday.,past,statement
+TOMORROW WE HOME GO,We will go home tomorrow.,future,statement
+I PARK GO,I go to the park.,present,statement
+HE PARK GO,He goes to the park.,present,statement
+SHE PARK GO,She goes to the park.,present,statement
+TOMORROW I PARK GO,I will go to the park tomorrow.,future,statement
+I MARKET GO,I go to the market.,present,statement
+HE MARKET GO,He goes to the market.,present,statement
+TOMORROW SHE MARKET GO,She will go to the market tomorrow.,future,statement
+HE PLAY,He plays.,present,statement
+SHE PLAY,She plays.,present,statement
+I PLAY,I play.,present,statement
+WE PLAY,We play.,present,statement
+I PLAY NEG,I do not play.,present,negative
+HE PLAY NEG,He does not play.,present,negative
+SHE PLAY NEG,She does not play.,present,negative
+YESTERDAY I PLAY,I played yesterday.,past,statement
+YESTERDAY SHE PLAY,She played yesterday.,past,statement
+YESTERDAY WE PLAY,We played yesterday.,past,statement
+TOMORROW SHE PLAY,She will play tomorrow.,future,statement
+TOMORROW THEY PLAY,They will play tomorrow.,future,statement
+I CRICKET PLAY,I play cricket.,present,statement
+SHE CRICKET PLAY,She plays cricket.,present,statement
+WE CRICKET PLAY,We play cricket.,present,statement
+I CRICKET PLAY NEG,I do not play cricket.,present,negative
+YESTERDAY HE CRICKET PLAY,He played cricket yesterday.,past,statement
+TOMORROW WE CRICKET PLAY,We will play cricket tomorrow.,future,statement
+I SLEEP,I sleep.,present,statement
+SHE SLEEP,She sleeps.,present,statement
+HE SLEEP,He sleeps.,present,statement
+I SLEEP NEG,I do not sleep.,present,negative
+YESTERDAY I SLEEP,I slept yesterday.,past,statement
+TOMORROW I SLEEP,I will sleep tomorrow.,future,statement
+I WORK,I work.,present,statement
+HE WORK,He works.,present,statement
+SHE WORK,She works.,present,statement
+I WORK NEG,I do not work.,present,negative
+YESTERDAY HE WORK,He worked yesterday.,past,statement
+TOMORROW I WORK,I will work tomorrow.,future,statement
+I WRITE,I write.,present,statement
+WE WRITE,We write.,present,statement
+I WRITE NEG,I do not write.,present,negative
+YESTERDAY SHE WRITE,She wrote yesterday.,past,statement
+TOMORROW HE WRITE,He will write tomorrow.,future,statement
+I DRAW,I draw.,present,statement
+HE DRAW,He draws.,present,statement
+YESTERDAY I DRAW,I drew yesterday.,past,statement
+TOMORROW SHE DRAW,She will draw tomorrow.,future,statement
+I SING NEG,I do not sing.,present,negative
+HE SING,He sings.,present,statement
+SHE SING,She sings.,present,statement
+YESTERDAY SHE SING,She sang yesterday.,past,statement
+TOMORROW WE SING,We will sing tomorrow.,future,statement
+I DANCE,I dance.,present,statement
+HE DANCE,He dances.,present,statement
+I DANCE NEG,I do not dance.,present,negative
+YESTERDAY SHE DANCE,She danced yesterday.,past,statement
+I RUN,I run.,present,statement
+SHE RUN,She runs.,present,statement
+WE RUN,We run.,present,statement
+YESTERDAY HE RUN,He ran yesterday.,past,statement
+TOMORROW I RUN,I will run tomorrow.,future,statement
+HE HAPPY,He is happy.,present,statement
+WE HAPPY,We are happy.,present,statement
+I HAPPY,I am happy.,present,statement
+HE HAPPY NEG,He is not happy.,present,negative
+SHE HAPPY NEG,She is not happy.,present,negative
+HE SAD,He is sad.,present,statement
+SHE SAD,She is sad.,present,statement
+I SAD,I am sad.,present,statement
+HE TIRED,He is tired.,present,statement
+SHE TIRED,She is tired.,present,statement
+WE TIRED,We are tired.,present,statement
+I TIRED NEG,I am not tired.,present,negative
+HE HUNGRY,He is hungry.,present,statement
+SHE HUNGRY,She is hungry.,present,statement
+WE HUNGRY,We are hungry.,present,statement
+I THIRSTY,I am thirsty.,present,statement
+HE THIRSTY,He is thirsty.,present,statement
+SHE SICK,She is sick.,present,statement
+HE SICK NEG,He is not sick.,present,negative
+I STUDENT,I am a student.,present,statement
+HE STUDENT,He is a student.,present,statement
+SHE DOCTOR,She is a doctor.,present,statement
+HE TEACHER,He is a teacher.,present,statement
+SHE TEACHER,She is a teacher.,present,statement
+HE LIVE WHERE,Where does he live?,present,question
+SHE LIVE WHERE,Where does she live?,present,question
+THEY LIVE WHERE,Where do they live?,present,question
+HE GO WHERE,Where does he go?,present,question
+SHE GO WHERE,Where does she go?,present,question
+YOU GO WHERE,Where do you go?,present,question
+HE NAME WHAT,What is his name?,present,question
+SHE NAME WHAT,What is her name?,present,question
+YOU EAT WHAT,What do you eat?,present,question
+HE READ WHAT,What does he read?,present,question
+I HOMEWORK DO NEG,I do not do homework.,present,negative
+SHE HOMEWORK DO,She does homework.,present,statement
+HE HOMEWORK DO,He does homework.,present,statement
+YESTERDAY I HOMEWORK DO,I did homework yesterday.,past,statement
+TOMORROW I HOMEWORK DO,I will do homework tomorrow.,future,statement
