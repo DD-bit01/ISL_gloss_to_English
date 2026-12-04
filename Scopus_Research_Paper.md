@@ -2,7 +2,7 @@
 
 **Authors:** Md Dilnawaz Ahmad¹, Rina Damdoo¹  
 ¹ Department of Computer Science and Engineering, Indian Institute of Information Technology, Design and Manufacturing (IIITDM) Kurnool, Andhra Pradesh, India  
-*Email: [your.email@iiitk.ac.in]*
+*Email: 124ad0029@iiitk.ac.in, rinadamdoo@gmail.com*
 
 ---
 
