@@ -20,7 +20,7 @@ from src.rule_based_translator import RuleBasedTranslator
 def main():
     parser = argparse.ArgumentParser(description="ISL Gloss-to-English Translator")
     parser.add_argument("gloss", nargs="?", help="ISL gloss string (quoted)")
-    parser.add_argument("--approach", choices=["rule_based", "mt5", "flan_t5", "prompt"],
+    parser.add_argument("--approach", choices=["rule_based", "mt5", "flan_t5", "prompt", "en_to_gloss"],
                         default="rule_based")
     parser.add_argument("--demo", action="store_true", help="Run built-in demo examples")
     args = parser.parse_args()
@@ -35,9 +35,14 @@ def main():
         "HE SCHOOL GO NEG",
         "SHE HAPPY",
     ]
-
+    
     if args.approach == "rule_based":
         translator = RuleBasedTranslator()
+        def translate(g):
+            return translator.translate(g)
+    elif args.approach == "en_to_gloss":
+        from src.english_to_gloss import EnglishToGlossTranslator
+        translator = EnglishToGlossTranslator()
         def translate(g):
             return translator.translate(g)
     elif args.approach in ("mt5", "flan_t5"):

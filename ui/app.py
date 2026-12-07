@@ -242,10 +242,26 @@ EXAMPLES = [
     "SHE HAPPY",
 ]
 
+EN_EXAMPLES = [
+    "When is your semester examination?",
+    "I went to school yesterday.",
+    "I will go to school tomorrow.",
+    "He does not go to school.",
+    "Where do you live?",
+    "She reads a book.",
+    "He eats food.",
+    "She is happy.",
+]
+
 # ── Cached resources ──────────────────────────────────────────────────────────
 @st.cache_resource(show_spinner=False)
 def get_rule_translator():
     return RuleBasedTranslator()
+
+@st.cache_resource(show_spinner=False)
+def get_en_to_gloss_translator():
+    from src.english_to_gloss import EnglishToGlossTranslator
+    return EnglishToGlossTranslator()
 
 @st.cache_resource(show_spinner=False)
 def get_model_translator(model_key):
@@ -288,28 +304,42 @@ with st.sidebar:
     )
     st.divider()
 
-    st.markdown("**Translation Approach**")
-    approach = st.selectbox(
-        "Approach",
-        ["Rule-Based", "mT5 (Fine-tuned)", "Flan-T5 (Fine-tuned)", "Prompt-Based"],
+    st.markdown("**Direction**")
+    direction = st.radio(
+        "Direction",
+        ["ISL Gloss → English", "English → ISL Gloss"],
         label_visibility="collapsed",
     )
     st.divider()
+
+    st.markdown("**Translation Approach**")
+    if direction == "ISL Gloss → English":
+        approach = st.selectbox(
+            "Approach",
+            ["Rule-Based", "mT5 (Fine-tuned)", "Flan-T5 (Fine-tuned)", "Prompt-Based"],
+            label_visibility="collapsed",
+        )
+    else:
+        approach = "English → ISL Gloss"
+        st.caption("Rule-Based (English → ISL Gloss)")
+    st.divider()
     st.caption(
         "Phase 3 · ISL AI Translator\n\n"
-        "Converts ISL gloss sequences to natural English sentences."
+        "Bidirectional ISL Gloss ↔ English translation."
     )
 
 # ── Helper ────────────────────────────────────────────────────────────────────
-def run_translation(gloss: str, approach: str) -> dict:
+def run_translation(text_in: str, approach: str, direction: str) -> dict:
+    if direction == "English → ISL Gloss":
+        return get_en_to_gloss_translator().translate(text_in)
     if approach == "Rule-Based":
-        return get_rule_translator().translate(gloss)
+        return get_rule_translator().translate(text_in)
     elif approach == "mT5 (Fine-tuned)":
-        return get_model_translator("mt5").translate(gloss)
+        return get_model_translator("mt5").translate(text_in)
     elif approach == "Flan-T5 (Fine-tuned)":
-        return get_model_translator("flan_t5").translate(gloss)
+        return get_model_translator("flan_t5").translate(text_in)
     else:
-        return get_prompt_translator().translate(gloss)
+        return get_prompt_translator().translate(text_in)
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -317,10 +347,17 @@ def run_translation(gloss: str, approach: str) -> dict:
 # ═══════════════════════════════════════════════════════════════════════════════
 if page == "Translate":
 
-    st.markdown("""
+    is_en2gloss = (direction == "English → ISL Gloss")
+    banner_title = "🤟 English-to-ISL Gloss Translator" if is_en2gloss else "🤟 ISL Gloss-to-English Translator"
+    banner_sub = (
+        "Enter a natural English sentence to generate an ISL gloss sequence."
+        if is_en2gloss
+        else "Enter an Indian Sign Language gloss sequence to get a natural English sentence."
+    )
+    st.markdown(f"""
     <div class="header-bar">
-        <h1>🤟 ISL Gloss-to-English Translator</h1>
-        <p>Enter an Indian Sign Language gloss sequence to get a natural English sentence.</p>
+        <h1>{banner_title}</h1>
+        <p>{banner_sub}</p>
     </div>
     """, unsafe_allow_html=True)
 
@@ -328,11 +365,13 @@ if page == "Translate":
 
     with col_main:
         with st.container(border=True):
-            st.markdown('<div class="sec-label">ISL Gloss Sequence</div>', unsafe_allow_html=True)
+            input_lbl = "English Sentence" if is_en2gloss else "ISL Gloss Sequence"
+            input_ph  = "e.g. When is your semester examination?" if is_en2gloss else "e.g. YESTERDAY I SCHOOL GO"
+            st.markdown(f'<div class="sec-label">{input_lbl}</div>', unsafe_allow_html=True)
             gloss_input = st.text_input(
                 "gloss",
                 value=st.session_state["gloss_value"],
-                placeholder="e.g. YESTERDAY I SCHOOL GO",
+                placeholder=input_ph,
                 label_visibility="collapsed",
             )
 
@@ -357,13 +396,14 @@ if page == "Translate":
                     st.session_state["gloss_value"] = active
                     with st.spinner("Translating..."):
                         t0     = time.time()
-                        result = run_translation(active, approach)
+                        result = run_translation(active, approach, direction)
                         elapsed = round((time.time() - t0) * 1000, 1)
                     result["_elapsed"] = elapsed
                     result["_gloss"]   = active
+                    result["_dir"]     = direction
                     st.session_state["last_result"] = result
                 else:
-                    st.warning("Please enter a gloss sequence.")
+                    st.warning("Please enter text to translate.")
 
             # Show result
             result = st.session_state.get("last_result")
@@ -373,10 +413,11 @@ if page == "Translate":
                 sent_type   = result.get("sentence_type", "—")
                 model_used  = result.get("model", approach.lower())
                 elapsed     = result.get("_elapsed", "—")
+                res_lbl     = "ISL Gloss Output" if result.get("_dir") == "English → ISL Gloss" else "English Translation"
 
                 st.markdown(f"""
                 <div class="result-box">
-                    <div class="result-label">English Translation</div>
+                    <div class="result-label">{res_lbl}</div>
                     <p class="result-text">{translation}</p>
                 </div>
                 <div class="badge-row">
@@ -389,9 +430,10 @@ if page == "Translate":
 
         st.markdown("<br>", unsafe_allow_html=True)
         st.markdown('<div class="sec-label">Quick Examples — Click to Translate</div>', unsafe_allow_html=True)
+        active_examples = EN_EXAMPLES if is_en2gloss else EXAMPLES
         btn_cols = st.columns(2)
-        for i, ex in enumerate(EXAMPLES):
-            if btn_cols[i % 2].button(ex, key=f"ex_{i}", type="secondary", use_container_width=True):
+        for i, ex in enumerate(active_examples):
+            if btn_cols[i % 2].button(ex, key=f"ex_{direction}_{i}", type="secondary", use_container_width=True):
                 st.session_state["gloss_value"]    = ex
                 st.session_state["auto_translate"] = True
                 st.rerun()
@@ -513,6 +555,7 @@ elif page == "Evaluate":
             "mT5 (Fine-tuned)":     "mt5",
             "Flan-T5 (Fine-tuned)": "flan_t5",
             "Prompt-Based":         "prompt",
+            "English → ISL Gloss":  "en_to_gloss",
         }
         with st.spinner("Evaluating…"):
             from evaluation.evaluate import evaluate_approach

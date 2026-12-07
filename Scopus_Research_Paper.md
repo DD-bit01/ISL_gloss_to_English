@@ -71,6 +71,11 @@ In all runs, target padding tokens were masked with `-100` in the label tensor s
 ### 4.3 Prompt-Based Baseline
 To measure zero-training capability, `PromptTranslator` queries un-finetuned `google/flan-t5-small` with a 7-example few-shot prompt specifying SOV-to-SVO reordering, tense rules, and negation handling.
 
+### 4.4 English-to-ISL-Gloss Translation Analysis
+To support bidirectional classroom communication (enabling teachers and non-signers to convert natural English into ISL glosses), we implemented `EnglishToGlossTranslator` (`src/english_to_gloss.py`). Its pipeline performs: (1) contraction expansion (`doesn't` → `DOES NOT`) and punctuation removal, (2) tense, negation, and WH-question detection, (3) removal of English-specific function words (articles `a/an/the`, copula/auxiliaries `is/am/are/do/does/did/will`, and prepositions `to/at/in/on`) while preserving content uses of `HAVE` and `DO`, (4) lexical normalization (e.g., `EXAMINATION` → `EXAM`) and verb lemmatization (`went` → `GO`, `eats` → `EAT`), and (5) structural reordering from English SVO to ISL `[TIME] + [SUBJECT] + [OBJECTS] + [VERB] + [WH] + [NEG]`.
+
+For example, *"When is your semester examination?"* strips `"is"`, maps `"examination"` → `EXAM`, and relocates `"When"` to clause-final position, producing **`YOUR SEMESTER EXAM WHEN`**. Similarly, *"I went to school yesterday."* maps `"went"` → `GO`, drops `"to"`, and front-shifts `"yesterday"` to yield **`YESTERDAY I SCHOOL GO`**.
+
 ---
 
 ## 5. Experimental Results & Discussion
@@ -92,6 +97,7 @@ All models were evaluated on held-out unseen test splits using corpus **BLEU** (
 | **mT5-small (Fine-Tuned, Run 1)** | 99 pairs / 16 test | 0.72 | 18.48 | 1,342.1 |
 | **mT5-small (Fine-Tuned, Run 2)** | 254 pairs / 39 test | **19.64** | **43.96** | 1,272.2 |
 | **Prompt-Based (Un-finetuned)** | 99 pairs / 16 test | 5.58 | 56.54 | 1,397.9 |
+| **English → ISL Gloss (Rule-Based)** | 254 pairs / 39 test | **61.72** | **99.41** | **0.03** |
 
 ### 5.3 Key Findings
 1. **Fine-Tuning vs. Prompting:** Un-finetuned `Flan-T5-small` (5.58 BLEU) frequently echoed uppercase gloss tokens. Fine-tuning on just 69 pairs raised BLEU to **45.41** (+39.83 BLEU), proving effective task adaptation.

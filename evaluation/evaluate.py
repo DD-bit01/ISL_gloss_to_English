@@ -124,6 +124,14 @@ def evaluate_approach(approach: str, test_data: list[dict]) -> dict:
         t0 = time.time()
         hypotheses = [translator.translate(g)["translation"] for g in glosses]
         elapsed = time.time() - t0
+    elif approach == "en_to_gloss":
+        from src.english_to_gloss import EnglishToGlossTranslator
+        translator = EnglishToGlossTranslator()
+        references = [d["gloss"] for d in test_data]
+        glosses    = [d["english"] for d in test_data]
+        t0 = time.time()
+        hypotheses = [translator.translate(g)["translation"] for g in glosses]
+        elapsed = time.time() - t0
     else:
         raise ValueError(f"Unknown approach: {approach}")
 
@@ -164,7 +172,7 @@ def print_report(result: dict):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--approach", default="rule_based",
-                        choices=["rule_based", "mt5", "flan_t5", "prompt", "all"])
+                        choices=["rule_based", "mt5", "flan_t5", "prompt", "en_to_gloss", "all"])
     parser.add_argument("--save_json", action="store_true")
     args = parser.parse_args()
 
@@ -176,7 +184,7 @@ if __name__ == "__main__":
         # Use all data if split is too small
         test_data = data[:20]
 
-    approaches = ["rule_based", "mt5", "flan_t5", "prompt"] if args.approach == "all" else [args.approach]
+    approaches = ["rule_based", "mt5", "flan_t5", "prompt", "en_to_gloss"] if args.approach == "all" else [args.approach]
     all_results = []
 
     for ap in approaches:
