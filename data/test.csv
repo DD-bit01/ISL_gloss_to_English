@@ -1,40 +1,64 @@
 gloss,english,tense,sentence_type
-I WRITE NEG,I do not write.,present,negative
-YESTERDAY I SCHOOL GO,I went to school yesterday.,past,statement
-HE DANCE,He dances.,present,statement
-HE CRICKET PLAY,He plays cricket.,present,statement
+TOMORROW I SLEEP,I will sleep tomorrow.,future,statement
+YESTERDAY HE PRIZE GET,He got a prize yesterday.,past,statement
+TEAMWORK HELP WIN,Teamwork helps win.,present,statement
 HE HOME GO,He goes home.,present,statement
-SHE WATER DRINK,She drinks water.,present,statement
-HE SICK,He is sick.,present,statement
-TOMORROW I APPLE EAT,I will eat an apple tomorrow.,future,statement
-SHE LIVE WHERE,Where does she live?,present,question
-TOMORROW WE CRICKET PLAY,We will play cricket tomorrow.,future,statement
-I PLAY NEG,I do not play.,present,negative
-I SLEEP NEG,I do not sleep.,present,negative
-SHE NAME PRIYA,Her name is Priya.,present,statement
-YESTERDAY HE FOOD EAT,He ate food yesterday.,past,statement
-HE HOMEWORK DO,He does homework.,present,statement
-TOMORROW WE HOME GO,We will go home tomorrow.,future,statement
-THEY SCHOOL GO NEG,They do not go to school.,present,negative
-WE LEARN,We learn.,present,statement
-SHE THIRSTY,She is thirsty.,present,statement
-YOU HUNGRY,Are you hungry?,present,question
-I WATER DRINK,I drink water.,present,statement
-SHE HAPPY,She is happy.,present,statement
-HE MILK DRINK,He drinks milk.,present,statement
-SHE HOME GO,She goes home.,present,statement
+HE SUM CALCULATE NEG,He does not calculate the sum.,present,negative
+YESTERDAY HE EXAM PASS,He passed the exam yesterday.,past,statement
+WE WRITE,We write.,present,statement
+HE BALL PLAY,He plays with a ball.,present,statement
+YESTERDAY THEY PLAYGROUND RUN,They ran in the playground yesterday.,past,statement
+HE STUDENT,He is a student.,present,statement
 I TIRED,I am tired.,present,statement
-TOMORROW THEY SCHOOL GO,They will go to school tomorrow.,future,statement
-SHE HUNGRY,She is hungry.,present,statement
-SHE HOMEWORK DO,She does homework.,present,statement
-TOMORROW THEY PLAY,They will play tomorrow.,future,statement
-I SING,I sing.,present,statement
-SHE WORK,She works.,present,statement
-SHE MILK DRINK,She drinks milk.,present,statement
+YESTERDAY THEY SCHOOL GO,They went to school yesterday.,past,statement
+NEXT PERIOD MATH,The next period is math.,present,statement
+WE CRICKET PLAY,We play cricket.,present,statement
+I SLEEP NEG,I do not sleep.,present,negative
+I NAME RAJU,My name is Raju.,present,statement
+I WRITE NEG,I do not write.,present,negative
+I BEHAVIOUR IMPROVE,I improve behaviour.,present,statement
+SHE MUSIC SING,She sings music.,present,statement
+TOMORROW SHE PLAY,She will play tomorrow.,future,statement
+I MILK DRINK NEG,I do not drink milk.,present,negative
+YESTERDAY I RAIN SEE,I saw rain yesterday.,past,statement
+YESTERDAY WE MATCH WIN,We won the match yesterday.,past,statement
+I CRICKET PLAY,I play cricket.,present,statement
+PREFECT DISCIPLINE CHECK,The prefect checks discipline.,present,statement
+SHE CLASSROOM SIT NEG,She does not sit in the classroom.,present,negative
+I HELP YOU,I help you.,present,statement
+HE FOOD EAT,He eats food.,present,statement
+YESTERDAY SHE FOOD EAT,She ate food yesterday.,past,statement
+I SENTENCE TRANSLATION DO,I do sentence translation.,present,statement
+WE HUNGRY,We are hungry.,present,statement
+TOMORROW HE MILK DRINK,He will drink milk tomorrow.,future,statement
+TOMORROW I RUN,I will run tomorrow.,future,statement
+I FIRST AID LEARN,I learn first aid.,present,statement
+WE BLACKBOARD CLEAN,We clean the blackboard.,present,statement
+EMERGENCY TEACHER CALL,In an emergency call the teacher.,present,statement
+YESTERDAY COACH PRACTICE GIVE,The coach gave practice yesterday.,past,statement
+WE FRUIT EAT,We eat fruit.,present,statement
+I HAND RAISE,I raise my hand.,present,statement
+TOMORROW HE PLAY,He will play tomorrow.,future,statement
+HEADMASTER ANNOUNCEMENT MAKE,The headmaster makes an announcement.,present,statement
+TEACHER BLACKBOARD WRITE,The teacher writes on the blackboard.,present,statement
+WE BOOK READ,We read a book.,present,statement
+YESTERDAY SHE MILK DRINK,She drank milk yesterday.,past,statement
+WE FRIENDS,We are friends.,present,statement
+SHE SCHOOL GO NEG,She does not go to school.,present,negative
+TODAY I WORK,I work today.,present,statement
+WE HAPPY,We are happy.,present,statement
+SHE STORY SUMMARY WRITE,She writes a story summary.,present,statement
+SHE STUDENT,She is a student.,present,statement
+PLEASE YOU REPEAT,Please repeat.,present,statement
+HIS ROOM MESSY NEG,His room is not messy.,present,negative
+I READY,I am ready.,present,statement
+I AGE TEN,I am ten years old.,present,statement
+WE SPELLING LEARN,We learn spelling.,present,statement
+HE CRICKET PLAY,He plays cricket.,present,statement
+SHE WATER DRINK,She drinks water.,present,statement
+TOMORROW SHE BOOK READ,She will read a book tomorrow.,future,statement
+YESTERDAY I SCHOOL GO NEG,I did not go to school yesterday.,past,negative
+I PRONUNCIATION LEARN,I learn pronunciation.,present,statement
+YESTERDAY SHE MARKET GO,She went to the market yesterday.,past,statement
 I SICK NEG,I am not sick.,present,negative
-SHE PEN USE,She uses a pen.,present,statement
-YOU MUSIC LIKE,Do you like music?,present,question
-I WORK NEG,I do not work.,present,negative
-HE SCHOOL GO NEG,He does not go to school.,present,negative
-THEY PLAY,They play.,present,statement
-SHE PLAY,She plays.,present,statement
+GUARDIAN SCHOOL COME,The guardian comes to school.,present,statement

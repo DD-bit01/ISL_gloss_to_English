@@ -72,6 +72,31 @@ VERB_CONJUGATIONS = {
     "STAY":      {"I":"stay",   "HE":"stays",   "SHE":"stays",   "YOU":"stay",  "WE":"stay",  "THEY":"stay",  "IT":"stays",  "DEFAULT":"stay"},
     "DREAM":     {"I":"dream",  "HE":"dreams",  "SHE":"dreams",  "YOU":"dream", "WE":"dream", "THEY":"dream", "IT":"dreams", "DEFAULT":"dream"},
     "RAIN":      {"I":"rain",   "HE":"rains",   "SHE":"rains",   "YOU":"rain",  "WE":"rain",  "THEY":"rain",  "IT":"rains",  "DEFAULT":"rain"},
+    "REPEAT":    {"I":"repeat", "HE":"repeats", "SHE":"repeats", "YOU":"repeat","WE":"repeat","THEY":"repeat","IT":"repeats","DEFAULT":"repeat"},
+    "CALCULATE": {"I":"calculate","HE":"calculates","SHE":"calculates","YOU":"calculate","WE":"calculate","THEY":"calculate","IT":"calculates","DEFAULT":"calculate"},
+    "COMPLETE":  {"I":"complete","HE":"completes","SHE":"completes","YOU":"complete","WE":"complete","THEY":"complete","IT":"completes","DEFAULT":"complete"},
+    "CHECK":     {"I":"check",  "HE":"checks",  "SHE":"checks",  "YOU":"check", "WE":"check", "THEY":"check", "IT":"checks", "DEFAULT":"check"},
+    "RAISE":     {"I":"raise",  "HE":"raises",  "SHE":"raises",  "YOU":"raise", "WE":"raise", "THEY":"raise", "IT":"raises", "DEFAULT":"raise"},
+    "RECYCLE":   {"I":"recycle","HE":"recycles","SHE":"recycles","YOU":"recycle","WE":"recycle","THEY":"recycle","IT":"recycles","DEFAULT":"recycle"},
+    "SUBMIT":    {"I":"submit", "HE":"submits", "SHE":"submits", "YOU":"submit","WE":"submit","THEY":"submit","IT":"submits","DEFAULT":"submit"},
+    "SOLVE":     {"I":"solve",  "HE":"solves",  "SHE":"solves",  "YOU":"solve", "WE":"solve", "THEY":"solve", "IT":"solves", "DEFAULT":"solve"},
+    "FOLLOW":    {"I":"follow", "HE":"follows", "SHE":"follows", "YOU":"follow","WE":"follow","THEY":"follow","IT":"follows","DEFAULT":"follow"},
+    "PRACTICE":  {"I":"practice","HE":"practices","SHE":"practices","YOU":"practice","WE":"practice","THEY":"practice","IT":"practices","DEFAULT":"practice"},
+    "START":     {"I":"start",  "HE":"starts",  "SHE":"starts",  "YOU":"start", "WE":"start", "THEY":"start", "IT":"starts", "DEFAULT":"start"},
+    "END":       {"I":"end",    "HE":"ends",    "SHE":"ends",    "YOU":"end",   "WE":"end",   "THEY":"end",   "IT":"ends",   "DEFAULT":"end"},
+    "TRAIN":     {"I":"train",  "HE":"trains",  "SHE":"trains",  "YOU":"train", "WE":"train", "THEY":"train", "IT":"trains", "DEFAULT":"train"},
+    "WEAR":      {"I":"wear",   "HE":"wears",   "SHE":"wears",   "YOU":"wear",  "WE":"wear",  "THEY":"wear",  "IT":"wears",  "DEFAULT":"wear"},
+    "TIE":       {"I":"tie",    "HE":"ties",    "SHE":"ties",    "YOU":"tie",   "WE":"tie",   "THEY":"tie",   "IT":"ties",   "DEFAULT":"tie"},
+    "THROW":     {"I":"throw",  "HE":"throws",  "SHE":"throws",  "YOU":"throw", "WE":"throw", "THEY":"throw", "IT":"throws", "DEFAULT":"throw"},
+    "CLEAN":     {"I":"clean",  "HE":"cleans",  "SHE":"cleans",  "YOU":"clean", "WE":"clean", "THEY":"clean", "IT":"cleans", "DEFAULT":"clean"},
+    "FORGET":    {"I":"forget", "HE":"forgets", "SHE":"forgets", "YOU":"forget","WE":"forget","THEY":"forget","IT":"forgets","DEFAULT":"forget"},
+    "GET":       {"I":"get",    "HE":"gets",    "SHE":"gets",    "YOU":"get",   "WE":"get",   "THEY":"get",   "IT":"gets",   "DEFAULT":"get"},
+    "SIGN":      {"I":"sign",   "HE":"signs",   "SHE":"signs",   "YOU":"sign",  "WE":"sign",  "THEY":"sign",  "IT":"signs",  "DEFAULT":"sign"},
+    "JOIN":      {"I":"join",   "HE":"joins",   "SHE":"joins",   "YOU":"join",  "WE":"join",  "THEY":"join",  "IT":"joins",  "DEFAULT":"join"},
+    "IMPROVE":   {"I":"improve","HE":"improves","SHE":"improves","YOU":"improve","WE":"improve","THEY":"improve","IT":"improves","DEFAULT":"improve"},
+    "MARK":      {"I":"mark",   "HE":"marks",   "SHE":"marks",   "YOU":"mark",  "WE":"mark",  "THEY":"mark",  "IT":"marks",  "DEFAULT":"mark"},
+    "KEEP":      {"I":"keep",   "HE":"keeps",   "SHE":"keeps",   "YOU":"keep",  "WE":"keep",  "THEY":"keep",  "IT":"keeps",  "DEFAULT":"keep"},
+    "SIT":       {"I":"sit",    "HE":"sits",    "SHE":"sits",    "YOU":"sit",   "WE":"sit",   "THEY":"sit",   "IT":"sits",   "DEFAULT":"sit"},
 }
 
 # Past tense: verb base → past form
@@ -90,6 +115,12 @@ PAST_TENSE = {
     "THINK":"thought","WANT":"wanted","NEED":"needed","WAIT":"waited",
     "SHOW":"showed","CALL":"called","LIVE":"lived",   "STAY":"stayed",
     "DREAM":"dreamed","RAIN":"rained",
+    "REPEAT":"repeated","CALCULATE":"calculated","COMPLETE":"completed","CHECK":"checked",
+    "RAISE":"raised","RECYCLE":"recycled","SUBMIT":"submitted","SOLVE":"solved",
+    "FOLLOW":"followed","PRACTICE":"practiced","START":"started","END":"ended",
+    "TRAIN":"trained","WEAR":"wore","TIE":"tied","THROW":"threw",
+    "CLEAN":"cleaned","FORGET":"forgot","GET":"got","SIGN":"signed",
+    "JOIN":"joined","IMPROVE":"improved","MARK":"marked","KEEP":"kept","SIT":"sat",
 }
 
 # REVERSE past-tense map: inflected form → base verb
@@ -113,7 +144,7 @@ STRIP_AUXILIARIES = {
 # Location nouns → need "to" before them with motion verbs
 LOCATION_NOUNS = {"SCHOOL","HOME","MARKET","PARK","CINEMA","HOSPITAL",
                   "CHURCH","TEMPLE","MOSQUE","OFFICE","GARDEN","FIELD",
-                  "LIBRARY","ROOM","CLASS","GROUND"}
+                  "LIBRARY","ROOM","CLASS","GROUND","CLASSROOM","PLAYGROUND","CORRIDOR"}
 
 # Countable nouns → need "a / an"
 COUNTABLE_NOUNS = {
@@ -121,6 +152,12 @@ COUNTABLE_NOUNS = {
     "STUDENT","BROTHER","SISTER","BOY","GIRL","QUESTION","ANSWER",
     "DREAM","TRIP","DRAWING","GAME","STORY","LETTER","FLOWER","TREE",
     "CHAIR","TABLE","CAR","BUS","TRAIN","HOUSE","SHOP","EXAM",
+    "CLASSROOM","MARKER","TIMETABLE","ASSIGNMENT","TEST","QUIZ","MARK","GRADE",
+    "LUNCHBOX","TEXTBOOK","WORKBOOK","ATLAS","GLOBE","WORKSHEET","HANDOUT",
+    "PARAGRAPH","SUMMARY","EXAMPLE","REMINDER","NOTICE","ANNOUNCEMENT","PERIOD",
+    "EVENT","COMPETITION","PRIZE","REWARD","PARTNER","PREFECT","CLASSMATE",
+    "SCHOOLMATE","VISITOR","GUARDIAN","COUNSELLOR","DUSTBIN","MATCH","COACH",
+    "CLOUD","APPLICATION","SHOELACE",
 }
 
 # WH-words
@@ -143,13 +180,15 @@ ADJECTIVES = {
     "TALL","SHORT","BIG","SMALL","FAST","SLOW","GOOD","BAD",
     "HOT","COLD","WARM","CLEAN","DIRTY","BUSY","FREE","READY",
     "AFRAID","BORED","EXCITED","SURPRISED","PROUD","SORRY","FINE",
+    "NEAT","MESSY","BRIGHT","IMPORTANT","NICE","OPEN",
 }
 
 # Identity nouns (use "a/an" with BE)
 IDENTITY_NOUNS = {
     "DOCTOR","TEACHER","STUDENT","BOY","GIRL","MAN","WOMAN",
     "CHILD","FRIEND","BROTHER","SISTER","FATHER","MOTHER",
-    "NURSE","ENGINEER","FARMER","DRIVER",
+    "NURSE","ENGINEER","FARMER","DRIVER","HEADMASTER","HEADMISTRESS",
+    "PREFECT","CLASSMATE","SCHOOLMATE","PARTNER","COACH","COUNSELLOR",
 }
 
 # BE conjugations

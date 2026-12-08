@@ -253,3 +253,161 @@ SHE HOMEWORK DO,She does homework.,present,statement
 HE HOMEWORK DO,He does homework.,present,statement
 YESTERDAY I HOMEWORK DO,I did homework yesterday.,past,statement
 TOMORROW I HOMEWORK DO,I will do homework tomorrow.,future,statement
+I CLASSROOM GO,I go to the classroom.,present,statement
+WE CLASSROOM CLEAN,We clean the classroom.,present,statement
+HEADMASTER OFFICE SIT,The headmaster sits in the office.,present,statement
+YESTERDAY HEADMISTRESS SPEECH GIVE,The headmistress gave a speech yesterday.,past,statement
+TEACHER BLACKBOARD WRITE,The teacher writes on the blackboard.,present,statement
+SHE WHITEBOARD CLEAN,She cleans the whiteboard.,present,statement
+I MARKER USE,I use a marker.,present,statement
+HE MARKER BRING NEG,He does not bring a marker.,present,negative
+YOU TIMETABLE CHECK,Do you check the timetable?,present,question
+TOMORROW TEACHER ATTENDANCE TAKE,The teacher will take attendance tomorrow.,future,statement
+YESTERDAY I HOMEWORK COMPLETE,I completed homework yesterday.,past,statement
+WE CLASSWORK DO,We do classwork.,present,statement
+SHE ASSIGNMENT SUBMIT,She submits an assignment.,present,statement
+TOMORROW WE ASSIGNMENT WRITE,We will write an assignment tomorrow.,future,statement
+WHEN SEMESTER EXAM,When is the semester exam?,present,question
+YESTERDAY I TEST PASS,I passed the test yesterday.,past,statement
+TOMORROW CLASS QUIZ HAVE,The class will have a quiz tomorrow.,future,statement
+HE GOOD MARK GET,He gets a good mark.,present,statement
+SHE HIGH GRADE GET,She gets a high grade.,present,statement
+WE PLAYGROUND PLAY,We play in the playground.,present,statement
+YESTERDAY THEY PLAYGROUND RUN,They ran in the playground yesterday.,past,statement
+STUDENT CORRIDOR WALK,Students walk in the corridor.,present,statement
+I LUNCHBOX BRING,I bring a lunchbox.,present,statement
+HE LUNCHBOX FORGET,He forgets a lunchbox.,present,statement
+TEACHER BOARD WRITE,The teacher writes on the board.,present,statement
+PLEASE YOU REPEAT,Please repeat.,present,statement
+TEACHER QUESTION REPEAT,The teacher repeats the question.,present,statement
+I NUMBER CALCULATE,I calculate the number.,present,statement
+HE SUM CALCULATE NEG,He does not calculate the sum.,present,negative
+SHE WORK COMPLETE,She completes the work.,present,statement
+TEACHER NOTEBOOK CHECK,The teacher checks the notebook.,present,statement
+YOU ANSWER CHECK,Do you check the answer?,present,question
+STUDENT HAND RAISE,The student raises a hand.,present,statement
+I HAND RAISE,I raise my hand.,present,statement
+YOU TEXTBOOK OPEN,You open a textbook.,present,statement
+I TEXTBOOK READ,I read a textbook.,present,statement
+SHE WORKBOOK WRITE,She writes in a workbook.,present,statement
+HE ATLAS USE,He uses an atlas.,present,statement
+TEACHER GLOBE SHOW,The teacher shows a globe.,present,statement
+WE WORKSHEET SOLVE,We solve a worksheet.,present,statement
+TEACHER HANDOUT GIVE,The teacher gives a handout.,present,statement
+I PARAGRAPH WRITE,I write a paragraph.,present,statement
+CHILD ALPHABET LEARN,The child learns the alphabet.,present,statement
+SHE SPELLING CHECK,She checks the spelling.,present,statement
+WE NEW VOCABULARY LEARN,We learn new vocabulary.,present,statement
+HE PRONUNCIATION PRACTICE,He practices pronunciation.,present,statement
+YOU WORD MEANING KNOW,Do you know the word meaning?,present,question
+I SENTENCE TRANSLATION DO,I do sentence translation.,present,statement
+SHE STORY SUMMARY WRITE,She writes a story summary.,present,statement
+TEACHER EXAMPLE GIVE,The teacher gives an example.,present,statement
+WE TEACHER INSTRUCTION FOLLOW,We follow the teacher instruction.,present,statement
+I PERMISSION ASK,I ask for permission.,present,statement
+TEACHER REMINDER GIVE,The teacher gives a reminder.,present,statement
+I NOTICE READ,I read the notice.,present,statement
+HEADMASTER ANNOUNCEMENT MAKE,The headmaster makes an announcement.,present,statement
+NEXT PERIOD MATH,The next period is math.,present,statement
+RECESS WE PLAY,We play during recess.,present,statement
+YOUR SEMESTER EXAM WHEN,When is your semester examination?,present,question
+THIS TERM I STUDY HARD,I study hard this term.,present,statement
+TOMORROW VACATION START,Vacation will start tomorrow.,future,statement
+SCHOOL EVENT TOMORROW,The school event is tomorrow.,present,statement
+SHE COMPETITION WIN,She wins the competition.,present,statement
+YESTERDAY HE PRIZE GET,He got a prize yesterday.,past,statement
+TEACHER REWARD GIVE,The teacher gives a reward.,present,statement
+SCHOOL DISCIPLINE IMPORTANT,School discipline is important.,present,statement
+HE GOOD BEHAVIOUR SHOW,He shows good behaviour.,present,statement
+WE COOPERATION WORK,We work with cooperation.,present,statement
+TEAMWORK HELP WIN,Teamwork helps win.,present,statement
+SHE MY PARTNER,She is my partner.,present,statement
+HE CLASS PREFECT,He is a class prefect.,present,statement
+SHE MY CLASSMATE,She is my classmate.,present,statement
+HE MY SCHOOLMATE,He is my schoolmate.,present,statement
+TODAY VISITOR COME,A visitor comes today.,present,statement
+GUARDIAN SCHOOL COME,The guardian comes to school.,present,statement
+SCHOOL STAFF HELP,The school staff helps.,present,statement
+TEACHER COLLEAGUE MEET,The teacher meets a colleague.,present,statement
+I COUNSELLOR TALK,I talk to the counsellor.,present,statement
+NURSE FIRST AID GIVE,The nurse gives first aid.,present,statement
+EMERGENCY TEACHER CALL,In an emergency call the teacher.,present,statement
+SCHOOL SAFETY IMPORTANT,School safety is important.,present,statement
+WE CLEANLINESS KEEP,We keep cleanliness.,present,statement
+I DUSTBIN PAPER THROW,I throw paper in the dustbin.,present,statement
+WE PAPER RECYCLE,We recycle paper.,present,statement
+I MUSIC LIKE,I like music.,present,statement
+WE PHYSICAL EDUCATION PLAY,We play in physical education.,present,statement
+TOMORROW CRICKET MATCH,Tomorrow is a cricket match.,present,statement
+COACH STUDENT TRAIN,The coach trains the student.,present,statement
+I IDENTITY CARD WEAR,I wear an identity card.,present,statement
+HE ID CARD FORGET,He forgets his ID card.,present,statement
+I SHOELACE TIE,I tie my shoelace.,present,statement
+TODAY SUNSHINE BRIGHT,Today the sunshine is bright.,present,statement
+SKY CLOUD HAVE,The sky has a cloud.,present,statement
+I READY,I am ready.,present,statement
+WE EXAM READY,We are ready for the exam.,present,statement
+HER NOTEBOOK NEAT,Her notebook is neat.,present,statement
+HIS DESK MESSY,His desk is messy.,present,statement
+THIS ACADEMIC YEAR GOOD,This academic year is good.,present,statement
+WE CURRICULAR ACTIVITY DO,We do curricular activities.,present,statement
+ANNUAL DAY TOMORROW,Annual day is tomorrow.,present,statement
+SCHOOL FUNCTION NICE,The school function is nice.,present,statement
+MORNING SESSION START,The morning session starts.,present,statement
+I LEAVE APPLICATION WRITE,I write a leave application.,present,statement
+YESTERDAY I LEAVE APPLICATION GIVE,I gave a leave application yesterday.,past,statement
+SHE CLASSROOM SIT NEG,She does not sit in the classroom.,present,negative
+HE HOMEWORK COMPLETE NEG,He does not complete homework.,present,negative
+WE BLACKBOARD CLEAN,We clean the blackboard.,present,statement
+THEY TEXTBOOK BRING,They bring a textbook.,present,statement
+SHE QUIZ WIN,She wins the quiz.,present,statement
+HE TIMETABLE FOLLOW,He follows the timetable.,present,statement
+I ATTENDANCE MARK,I mark attendance.,present,statement
+WE NOTICE BOARD CHECK,We check the notice board.,present,statement
+TOMORROW COMPETITION START,The competition will start tomorrow.,future,statement
+YESTERDAY COACH PRACTICE GIVE,The coach gave practice yesterday.,past,statement
+SHE RECESS LUNCH EAT,She eats lunch during recess.,present,statement
+HE DUSTBIN USE NEG,He does not use the dustbin.,present,negative
+WE CLASSROOM RECYCLE,We recycle in the classroom.,present,statement
+I CLASSMATE HELP,I help a classmate.,present,statement
+SHE SCHOOLMATE MEET,She meets a schoolmate.,present,statement
+YESTERDAY VISITOR SCHOOL SEE,The visitor saw the school yesterday.,past,statement
+TEACHER HANDOUT CHECK,The teacher checks the handout.,present,statement
+I WORKSHEET COMPLETE,I complete the worksheet.,present,statement
+HE PARAGRAPH READ,He reads a paragraph.,present,statement
+SHE ALPHABET WRITE,She writes the alphabet.,present,statement
+WE SPELLING LEARN,We learn spelling.,present,statement
+TEACHER VOCABULARY TEACH,The teacher teaches vocabulary.,present,statement
+I PRONUNCIATION LEARN,I learn pronunciation.,present,statement
+HE MEANING ASK,He asks the meaning.,present,statement
+SHE TRANSLATION CHECK,She checks the translation.,present,statement
+I SUMMARY READ,I read the summary.,present,statement
+HE EXAMPLE UNDERSTAND,He understands the example.,present,statement
+YOU INSTRUCTION UNDERSTAND,Do you understand the instruction?,present,question
+I PERMISSION GET,I get permission.,present,statement
+HE REMINDER FORGET,He forgets the reminder.,present,statement
+SHE ANNOUNCEMENT LISTEN,She listens to the announcement.,present,statement
+TOMORROW FIRST PERIOD SCIENCE,Tomorrow the first period is science.,future,statement
+I VACATION HAPPY,I am happy for vacation.,present,statement
+WE SCHOOL EVENT JOIN,We join the school event.,present,statement
+SHE PRIZE WIN,She wins a prize.,present,statement
+HE REWARD GET NEG,He does not get a reward.,present,negative
+I BEHAVIOUR IMPROVE,I improve behaviour.,present,statement
+WE TEAMWORK LEARN,We learn teamwork.,present,statement
+I PARTNER HELP,I help a partner.,present,statement
+PREFECT DISCIPLINE CHECK,The prefect checks discipline.,present,statement
+GUARDIAN TEACHER MEET,The guardian meets the teacher.,present,statement
+STAFF ROOM CLEAN,The staff room is clean.,present,statement
+I FIRST AID LEARN,I learn first aid.,present,statement
+WE SAFETY RULE FOLLOW,We follow safety rules.,present,statement
+HE CLEANLINESS LIKE,He likes cleanliness.,present,statement
+SHE MUSIC SING,She sings music.,present,statement
+YESTERDAY WE MATCH WIN,We won the match yesterday.,past,statement
+YOU ID CARD HAVE,Do you have an ID card?,present,question
+HIS SHOELACE OPEN,His shoelace is open.,present,statement
+I READY NEG,I am not ready.,present,negative
+HER HANDWRITING NEAT,Her handwriting is neat.,present,statement
+HIS ROOM MESSY NEG,His room is not messy.,present,negative
+ANNUAL FUNCTION NEXT WEEK,The annual function is next week.,future,statement
+EVENING SESSION END,The evening session ends.,present,statement
+SHE APPLICATION SIGN,She signs the application.,present,statement
