@@ -1051,3 +1051,73 @@ SHE DESK CLEAN,She cleans a desk.,present,statement
 YESTERDAY SHE DESK CLEAN,She cleaned a desk yesterday.,past,statement
 TOMORROW SHE DESK CLEAN,She will clean a desk tomorrow.,future,statement
 SHE DESK CLEAN NEG,She does not clean a desk.,present,negative
+HE ME HIT,He hits me.,present,statement
+YESTERDAY HE ME HIT,He hit me yesterday.,past,statement
+SHE ME PUSH,She pushes me.,present,statement
+YESTERDAY HE LINE ME PUSH,He pushed me in the line yesterday.,past,statement
+HE MY PENCIL TAKE,He took my pencil.,past,statement
+SHE MY ERASER TAKE,She took my eraser.,past,statement
+HE MY SCALE BREAK,He broke my scale.,past,statement
+SHE MY NOTEBOOK TEAR,She tore my notebook.,past,statement
+HE CLASSROOM NOISE MAKE,He makes noise in the classroom.,present,statement
+THEY LOUD TALK,They are talking loudly.,present,statement
+SHE ME DISTURB,She disturbs me.,present,statement
+HE ME TEASE,He teases me.,present,statement
+YESTERDAY HE ME TEASE,He teased me yesterday.,past,statement
+HE MY SEAT SIT,He sits in my seat.,present,statement
+SHE BENCH SHARE NEG,She does not share the bench.,present,negative
+SOMEONE MY LUNCHBOX STEAL,Someone stole my lunchbox.,past,statement
+SOMEONE MY WATER BOTTLE STEAL,Someone stole my water bottle.,past,statement
+SOMEONE MY PEN STEAL,Someone stole my pen.,past,statement
+HE FLOOR PAPER THROW,He throws paper on the floor.,present,statement
+SHE MY BOOK WATER SPILL,She spilled water on my book.,past,statement
+HE MY HOMEWORK COPY,He copies my homework.,present,statement
+SHE TEST COPY,She copies in the test.,present,statement
+HE ME BAD WORD SAY,He said bad words to me.,past,statement
+THEY QUEUE BREAK,They break the queue.,present,statement
+HE MY BAG HIDE,He hid my school bag.,past,statement
+SHE MY CHALK TAKE,She took my chalk.,past,statement
+CLASSROOM FAN WORK NEG,The classroom fan does not work.,present,negative
+CLASSROOM VERY HOT,The classroom is very hot.,present,statement
+CLASSROOM LIGHT WORK NEG,The classroom light does not work.,present,negative
+CLASSROOM VERY DARK,The classroom is very dark.,present,statement
+MY CHAIR BROKEN,My chair is broken.,present,statement
+MY DESK BROKEN,My desk is broken.,present,statement
+BLACKBOARD VERY DIRTY,The blackboard is very dirty.,present,statement
+CLASSROOM FLOOR DIRTY,The classroom floor is dirty.,present,statement
+WASHROOM VERY DIRTY,The washroom is very dirty.,present,statement
+WASHROOM WATER HAVE NEG,The washroom has no water.,present,negative
+DRINKING WATER DIRTY,The drinking water is dirty.,present,statement
+DRINKING WATER HOT,The drinking water is hot.,present,statement
+WINDOW GLASS BROKEN,The window glass is broken.,present,statement
+RAIN WINDOW COME,Rain comes through the window.,present,statement
+DOOR LOCK BROKEN,The door lock is broken.,present,statement
+CLASSROOM VERY NOISY,The classroom is very noisy.,present,statement
+SCHOOL BUS VERY CROWDED,The school bus is very crowded.,present,statement
+SCHOOL BUS SEAT HAVE NEG,The school bus has no seat.,present,negative
+CANTEEN FOOD COLD,The canteen food is cold.,present,statement
+DUSTBIN FULL,The dustbin is full.,present,statement
+BLACKBOARD TEXT SMALL,The blackboard writing is too small.,present,statement
+I TEACHER HEAR NEG,I cannot hear the teacher.,present,negative
+TEACHER VERY FAST SPEAK,The teacher speaks very fast.,present,statement
+TODAY HOMEWORK TOO MUCH,Today homework is too much.,present,statement
+YESTERDAY TEST VERY DIFFICULT,The test was very difficult yesterday.,past,statement
+MATH QUESTION VERY HARD,The math question is very hard.,present,statement
+BOOK PAGE MISSING,A book page is missing.,present,statement
+WORKSHEET PRINT CLEAR NEG,The worksheet print is not clear.,present,negative
+TIMETABLE CONFUSING,The timetable is confusing.,present,statement
+RECESS TIME VERY SHORT,The recess time is very short.,present,statement
+MY MARK WRONG,My mark is wrong.,present,statement
+TEACHER MY HOMEWORK CHECK NEG,The teacher did not check my homework.,past,negative
+I HEADACHE HAVE,I have a headache.,present,statement
+I STOMACH ACHE HAVE,I have a stomach ache.,present,statement
+I FEVER HAVE,I have a fever.,present,statement
+I TOOTHACHE HAVE,I have a toothache.,present,statement
+I PLAYGROUND FALL,I fell in the playground.,past,statement
+MY KNEE HURT,My knee hurts.,present,statement
+MY LEG PAIN,My leg pains.,present,statement
+MY HAND CUT,My hand is cut.,present,statement
+I DIZZY FEEL,I feel dizzy.,present,statement
+I VOMIT FEEL,I feel like vomiting.,present,statement
+MY EYE PAIN,My eye pains.,present,statement
+I EARACHE HAVE,I have an earache.,present,statement

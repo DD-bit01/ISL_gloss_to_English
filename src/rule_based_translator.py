@@ -114,6 +114,20 @@ VERB_CONJUGATIONS = {
     "PREPARE":   {"I":"prepare","HE":"prepares","SHE":"prepares","YOU":"prepare","WE":"prepare","THEY":"prepare","IT":"prepares","DEFAULT":"prepare"},
     "FILL":      {"I":"fill",   "HE":"fills",   "SHE":"fills",   "YOU":"fill",  "WE":"fill",  "THEY":"fill",  "IT":"fills",  "DEFAULT":"fill"},
     "RING":      {"I":"ring",   "HE":"rings",   "SHE":"rings",   "YOU":"ring",  "WE":"ring",  "THEY":"ring",  "IT":"rings",  "DEFAULT":"ring"},
+    "HIT":       {"I":"hit",    "HE":"hits",    "SHE":"hits",    "YOU":"hit",   "WE":"hit",   "THEY":"hit",   "IT":"hits",   "DEFAULT":"hit"},
+    "PUSH":      {"I":"push",   "HE":"pushes",  "SHE":"pushes",  "YOU":"push",  "WE":"push",  "THEY":"push",  "IT":"pushes", "DEFAULT":"push"},
+    "TEAR":      {"I":"tear",   "HE":"tears",   "SHE":"tears",   "YOU":"tear",  "WE":"tear",  "THEY":"tear",  "IT":"tears",  "DEFAULT":"tear"},
+    "DISTURB":   {"I":"disturb","HE":"disturbs","SHE":"disturbs","YOU":"disturb","WE":"disturb","THEY":"disturb","IT":"disturbs","DEFAULT":"disturb"},
+    "TEASE":     {"I":"tease",  "HE":"teases",  "SHE":"teases",  "YOU":"tease", "WE":"tease", "THEY":"tease", "IT":"teases", "DEFAULT":"tease"},
+    "STEAL":     {"I":"steal",  "HE":"steals",  "SHE":"steals",  "YOU":"steal", "WE":"steal", "THEY":"steal", "IT":"steals", "DEFAULT":"steal"},
+    "SPILL":     {"I":"spill",  "HE":"spills",  "SHE":"spills",  "YOU":"spill", "WE":"spill", "THEY":"spill", "IT":"spills", "DEFAULT":"spill"},
+    "COPY":      {"I":"copy",   "HE":"copies",  "SHE":"copies",  "YOU":"copy",  "WE":"copy",  "THEY":"copy",  "IT":"copies", "DEFAULT":"copy"},
+    "HIDE":      {"I":"hide",   "HE":"hides",   "SHE":"hides",   "YOU":"hide",  "WE":"hide",  "THEY":"hide",  "IT":"hides",  "DEFAULT":"hide"},
+    "HEAR":      {"I":"hear",   "HE":"hears",   "SHE":"hears",   "YOU":"hear",  "WE":"hear",  "THEY":"hear",  "IT":"hears",  "DEFAULT":"hear"},
+    "FALL":      {"I":"fall",   "HE":"falls",   "SHE":"falls",   "YOU":"fall",  "WE":"fall",  "THEY":"fall",  "IT":"falls",  "DEFAULT":"fall"},
+    "HURT":      {"I":"hurt",   "HE":"hurts",   "SHE":"hurts",   "YOU":"hurt",  "WE":"hurt",  "THEY":"hurt",  "IT":"hurts",  "DEFAULT":"hurt"},
+    "PAIN":      {"I":"pain",   "HE":"pains",   "SHE":"pains",   "YOU":"pain",  "WE":"pain",  "THEY":"pain",  "IT":"pains",  "DEFAULT":"pain"},
+    "FEEL":      {"I":"feel",   "HE":"feels",   "SHE":"feels",   "YOU":"feel",  "WE":"feel",  "THEY":"feel",  "IT":"feels",  "DEFAULT":"feel"},
 }
 
 # Past tense: verb base → past form
@@ -142,6 +156,10 @@ PAST_TENSE = {
     "WASH":"washed","EXPLAIN":"explained","LEND":"lent","LOSE":"lost","BREAK":"broke",
     "POLISH":"polished","COMB":"combed","CUT":"cut","STICK":"stuck","RECITE":"recited",
     "PREPARE":"prepared","FILL":"filled","RING":"rang",
+    "HIT":"hit","PUSH":"pushed","TEAR":"tore","DISTURB":"disturbed",
+    "TEASE":"teased","STEAL":"stole","SPILL":"spilled","COPY":"copied",
+    "HIDE":"hid","HEAR":"heard","FALL":"fell","HURT":"hurt",
+    "PAIN":"pained","FEEL":"felt",
 }
 
 # REVERSE past-tense map: inflected form → base verb
@@ -206,6 +224,7 @@ ADJECTIVES = {
     "HOT","COLD","WARM","CLEAN","DIRTY","BUSY","FREE","READY",
     "AFRAID","BORED","EXCITED","SURPRISED","PROUD","SORRY","FINE",
     "NEAT","MESSY","BRIGHT","IMPORTANT","NICE","OPEN","HEAVY","SHARP","FULL","LATE","PRESENT","ABSENT",
+    "BROKEN","DARK","NOISY","CROWDED","DIFFICULT","HARD","MISSING","CONFUSING","WRONG","DIZZY",
 }
 
 # Identity nouns (use "a/an" with BE)
