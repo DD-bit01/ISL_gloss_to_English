@@ -411,3 +411,643 @@ HIS ROOM MESSY NEG,His room is not messy.,present,negative
 ANNUAL FUNCTION NEXT WEEK,The annual function is next week.,future,statement
 EVENING SESSION END,The evening session ends.,present,statement
 SHE APPLICATION SIGN,She signs the application.,present,statement
+I ERASER BRING,I bring an eraser.,present,statement
+HE ERASER HAVE,He has an eraser.,present,statement
+SHE ERASER USE,She uses an eraser.,present,statement
+I ERASER FORGOT,I forgot an eraser.,past,statement
+YESTERDAY I ERASER LOSE,I lost an eraser yesterday.,past,statement
+YOU ERASER HAVE,Do you have an eraser?,present,question
+I ERASER NEED,I need an eraser.,present,statement
+HE ERASER BRING NEG,He does not bring an eraser.,present,negative
+TOMORROW I ERASER BRING,I will bring an eraser tomorrow.,future,statement
+I SHARPENER BRING,I bring a sharpener.,present,statement
+HE SHARPENER HAVE,He has a sharpener.,present,statement
+SHE SHARPENER USE,She uses a sharpener.,present,statement
+I SHARPENER FORGOT,I forgot a sharpener.,past,statement
+YESTERDAY I SHARPENER LOSE,I lost a sharpener yesterday.,past,statement
+YOU SHARPENER HAVE,Do you have a sharpener?,present,question
+I SHARPENER NEED,I need a sharpener.,present,statement
+HE SHARPENER BRING NEG,He does not bring a sharpener.,present,negative
+TOMORROW I SHARPENER BRING,I will bring a sharpener tomorrow.,future,statement
+I RULER BRING,I bring a ruler.,present,statement
+HE RULER HAVE,He has a ruler.,present,statement
+SHE RULER USE,She uses a ruler.,present,statement
+I RULER FORGOT,I forgot a ruler.,past,statement
+YESTERDAY I RULER LOSE,I lost a ruler yesterday.,past,statement
+YOU RULER HAVE,Do you have a ruler?,present,question
+I RULER NEED,I need a ruler.,present,statement
+HE RULER BRING NEG,He does not bring a ruler.,present,negative
+TOMORROW I RULER BRING,I will bring a ruler tomorrow.,future,statement
+I SCALE BRING,I bring a scale.,present,statement
+HE SCALE HAVE,He has a scale.,present,statement
+SHE SCALE USE,She uses a scale.,present,statement
+I SCALE FORGOT,I forgot a scale.,past,statement
+YESTERDAY I SCALE LOSE,I lost a scale yesterday.,past,statement
+YOU SCALE HAVE,Do you have a scale?,present,question
+I SCALE NEED,I need a scale.,present,statement
+HE SCALE BRING NEG,He does not bring a scale.,present,negative
+TOMORROW I SCALE BRING,I will bring a scale tomorrow.,future,statement
+I CRAYON BRING,I bring a crayon.,present,statement
+HE CRAYON HAVE,He has a crayon.,present,statement
+SHE CRAYON USE,She uses a crayon.,present,statement
+I CRAYON FORGOT,I forgot a crayon.,past,statement
+YESTERDAY I CRAYON LOSE,I lost a crayon yesterday.,past,statement
+YOU CRAYON HAVE,Do you have a crayon?,present,question
+I CRAYON NEED,I need a crayon.,present,statement
+HE CRAYON BRING NEG,He does not bring a crayon.,present,negative
+TOMORROW I CRAYON BRING,I will bring a crayon tomorrow.,future,statement
+I GLUE BRING,I bring glue.,present,statement
+HE GLUE HAVE,He has glue.,present,statement
+SHE GLUE USE,She uses glue.,present,statement
+I GLUE FORGOT,I forgot glue.,past,statement
+YESTERDAY I GLUE LOSE,I lost glue yesterday.,past,statement
+YOU GLUE HAVE,Do you have glue?,present,question
+I GLUE NEED,I need glue.,present,statement
+HE GLUE BRING NEG,He does not bring glue.,present,negative
+TOMORROW I GLUE BRING,I will bring glue tomorrow.,future,statement
+I SCISSORS BRING,I bring scissors.,present,statement
+HE SCISSORS HAVE,He has scissors.,present,statement
+SHE SCISSORS USE,She uses scissors.,present,statement
+I SCISSORS FORGOT,I forgot scissors.,past,statement
+YESTERDAY I SCISSORS LOSE,I lost scissors yesterday.,past,statement
+YOU SCISSORS HAVE,Do you have scissors?,present,question
+I SCISSORS NEED,I need scissors.,present,statement
+HE SCISSORS BRING NEG,He does not bring scissors.,present,negative
+TOMORROW I SCISSORS BRING,I will bring scissors tomorrow.,future,statement
+I NOTEBOOK BRING,I bring a notebook.,present,statement
+HE NOTEBOOK HAVE,He has a notebook.,present,statement
+SHE NOTEBOOK USE,She uses a notebook.,present,statement
+I NOTEBOOK FORGOT,I forgot a notebook.,past,statement
+YESTERDAY I NOTEBOOK LOSE,I lost a notebook yesterday.,past,statement
+YOU NOTEBOOK HAVE,Do you have a notebook?,present,question
+I NOTEBOOK NEED,I need a notebook.,present,statement
+HE NOTEBOOK BRING NEG,He does not bring a notebook.,present,negative
+TOMORROW I NOTEBOOK BRING,I will bring a notebook tomorrow.,future,statement
+I DIARY BRING,I bring a diary.,present,statement
+HE DIARY HAVE,He has a diary.,present,statement
+SHE DIARY USE,She uses a diary.,present,statement
+I DIARY FORGOT,I forgot a diary.,past,statement
+YESTERDAY I DIARY LOSE,I lost a diary yesterday.,past,statement
+YOU DIARY HAVE,Do you have a diary?,present,question
+I DIARY NEED,I need a diary.,present,statement
+HE DIARY BRING NEG,He does not bring a diary.,present,negative
+TOMORROW I DIARY BRING,I will bring a diary tomorrow.,future,statement
+I FOLDER BRING,I bring a folder.,present,statement
+HE FOLDER HAVE,He has a folder.,present,statement
+SHE FOLDER USE,She uses a folder.,present,statement
+I FOLDER FORGOT,I forgot a folder.,past,statement
+YESTERDAY I FOLDER LOSE,I lost a folder yesterday.,past,statement
+YOU FOLDER HAVE,Do you have a folder?,present,question
+I FOLDER NEED,I need a folder.,present,statement
+HE FOLDER BRING NEG,He does not bring a folder.,present,negative
+TOMORROW I FOLDER BRING,I will bring a folder tomorrow.,future,statement
+I BAG BRING,I bring a school bag.,present,statement
+HE BAG HAVE,He has a school bag.,present,statement
+SHE BAG USE,She uses a school bag.,present,statement
+I BAG FORGOT,I forgot a school bag.,past,statement
+YESTERDAY I BAG LOSE,I lost a school bag yesterday.,past,statement
+YOU BAG HAVE,Do you have a school bag?,present,question
+I BAG NEED,I need a school bag.,present,statement
+HE BAG BRING NEG,He does not bring a school bag.,present,negative
+TOMORROW I BAG BRING,I will bring a school bag tomorrow.,future,statement
+I PENCIL BOX BRING,I bring a pencil box.,present,statement
+HE PENCIL BOX HAVE,He has a pencil box.,present,statement
+SHE PENCIL BOX USE,She uses a pencil box.,present,statement
+I PENCIL BOX FORGOT,I forgot a pencil box.,past,statement
+YESTERDAY I PENCIL BOX LOSE,I lost a pencil box yesterday.,past,statement
+YOU PENCIL BOX HAVE,Do you have a pencil box?,present,question
+I PENCIL BOX NEED,I need a pencil box.,present,statement
+HE PENCIL BOX BRING NEG,He does not bring a pencil box.,present,negative
+TOMORROW I PENCIL BOX BRING,I will bring a pencil box tomorrow.,future,statement
+I WATER BOTTLE BRING,I bring a water bottle.,present,statement
+HE WATER BOTTLE HAVE,He has a water bottle.,present,statement
+SHE WATER BOTTLE USE,She uses a water bottle.,present,statement
+I WATER BOTTLE FORGOT,I forgot a water bottle.,past,statement
+YESTERDAY I WATER BOTTLE LOSE,I lost a water bottle yesterday.,past,statement
+YOU WATER BOTTLE HAVE,Do you have a water bottle?,present,question
+I WATER BOTTLE NEED,I need a water bottle.,present,statement
+HE WATER BOTTLE BRING NEG,He does not bring a water bottle.,present,negative
+TOMORROW I WATER BOTTLE BRING,I will bring a water bottle tomorrow.,future,statement
+I COMPASS BRING,I bring a compass.,present,statement
+HE COMPASS HAVE,He has a compass.,present,statement
+SHE COMPASS USE,She uses a compass.,present,statement
+I COMPASS FORGOT,I forgot a compass.,past,statement
+YESTERDAY I COMPASS LOSE,I lost a compass yesterday.,past,statement
+YOU COMPASS HAVE,Do you have a compass?,present,question
+I COMPASS NEED,I need a compass.,present,statement
+HE COMPASS BRING NEG,He does not bring a compass.,present,negative
+TOMORROW I COMPASS BRING,I will bring a compass tomorrow.,future,statement
+I COLOR PENCIL BRING,I bring a colour pencil.,present,statement
+HE COLOR PENCIL HAVE,He has a colour pencil.,present,statement
+SHE COLOR PENCIL USE,She uses a colour pencil.,present,statement
+I COLOR PENCIL FORGOT,I forgot a colour pencil.,past,statement
+YESTERDAY I COLOR PENCIL LOSE,I lost a colour pencil yesterday.,past,statement
+YOU COLOR PENCIL HAVE,Do you have a colour pencil?,present,question
+I COLOR PENCIL NEED,I need a colour pencil.,present,statement
+HE COLOR PENCIL BRING NEG,He does not bring a colour pencil.,present,negative
+TOMORROW I COLOR PENCIL BRING,I will bring a colour pencil tomorrow.,future,statement
+I PAINTBRUSH BRING,I bring a paintbrush.,present,statement
+HE PAINTBRUSH HAVE,He has a paintbrush.,present,statement
+SHE PAINTBRUSH USE,She uses a paintbrush.,present,statement
+I PAINTBRUSH FORGOT,I forgot a paintbrush.,past,statement
+YESTERDAY I PAINTBRUSH LOSE,I lost a paintbrush yesterday.,past,statement
+YOU PAINTBRUSH HAVE,Do you have a paintbrush?,present,question
+I PAINTBRUSH NEED,I need a paintbrush.,present,statement
+HE PAINTBRUSH BRING NEG,He does not bring a paintbrush.,present,negative
+TOMORROW I PAINTBRUSH BRING,I will bring a paintbrush tomorrow.,future,statement
+I CHART PAPER BRING,I bring chart paper.,present,statement
+HE CHART PAPER HAVE,He has chart paper.,present,statement
+SHE CHART PAPER USE,She uses chart paper.,present,statement
+I CHART PAPER FORGOT,I forgot chart paper.,past,statement
+YESTERDAY I CHART PAPER LOSE,I lost chart paper yesterday.,past,statement
+YOU CHART PAPER HAVE,Do you have chart paper?,present,question
+I CHART PAPER NEED,I need chart paper.,present,statement
+HE CHART PAPER BRING NEG,He does not bring chart paper.,present,negative
+TOMORROW I CHART PAPER BRING,I will bring chart paper tomorrow.,future,statement
+I STAPLER BRING,I bring a stapler.,present,statement
+HE STAPLER HAVE,He has a stapler.,present,statement
+SHE STAPLER USE,She uses a stapler.,present,statement
+I STAPLER FORGOT,I forgot a stapler.,past,statement
+YESTERDAY I STAPLER LOSE,I lost a stapler yesterday.,past,statement
+YOU STAPLER HAVE,Do you have a stapler?,present,question
+I STAPLER NEED,I need a stapler.,present,statement
+HE STAPLER BRING NEG,He does not bring a stapler.,present,negative
+TOMORROW I STAPLER BRING,I will bring a stapler tomorrow.,future,statement
+I UNIFORM WEAR,I wear a uniform.,present,statement
+SHE UNIFORM WEAR,She wears a uniform.,present,statement
+HE UNIFORM WEAR NEG,He does not wear a uniform.,present,negative
+MY UNIFORM CLEAN,My uniform is clean.,present,statement
+YESTERDAY I UNIFORM WASH,I washed a uniform yesterday.,past,statement
+I SCHOOL TIE WEAR,I wear a school tie.,present,statement
+SHE SCHOOL TIE WEAR,She wears a school tie.,present,statement
+HE SCHOOL TIE WEAR NEG,He does not wear a school tie.,present,negative
+MY SCHOOL TIE CLEAN,My school tie is clean.,present,statement
+YESTERDAY I SCHOOL TIE WASH,I washed a school tie yesterday.,past,statement
+I BELT WEAR,I wear a belt.,present,statement
+SHE BELT WEAR,She wears a belt.,present,statement
+HE BELT WEAR NEG,He does not wear a belt.,present,negative
+MY BELT CLEAN,My belt is clean.,present,statement
+YESTERDAY I BELT WASH,I washed a belt yesterday.,past,statement
+I SHOES WEAR,I wear shoes.,present,statement
+SHE SHOES WEAR,She wears shoes.,present,statement
+HE SHOES WEAR NEG,He does not wear shoes.,present,negative
+MY SHOES CLEAN,My shoes is clean.,present,statement
+YESTERDAY I SHOES WASH,I washed shoes yesterday.,past,statement
+I SOCKS WEAR,I wear socks.,present,statement
+SHE SOCKS WEAR,She wears socks.,present,statement
+HE SOCKS WEAR NEG,He does not wear socks.,present,negative
+MY SOCKS CLEAN,My socks is clean.,present,statement
+YESTERDAY I SOCKS WASH,I washed socks yesterday.,past,statement
+I BADGE WEAR,I wear a badge.,present,statement
+SHE BADGE WEAR,She wears a badge.,present,statement
+HE BADGE WEAR NEG,He does not wear a badge.,present,negative
+MY BADGE CLEAN,My badge is clean.,present,statement
+YESTERDAY I BADGE WASH,I washed a badge yesterday.,past,statement
+I SWEATER WEAR,I wear a sweater.,present,statement
+SHE SWEATER WEAR,She wears a sweater.,present,statement
+HE SWEATER WEAR NEG,He does not wear a sweater.,present,negative
+MY SWEATER CLEAN,My sweater is clean.,present,statement
+YESTERDAY I SWEATER WASH,I washed a sweater yesterday.,past,statement
+I RAINCOAT WEAR,I wear a raincoat.,present,statement
+SHE RAINCOAT WEAR,She wears a raincoat.,present,statement
+HE RAINCOAT WEAR NEG,He does not wear a raincoat.,present,negative
+MY RAINCOAT CLEAN,My raincoat is clean.,present,statement
+YESTERDAY I RAINCOAT WASH,I washed a raincoat yesterday.,past,statement
+I UMBRELLA WEAR,I wear an umbrella.,present,statement
+SHE UMBRELLA WEAR,She wears an umbrella.,present,statement
+HE UMBRELLA WEAR NEG,He does not wear an umbrella.,present,negative
+MY UMBRELLA CLEAN,My umbrella is clean.,present,statement
+YESTERDAY I UMBRELLA WASH,I washed an umbrella yesterday.,past,statement
+I GLASSES WEAR,I wear glasses.,present,statement
+SHE GLASSES WEAR,She wears glasses.,present,statement
+HE GLASSES WEAR NEG,He does not wear glasses.,present,negative
+MY GLASSES CLEAN,My glasses is clean.,present,statement
+YESTERDAY I GLASSES WASH,I washed glasses yesterday.,past,statement
+I WATCH WEAR,I wear a watch.,present,statement
+SHE WATCH WEAR,She wears a watch.,present,statement
+HE WATCH WEAR NEG,He does not wear a watch.,present,negative
+MY WATCH CLEAN,My watch is clean.,present,statement
+YESTERDAY I WATCH WASH,I washed a watch yesterday.,past,statement
+I HANDKERCHIEF WEAR,I wear a handkerchief.,present,statement
+SHE HANDKERCHIEF WEAR,She wears a handkerchief.,present,statement
+HE HANDKERCHIEF WEAR NEG,He does not wear a handkerchief.,present,negative
+MY HANDKERCHIEF CLEAN,My handkerchief is clean.,present,statement
+YESTERDAY I HANDKERCHIEF WASH,I washed a handkerchief yesterday.,past,statement
+I LIBRARY GO,I go to the library.,present,statement
+WE LIBRARY GO,We go to the library.,present,statement
+YESTERDAY SHE LIBRARY GO,She went to the library yesterday.,past,statement
+TOMORROW HE LIBRARY GO,He will go to the library tomorrow.,future,statement
+TEACHER LIBRARY WAIT,The teacher waits at the library.,present,statement
+I COMPUTER LAB GO,I go to the computer lab.,present,statement
+WE COMPUTER LAB GO,We go to the computer lab.,present,statement
+YESTERDAY SHE COMPUTER LAB GO,She went to the computer lab yesterday.,past,statement
+TOMORROW HE COMPUTER LAB GO,He will go to the computer lab tomorrow.,future,statement
+TEACHER COMPUTER LAB WAIT,The teacher waits at the computer lab.,present,statement
+I SCIENCE LAB GO,I go to the science lab.,present,statement
+WE SCIENCE LAB GO,We go to the science lab.,present,statement
+YESTERDAY SHE SCIENCE LAB GO,She went to the science lab yesterday.,past,statement
+TOMORROW HE SCIENCE LAB GO,He will go to the science lab tomorrow.,future,statement
+TEACHER SCIENCE LAB WAIT,The teacher waits at the science lab.,present,statement
+I CANTEEN GO,I go to the canteen.,present,statement
+WE CANTEEN GO,We go to the canteen.,present,statement
+YESTERDAY SHE CANTEEN GO,She went to the canteen yesterday.,past,statement
+TOMORROW HE CANTEEN GO,He will go to the canteen tomorrow.,future,statement
+TEACHER CANTEEN WAIT,The teacher waits at the canteen.,present,statement
+I WASHROOM GO,I go to the washroom.,present,statement
+WE WASHROOM GO,We go to the washroom.,present,statement
+YESTERDAY SHE WASHROOM GO,She went to the washroom yesterday.,past,statement
+TOMORROW HE WASHROOM GO,He will go to the washroom tomorrow.,future,statement
+TEACHER WASHROOM WAIT,The teacher waits at the washroom.,present,statement
+I ASSEMBLY GROUND GO,I go to the assembly ground.,present,statement
+WE ASSEMBLY GROUND GO,We go to the assembly ground.,present,statement
+YESTERDAY SHE ASSEMBLY GROUND GO,She went to the assembly ground yesterday.,past,statement
+TOMORROW HE ASSEMBLY GROUND GO,He will go to the assembly ground tomorrow.,future,statement
+TEACHER ASSEMBLY GROUND WAIT,The teacher waits at the assembly ground.,present,statement
+I ART ROOM GO,I go to the art room.,present,statement
+WE ART ROOM GO,We go to the art room.,present,statement
+YESTERDAY SHE ART ROOM GO,She went to the art room yesterday.,past,statement
+TOMORROW HE ART ROOM GO,He will go to the art room tomorrow.,future,statement
+TEACHER ART ROOM WAIT,The teacher waits at the art room.,present,statement
+I MUSIC ROOM GO,I go to the music room.,present,statement
+WE MUSIC ROOM GO,We go to the music room.,present,statement
+YESTERDAY SHE MUSIC ROOM GO,She went to the music room yesterday.,past,statement
+TOMORROW HE MUSIC ROOM GO,He will go to the music room tomorrow.,future,statement
+TEACHER MUSIC ROOM WAIT,The teacher waits at the music room.,present,statement
+I SPORTS ROOM GO,I go to the sports room.,present,statement
+WE SPORTS ROOM GO,We go to the sports room.,present,statement
+YESTERDAY SHE SPORTS ROOM GO,She went to the sports room yesterday.,past,statement
+TOMORROW HE SPORTS ROOM GO,He will go to the sports room tomorrow.,future,statement
+TEACHER SPORTS ROOM WAIT,The teacher waits at the sports room.,present,statement
+I PRINCIPAL OFFICE GO,I go to the principal office.,present,statement
+WE PRINCIPAL OFFICE GO,We go to the principal office.,present,statement
+YESTERDAY SHE PRINCIPAL OFFICE GO,She went to the principal office yesterday.,past,statement
+TOMORROW HE PRINCIPAL OFFICE GO,He will go to the principal office tomorrow.,future,statement
+TEACHER PRINCIPAL OFFICE WAIT,The teacher waits at the principal office.,present,statement
+I BUS STOP GO,I go to the bus stop.,present,statement
+WE BUS STOP GO,We go to the bus stop.,present,statement
+YESTERDAY SHE BUS STOP GO,She went to the bus stop yesterday.,past,statement
+TOMORROW HE BUS STOP GO,He will go to the bus stop tomorrow.,future,statement
+TEACHER BUS STOP WAIT,The teacher waits at the bus stop.,present,statement
+I SCHOOL GATE GO,I go to the school gate.,present,statement
+WE SCHOOL GATE GO,We go to the school gate.,present,statement
+YESTERDAY SHE SCHOOL GATE GO,She went to the school gate yesterday.,past,statement
+TOMORROW HE SCHOOL GATE GO,He will go to the school gate tomorrow.,future,statement
+TEACHER SCHOOL GATE WAIT,The teacher waits at the school gate.,present,statement
+I MATH LIKE,I like math.,present,statement
+SHE MATH STUDY,She studies math.,present,statement
+HE MATH STUDY NEG,He does not study math.,present,negative
+TODAY WE MATH CLASS HAVE,We have math class today.,present,statement
+TOMORROW WE MATH EXAM HAVE,We will have math exam tomorrow.,future,statement
+YESTERDAY TEACHER MATH TEACH,The teacher taught math yesterday.,past,statement
+I SCIENCE LIKE,I like science.,present,statement
+SHE SCIENCE STUDY,She studies science.,present,statement
+HE SCIENCE STUDY NEG,He does not study science.,present,negative
+TODAY WE SCIENCE CLASS HAVE,We have science class today.,present,statement
+TOMORROW WE SCIENCE EXAM HAVE,We will have science exam tomorrow.,future,statement
+YESTERDAY TEACHER SCIENCE TEACH,The teacher taught science yesterday.,past,statement
+I ENGLISH LIKE,I like English.,present,statement
+SHE ENGLISH STUDY,She studies English.,present,statement
+HE ENGLISH STUDY NEG,He does not study English.,present,negative
+TODAY WE ENGLISH CLASS HAVE,We have English class today.,present,statement
+TOMORROW WE ENGLISH EXAM HAVE,We will have English exam tomorrow.,future,statement
+YESTERDAY TEACHER ENGLISH TEACH,The teacher taught English yesterday.,past,statement
+I HINDI LIKE,I like Hindi.,present,statement
+SHE HINDI STUDY,She studies Hindi.,present,statement
+HE HINDI STUDY NEG,He does not study Hindi.,present,negative
+TODAY WE HINDI CLASS HAVE,We have Hindi class today.,present,statement
+TOMORROW WE HINDI EXAM HAVE,We will have Hindi exam tomorrow.,future,statement
+YESTERDAY TEACHER HINDI TEACH,The teacher taught Hindi yesterday.,past,statement
+I HISTORY LIKE,I like history.,present,statement
+SHE HISTORY STUDY,She studies history.,present,statement
+HE HISTORY STUDY NEG,He does not study history.,present,negative
+TODAY WE HISTORY CLASS HAVE,We have history class today.,present,statement
+TOMORROW WE HISTORY EXAM HAVE,We will have history exam tomorrow.,future,statement
+YESTERDAY TEACHER HISTORY TEACH,The teacher taught history yesterday.,past,statement
+I GEOGRAPHY LIKE,I like geography.,present,statement
+SHE GEOGRAPHY STUDY,She studies geography.,present,statement
+HE GEOGRAPHY STUDY NEG,He does not study geography.,present,negative
+TODAY WE GEOGRAPHY CLASS HAVE,We have geography class today.,present,statement
+TOMORROW WE GEOGRAPHY EXAM HAVE,We will have geography exam tomorrow.,future,statement
+YESTERDAY TEACHER GEOGRAPHY TEACH,The teacher taught geography yesterday.,past,statement
+I COMPUTER LIKE,I like computer.,present,statement
+SHE COMPUTER STUDY,She studies computer.,present,statement
+HE COMPUTER STUDY NEG,He does not study computer.,present,negative
+TODAY WE COMPUTER CLASS HAVE,We have computer class today.,present,statement
+TOMORROW WE COMPUTER EXAM HAVE,We will have computer exam tomorrow.,future,statement
+YESTERDAY TEACHER COMPUTER TEACH,The teacher taught computer yesterday.,past,statement
+I DRAWING LIKE,I like drawing.,present,statement
+SHE DRAWING STUDY,She studies drawing.,present,statement
+HE DRAWING STUDY NEG,He does not study drawing.,present,negative
+TODAY WE DRAWING CLASS HAVE,We have drawing class today.,present,statement
+TOMORROW WE DRAWING EXAM HAVE,We will have drawing exam tomorrow.,future,statement
+YESTERDAY TEACHER DRAWING TEACH,The teacher taught drawing yesterday.,past,statement
+I GENERAL KNOWLEDGE LIKE,I like general knowledge.,present,statement
+SHE GENERAL KNOWLEDGE STUDY,She studies general knowledge.,present,statement
+HE GENERAL KNOWLEDGE STUDY NEG,He does not study general knowledge.,present,negative
+TODAY WE GENERAL KNOWLEDGE CLASS HAVE,We have general knowledge class today.,present,statement
+TOMORROW WE GENERAL KNOWLEDGE EXAM HAVE,We will have general knowledge exam tomorrow.,future,statement
+YESTERDAY TEACHER GENERAL KNOWLEDGE TEACH,The teacher taught general knowledge yesterday.,past,statement
+I WATER DRINK PERMISSION,May I drink water?,present,question
+I WASHROOM GO PERMISSION,May I go to the washroom?,present,question
+I CLASSROOM ENTER PERMISSION,May I come into the classroom?,present,question
+I PENCIL SHARPEN PERMISSION,May I sharpen my pencil?,present,question
+PLEASE PENCIL LEND,Please lend me a pencil.,present,statement
+PLEASE ERASER LEND,Please lend me an eraser.,present,statement
+PLEASE SCALE LEND,Please lend me a scale.,present,statement
+MY PENCIL BREAK,My pencil broke.,past,statement
+MY PEN INK FINISH,My pen ink finished.,past,statement
+I QUESTION UNDERSTAND NEG,I do not understand the question.,present,negative
+PLEASE TEACHER EXPLAIN AGAIN,Teacher please explain again.,present,statement
+PLEASE SLOW SPEAK,Please speak slowly.,present,statement
+PLEASE LOUD SPEAK,Please speak loudly.,present,statement
+BLACKBOARD SEE NEG,I cannot see the blackboard.,present,negative
+YOU PAGE TEN OPEN,Open page ten.,present,statement
+WE PAGE FIVE READ,We read page five.,present,statement
+YOU FAN ON,Switch on the fan.,present,statement
+YOU FAN OFF,Turn off the fan.,present,statement
+YOU LIGHT ON,Switch on the light.,present,statement
+YOU WINDOW OPEN,Open the window.,present,statement
+YOU WINDOW CLOSE,Close the window.,present,statement
+YOU DOOR CLOSE,Close the door.,present,statement
+WE LINE STAND,We stand in a line.,present,statement
+CLASSROOM QUIET KEEP,Keep quiet in the classroom.,present,statement
+BELL RING,The bell rings.,present,statement
+YESTERDAY BELL RING EARLY,The bell rang early yesterday.,past,statement
+MORNING ASSEMBLY START,Morning assembly starts.,present,statement
+WE PRAYER SING,We sing a prayer.,present,statement
+WE NATIONAL ANTHEM SING,We sing the national anthem.,present,statement
+I SCHOOL BUS COME,I come by school bus.,present,statement
+HE BICYCLE SCHOOL COME,He comes to school by bicycle.,present,statement
+SHE WALK SCHOOL COME,She walks to school.,present,statement
+TODAY SCHOOL BUS LATE,The school bus is late today.,present,statement
+I LUNCH FRIEND SHARE,I share lunch with my friend.,present,statement
+SHE TIFFIN EAT,She eats tiffin.,present,statement
+HE WATER BOTTLE FILL,He fills his water bottle.,present,statement
+WE GROUP PROJECT DO,We do a group project.,present,statement
+TOMORROW SCIENCE EXHIBITION,Tomorrow is the science exhibition.,future,statement
+YESTERDAY SPORTS DAY,Yesterday was sports day.,past,statement
+I REPORT CARD GET,I get my report card.,present,statement
+TOMORROW PARENT TEACHER MEETING,Tomorrow is the parent teacher meeting.,future,statement
+TEACHER HOMEWORK GIVE,The teacher gives homework.,present,statement
+I HOMEWORK COMPLETE,I complete homework.,present,statement
+I HOMEWORK FORGET NEG,I do not forget homework.,present,negative
+YOU HOMEWORK COMPLETE,Did you complete homework?,past,question
+WHERE MY BAG,Where is my bag?,present,question
+WHERE MY LUNCHBOX,Where is my lunchbox?,present,question
+WHERE MY WATER BOTTLE,Where is my water bottle?,present,question
+WHERE MY NOTEBOOK,Where is my notebook?,present,question
+WHO CLASS MONITOR,Who is the class monitor?,present,question
+WHO TODAY ABSENT,Who is absent today?,present,question
+WHO TODAY PRESENT,Who is present today?,present,question
+HOW MANY STUDENT PRESENT,How many students are present?,present,question
+I TODAY PRESENT,I am present today.,present,statement
+HE TODAY ABSENT,He is absent today.,present,statement
+YESTERDAY SHE ABSENT,She was absent yesterday.,past,statement
+TOMORROW I ABSENT,I will be absent tomorrow.,future,statement
+I SICK LEAVE NEED,I need sick leave.,present,statement
+TEACHER CHALK WRITE,The teacher writes with chalk.,present,statement
+WE DUSTER BLACKBOARD CLEAN,We clean the blackboard with a duster.,present,statement
+I DESK SIT,I sit at my desk.,present,statement
+HE BENCH SIT,He sits on the bench.,present,statement
+SHE FRONT ROW SIT,She sits in the front row.,present,statement
+I BACK ROW SIT,I sit in the back row.,present,statement
+WE STORYBOOK READ,We read a storybook.,present,statement
+I LIBRARY BOOK BORROW,I borrow a book from the library.,present,statement
+TOMORROW I LIBRARY BOOK RETURN,I will return the library book tomorrow.,future,statement
+HE COMPUTER TYPING PRACTICE,He practices typing on the computer.,present,statement
+WE DRAWING COMPETITION JOIN,We join the drawing competition.,present,statement
+SHE COLOR PENCIL DRAW,She draws with a colour pencil.,present,statement
+I SCISSORS PAPER CUT,I cut paper with scissors.,present,statement
+WE GLUE CHART STICK,We stick the chart with glue.,present,statement
+HE RULER LINE DRAW,He draws a line with a ruler.,present,statement
+SHE ERASER MISTAKE CLEAN,She cleans the mistake with an eraser.,present,statement
+I SHARPENER PENCIL SHARPEN,I sharpen the pencil with a sharpener.,present,statement
+HE COMPASS CIRCLE DRAW,He draws a circle with a compass.,present,statement
+WE CALCULATOR MATH SOLVE NEG,We do not solve math with a calculator.,present,negative
+I TABLE LEARN,I learn multiplication tables.,present,statement
+SHE POEM RECITE,She recites a poem.,present,statement
+HE ESSAY WRITE,He writes an essay.,present,statement
+WE SPELLING TEST WRITE,We write a spelling test.,present,statement
+I GRAMMAR RULE LEARN,I learn grammar rules.,present,statement
+TEACHER GOOD MARK GIVE,The teacher gives good marks.,present,statement
+I EXAM PASS,I pass the exam.,present,statement
+WE EXAM PREPARE,We prepare for the exam.,present,statement
+TOMORROW HOLIDAY,Tomorrow is a holiday.,future,statement
+SUNDAY SCHOOL CLOSE,School is closed on Sunday.,present,statement
+MORNING SCHOOL START EIGHT,School starts at eight in the morning.,present,statement
+AFTERNOON SCHOOL END TWO,School ends at two in the afternoon.,present,statement
+I HOMEWORK EVENING DO,I do homework in the evening.,present,statement
+WE PLAYGROUND FOOTBALL PLAY,We play football in the playground.,present,statement
+SHE BADMINTON PLAY,She plays badminton.,present,statement
+HE CHESS PLAY,He plays chess.,present,statement
+WE KHO KHO PLAY,We play kho kho.,present,statement
+I WATER DRINK BREAK,I drink water during the break.,present,statement
+WE HAND WASH LUNCH BEFORE,We wash hands before lunch.,present,statement
+SHE CLEAN UNIFORM WEAR,She wears a clean uniform.,present,statement
+HE SHOE POLISH,He polishes his shoes.,present,statement
+I HAIR COMB,I comb my hair.,present,statement
+MY BAG HEAVY,My school bag is heavy.,present,statement
+MY PENCIL SHARP,My pencil is sharp.,present,statement
+MY NOTEBOOK FULL,My notebook is full.,present,statement
+CLASSROOM CLEAN BRIGHT,The classroom is clean and bright.,present,statement
+TEACHER KIND HELPFUL,The teacher is kind and helpful.,present,statement
+SCHOOL FRIEND BEST,My school friend is the best.,present,statement
+I NOTEBOOK OPEN,I open a notebook.,present,statement
+YESTERDAY I NOTEBOOK OPEN,I opened a notebook yesterday.,past,statement
+TOMORROW I NOTEBOOK OPEN,I will open a notebook tomorrow.,future,statement
+I NOTEBOOK OPEN NEG,I do not open a notebook.,present,negative
+WE NOTEBOOK OPEN,We open a notebook.,present,statement
+YESTERDAY WE NOTEBOOK OPEN,We opened a notebook yesterday.,past,statement
+TOMORROW WE NOTEBOOK OPEN,We will open a notebook tomorrow.,future,statement
+WE NOTEBOOK OPEN NEG,We do not open a notebook.,present,negative
+THEY NOTEBOOK OPEN,They open a notebook.,present,statement
+YESTERDAY THEY NOTEBOOK OPEN,They opened a notebook yesterday.,past,statement
+TOMORROW THEY NOTEBOOK OPEN,They will open a notebook tomorrow.,future,statement
+THEY NOTEBOOK OPEN NEG,They do not open a notebook.,present,negative
+HE NOTEBOOK OPEN,He opens a notebook.,present,statement
+YESTERDAY HE NOTEBOOK OPEN,He opened a notebook yesterday.,past,statement
+TOMORROW HE NOTEBOOK OPEN,He will open a notebook tomorrow.,future,statement
+HE NOTEBOOK OPEN NEG,He does not open a notebook.,present,negative
+SHE NOTEBOOK OPEN,She opens a notebook.,present,statement
+YESTERDAY SHE NOTEBOOK OPEN,She opened a notebook yesterday.,past,statement
+TOMORROW SHE NOTEBOOK OPEN,She will open a notebook tomorrow.,future,statement
+SHE NOTEBOOK OPEN NEG,She does not open a notebook.,present,negative
+I TEXTBOOK CLOSE,I close a textbook.,present,statement
+YESTERDAY I TEXTBOOK CLOSE,I closed a textbook yesterday.,past,statement
+TOMORROW I TEXTBOOK CLOSE,I will close a textbook tomorrow.,future,statement
+I TEXTBOOK CLOSE NEG,I do not close a textbook.,present,negative
+WE TEXTBOOK CLOSE,We close a textbook.,present,statement
+YESTERDAY WE TEXTBOOK CLOSE,We closed a textbook yesterday.,past,statement
+TOMORROW WE TEXTBOOK CLOSE,We will close a textbook tomorrow.,future,statement
+WE TEXTBOOK CLOSE NEG,We do not close a textbook.,present,negative
+THEY TEXTBOOK CLOSE,They close a textbook.,present,statement
+YESTERDAY THEY TEXTBOOK CLOSE,They closed a textbook yesterday.,past,statement
+TOMORROW THEY TEXTBOOK CLOSE,They will close a textbook tomorrow.,future,statement
+THEY TEXTBOOK CLOSE NEG,They do not close a textbook.,present,negative
+HE TEXTBOOK CLOSE,He closes a textbook.,present,statement
+YESTERDAY HE TEXTBOOK CLOSE,He closed a textbook yesterday.,past,statement
+TOMORROW HE TEXTBOOK CLOSE,He will close a textbook tomorrow.,future,statement
+HE TEXTBOOK CLOSE NEG,He does not close a textbook.,present,negative
+SHE TEXTBOOK CLOSE,She closes a textbook.,present,statement
+YESTERDAY SHE TEXTBOOK CLOSE,She closed a textbook yesterday.,past,statement
+TOMORROW SHE TEXTBOOK CLOSE,She will close a textbook tomorrow.,future,statement
+SHE TEXTBOOK CLOSE NEG,She does not close a textbook.,present,negative
+I PEN BORROW,I borrow a pen.,present,statement
+YESTERDAY I PEN BORROW,I borrowed a pen yesterday.,past,statement
+TOMORROW I PEN BORROW,I will borrow a pen tomorrow.,future,statement
+I PEN BORROW NEG,I do not borrow a pen.,present,negative
+WE PEN BORROW,We borrow a pen.,present,statement
+YESTERDAY WE PEN BORROW,We borrowed a pen yesterday.,past,statement
+TOMORROW WE PEN BORROW,We will borrow a pen tomorrow.,future,statement
+WE PEN BORROW NEG,We do not borrow a pen.,present,negative
+THEY PEN BORROW,They borrow a pen.,present,statement
+YESTERDAY THEY PEN BORROW,They borrowed a pen yesterday.,past,statement
+TOMORROW THEY PEN BORROW,They will borrow a pen tomorrow.,future,statement
+THEY PEN BORROW NEG,They do not borrow a pen.,present,negative
+HE PEN BORROW,He borrows a pen.,present,statement
+YESTERDAY HE PEN BORROW,He borrowed a pen yesterday.,past,statement
+TOMORROW HE PEN BORROW,He will borrow a pen tomorrow.,future,statement
+HE PEN BORROW NEG,He does not borrow a pen.,present,negative
+SHE PEN BORROW,She borrows a pen.,present,statement
+YESTERDAY SHE PEN BORROW,She borrowed a pen yesterday.,past,statement
+TOMORROW SHE PEN BORROW,She will borrow a pen tomorrow.,future,statement
+SHE PEN BORROW NEG,She does not borrow a pen.,present,negative
+I BOOK RETURN,I return a book.,present,statement
+YESTERDAY I BOOK RETURN,I returned a book yesterday.,past,statement
+TOMORROW I BOOK RETURN,I will return a book tomorrow.,future,statement
+I BOOK RETURN NEG,I do not return a book.,present,negative
+WE BOOK RETURN,We return a book.,present,statement
+YESTERDAY WE BOOK RETURN,We returned a book yesterday.,past,statement
+TOMORROW WE BOOK RETURN,We will return a book tomorrow.,future,statement
+WE BOOK RETURN NEG,We do not return a book.,present,negative
+THEY BOOK RETURN,They return a book.,present,statement
+YESTERDAY THEY BOOK RETURN,They returned a book yesterday.,past,statement
+TOMORROW THEY BOOK RETURN,They will return a book tomorrow.,future,statement
+THEY BOOK RETURN NEG,They do not return a book.,present,negative
+HE BOOK RETURN,He returns a book.,present,statement
+YESTERDAY HE BOOK RETURN,He returned a book yesterday.,past,statement
+TOMORROW HE BOOK RETURN,He will return a book tomorrow.,future,statement
+HE BOOK RETURN NEG,He does not return a book.,present,negative
+SHE BOOK RETURN,She returns a book.,present,statement
+YESTERDAY SHE BOOK RETURN,She returned a book yesterday.,past,statement
+TOMORROW SHE BOOK RETURN,She will return a book tomorrow.,future,statement
+SHE BOOK RETURN NEG,She does not return a book.,present,negative
+I LUNCHBOX SHARE,I share a lunchbox.,present,statement
+YESTERDAY I LUNCHBOX SHARE,I shared a lunchbox yesterday.,past,statement
+TOMORROW I LUNCHBOX SHARE,I will share a lunchbox tomorrow.,future,statement
+I LUNCHBOX SHARE NEG,I do not share a lunchbox.,present,negative
+WE LUNCHBOX SHARE,We share a lunchbox.,present,statement
+YESTERDAY WE LUNCHBOX SHARE,We shared a lunchbox yesterday.,past,statement
+TOMORROW WE LUNCHBOX SHARE,We will share a lunchbox tomorrow.,future,statement
+WE LUNCHBOX SHARE NEG,We do not share a lunchbox.,present,negative
+THEY LUNCHBOX SHARE,They share a lunchbox.,present,statement
+YESTERDAY THEY LUNCHBOX SHARE,They shared a lunchbox yesterday.,past,statement
+TOMORROW THEY LUNCHBOX SHARE,They will share a lunchbox tomorrow.,future,statement
+THEY LUNCHBOX SHARE NEG,They do not share a lunchbox.,present,negative
+HE LUNCHBOX SHARE,He shares a lunchbox.,present,statement
+YESTERDAY HE LUNCHBOX SHARE,He shared a lunchbox yesterday.,past,statement
+TOMORROW HE LUNCHBOX SHARE,He will share a lunchbox tomorrow.,future,statement
+HE LUNCHBOX SHARE NEG,He does not share a lunchbox.,present,negative
+SHE LUNCHBOX SHARE,She shares a lunchbox.,present,statement
+YESTERDAY SHE LUNCHBOX SHARE,She shared a lunchbox yesterday.,past,statement
+TOMORROW SHE LUNCHBOX SHARE,She will share a lunchbox tomorrow.,future,statement
+SHE LUNCHBOX SHARE NEG,She does not share a lunchbox.,present,negative
+I WORKSHEET SOLVE,I solve a worksheet.,present,statement
+YESTERDAY I WORKSHEET SOLVE,I solved a worksheet yesterday.,past,statement
+TOMORROW I WORKSHEET SOLVE,I will solve a worksheet tomorrow.,future,statement
+I WORKSHEET SOLVE NEG,I do not solve a worksheet.,present,negative
+YESTERDAY WE WORKSHEET SOLVE,We solved a worksheet yesterday.,past,statement
+TOMORROW WE WORKSHEET SOLVE,We will solve a worksheet tomorrow.,future,statement
+WE WORKSHEET SOLVE NEG,We do not solve a worksheet.,present,negative
+THEY WORKSHEET SOLVE,They solve a worksheet.,present,statement
+YESTERDAY THEY WORKSHEET SOLVE,They solved a worksheet yesterday.,past,statement
+TOMORROW THEY WORKSHEET SOLVE,They will solve a worksheet tomorrow.,future,statement
+THEY WORKSHEET SOLVE NEG,They do not solve a worksheet.,present,negative
+HE WORKSHEET SOLVE,He solves a worksheet.,present,statement
+YESTERDAY HE WORKSHEET SOLVE,He solved a worksheet yesterday.,past,statement
+TOMORROW HE WORKSHEET SOLVE,He will solve a worksheet tomorrow.,future,statement
+HE WORKSHEET SOLVE NEG,He does not solve a worksheet.,present,negative
+SHE WORKSHEET SOLVE,She solves a worksheet.,present,statement
+YESTERDAY SHE WORKSHEET SOLVE,She solved a worksheet yesterday.,past,statement
+TOMORROW SHE WORKSHEET SOLVE,She will solve a worksheet tomorrow.,future,statement
+SHE WORKSHEET SOLVE NEG,She does not solve a worksheet.,present,negative
+I ASSIGNMENT CHECK,I check an assignment.,present,statement
+YESTERDAY I ASSIGNMENT CHECK,I checked an assignment yesterday.,past,statement
+TOMORROW I ASSIGNMENT CHECK,I will check an assignment tomorrow.,future,statement
+I ASSIGNMENT CHECK NEG,I do not check an assignment.,present,negative
+WE ASSIGNMENT CHECK,We check an assignment.,present,statement
+YESTERDAY WE ASSIGNMENT CHECK,We checked an assignment yesterday.,past,statement
+TOMORROW WE ASSIGNMENT CHECK,We will check an assignment tomorrow.,future,statement
+WE ASSIGNMENT CHECK NEG,We do not check an assignment.,present,negative
+THEY ASSIGNMENT CHECK,They check an assignment.,present,statement
+YESTERDAY THEY ASSIGNMENT CHECK,They checked an assignment yesterday.,past,statement
+TOMORROW THEY ASSIGNMENT CHECK,They will check an assignment tomorrow.,future,statement
+THEY ASSIGNMENT CHECK NEG,They do not check an assignment.,present,negative
+HE ASSIGNMENT CHECK,He checks an assignment.,present,statement
+YESTERDAY HE ASSIGNMENT CHECK,He checked an assignment yesterday.,past,statement
+TOMORROW HE ASSIGNMENT CHECK,He will check an assignment tomorrow.,future,statement
+HE ASSIGNMENT CHECK NEG,He does not check an assignment.,present,negative
+SHE ASSIGNMENT CHECK,She checks an assignment.,present,statement
+YESTERDAY SHE ASSIGNMENT CHECK,She checked an assignment yesterday.,past,statement
+TOMORROW SHE ASSIGNMENT CHECK,She will check an assignment tomorrow.,future,statement
+SHE ASSIGNMENT CHECK NEG,She does not check an assignment.,present,negative
+I HOMEWORK SUBMIT,I submit homework.,present,statement
+YESTERDAY I HOMEWORK SUBMIT,I submitted homework yesterday.,past,statement
+TOMORROW I HOMEWORK SUBMIT,I will submit homework tomorrow.,future,statement
+I HOMEWORK SUBMIT NEG,I do not submit homework.,present,negative
+WE HOMEWORK SUBMIT,We submit homework.,present,statement
+YESTERDAY WE HOMEWORK SUBMIT,We submitted homework yesterday.,past,statement
+TOMORROW WE HOMEWORK SUBMIT,We will submit homework tomorrow.,future,statement
+WE HOMEWORK SUBMIT NEG,We do not submit homework.,present,negative
+THEY HOMEWORK SUBMIT,They submit homework.,present,statement
+YESTERDAY THEY HOMEWORK SUBMIT,They submitted homework yesterday.,past,statement
+TOMORROW THEY HOMEWORK SUBMIT,They will submit homework tomorrow.,future,statement
+THEY HOMEWORK SUBMIT NEG,They do not submit homework.,present,negative
+HE HOMEWORK SUBMIT,He submits homework.,present,statement
+YESTERDAY HE HOMEWORK SUBMIT,He submitted homework yesterday.,past,statement
+TOMORROW HE HOMEWORK SUBMIT,He will submit homework tomorrow.,future,statement
+HE HOMEWORK SUBMIT NEG,He does not submit homework.,present,negative
+SHE HOMEWORK SUBMIT,She submits homework.,present,statement
+YESTERDAY SHE HOMEWORK SUBMIT,She submitted homework yesterday.,past,statement
+TOMORROW SHE HOMEWORK SUBMIT,She will submit homework tomorrow.,future,statement
+SHE HOMEWORK SUBMIT NEG,She does not submit homework.,present,negative
+I SPELLING PRACTICE,I practice spelling.,present,statement
+YESTERDAY I SPELLING PRACTICE,I practiced spelling yesterday.,past,statement
+TOMORROW I SPELLING PRACTICE,I will practice spelling tomorrow.,future,statement
+I SPELLING PRACTICE NEG,I do not practice spelling.,present,negative
+WE SPELLING PRACTICE,We practice spelling.,present,statement
+YESTERDAY WE SPELLING PRACTICE,We practiced spelling yesterday.,past,statement
+TOMORROW WE SPELLING PRACTICE,We will practice spelling tomorrow.,future,statement
+WE SPELLING PRACTICE NEG,We do not practice spelling.,present,negative
+THEY SPELLING PRACTICE,They practice spelling.,present,statement
+YESTERDAY THEY SPELLING PRACTICE,They practiced spelling yesterday.,past,statement
+TOMORROW THEY SPELLING PRACTICE,They will practice spelling tomorrow.,future,statement
+THEY SPELLING PRACTICE NEG,They do not practice spelling.,present,negative
+HE SPELLING PRACTICE,He practices spelling.,present,statement
+YESTERDAY HE SPELLING PRACTICE,He practiced spelling yesterday.,past,statement
+TOMORROW HE SPELLING PRACTICE,He will practice spelling tomorrow.,future,statement
+HE SPELLING PRACTICE NEG,He does not practice spelling.,present,negative
+SHE SPELLING PRACTICE,She practices spelling.,present,statement
+YESTERDAY SHE SPELLING PRACTICE,She practiced spelling yesterday.,past,statement
+TOMORROW SHE SPELLING PRACTICE,She will practice spelling tomorrow.,future,statement
+SHE SPELLING PRACTICE NEG,She does not practice spelling.,present,negative
+I DESK CLEAN,I clean a desk.,present,statement
+YESTERDAY I DESK CLEAN,I cleaned a desk yesterday.,past,statement
+TOMORROW I DESK CLEAN,I will clean a desk tomorrow.,future,statement
+I DESK CLEAN NEG,I do not clean a desk.,present,negative
+WE DESK CLEAN,We clean a desk.,present,statement
+YESTERDAY WE DESK CLEAN,We cleaned a desk yesterday.,past,statement
+TOMORROW WE DESK CLEAN,We will clean a desk tomorrow.,future,statement
+WE DESK CLEAN NEG,We do not clean a desk.,present,negative
+THEY DESK CLEAN,They clean a desk.,present,statement
+YESTERDAY THEY DESK CLEAN,They cleaned a desk yesterday.,past,statement
+TOMORROW THEY DESK CLEAN,They will clean a desk tomorrow.,future,statement
+THEY DESK CLEAN NEG,They do not clean a desk.,present,negative
+HE DESK CLEAN,He cleans a desk.,present,statement
+YESTERDAY HE DESK CLEAN,He cleaned a desk yesterday.,past,statement
+TOMORROW HE DESK CLEAN,He will clean a desk tomorrow.,future,statement
+HE DESK CLEAN NEG,He does not clean a desk.,present,negative
+SHE DESK CLEAN,She cleans a desk.,present,statement
+YESTERDAY SHE DESK CLEAN,She cleaned a desk yesterday.,past,statement
+TOMORROW SHE DESK CLEAN,She will clean a desk tomorrow.,future,statement
+SHE DESK CLEAN NEG,She does not clean a desk.,present,negative

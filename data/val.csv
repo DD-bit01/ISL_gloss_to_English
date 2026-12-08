@@ -1,62 +1,158 @@
 gloss,english,tense,sentence_type
-YESTERDAY I HOMEWORK DO,I did homework yesterday.,past,statement
-I MARKER USE,I use a marker.,present,statement
-YOU MUSIC LIKE,Do you like music?,present,question
-TEACHER REWARD GIVE,The teacher gives a reward.,present,statement
-HIS DESK MESSY,His desk is messy.,present,statement
-YESTERDAY SHE SING,She sang yesterday.,past,statement
+I SCHOOL BUS COME,I come by school bus.,present,statement
+HE WORK,He works.,present,statement
+TOMORROW I PEN BORROW,I will borrow a pen tomorrow.,future,statement
+YESTERDAY HE FOOD EAT,He ate food yesterday.,past,statement
+SHE GLUE USE,She uses glue.,present,statement
+TOMORROW WE TEXTBOOK CLOSE,We will close a textbook tomorrow.,future,statement
+TOMORROW I BOOK RETURN,I will return a book tomorrow.,future,statement
+TOMORROW I HOMEWORK SUBMIT,I will submit homework tomorrow.,future,statement
+I CLASSROOM GO,I go to the classroom.,present,statement
+YESTERDAY SHE MILK DRINK,She drank milk yesterday.,past,statement
+WE EXAM READY,We are ready for the exam.,present,statement
+TODAY WE GENERAL KNOWLEDGE CLASS HAVE,We have general knowledge class today.,present,statement
+I ERASER BRING,I bring an eraser.,present,statement
+SHE PEN USE,She uses a pen.,present,statement
+SHE FRUIT EAT,She eats fruit.,present,statement
+YESTERDAY SHE ASSEMBLY GROUND GO,She went to the assembly ground yesterday.,past,statement
+I MUSIC ROOM GO,I go to the music room.,present,statement
+THEY SPELLING PRACTICE NEG,They do not practice spelling.,present,negative
+SHE THIRSTY,She is thirsty.,present,statement
+THEY WORKSHEET SOLVE,They solve a worksheet.,present,statement
+I NOTEBOOK FORGOT,I forgot a notebook.,past,statement
+TOMORROW I ERASER BRING,I will bring an eraser tomorrow.,future,statement
+WE DRAWING COMPETITION JOIN,We join the drawing competition.,present,statement
+HE TIMETABLE FOLLOW,He follows the timetable.,present,statement
+SHE SCALE USE,She uses a scale.,present,statement
+I SPORTS ROOM GO,I go to the sports room.,present,statement
+WE SPELLING PRACTICE NEG,We do not practice spelling.,present,negative
+WE SING TOGETHER,We sing together.,present,statement
+I WRITE NEG,I do not write.,present,negative
+YESTERDAY I ERASER LOSE,I lost an eraser yesterday.,past,statement
+YESTERDAY WE TEXTBOOK CLOSE,We closed a textbook yesterday.,past,statement
+HE READ WHAT,What does he read?,present,question
+I DIARY BRING,I bring a diary.,present,statement
+SHE SHOES WEAR,She wears shoes.,present,statement
+I BELT WEAR,I wear a belt.,present,statement
+TOMORROW WE DRAWING EXAM HAVE,We will have drawing exam tomorrow.,future,statement
+YESTERDAY THEY SCHOOL GO,They went to school yesterday.,past,statement
+TOMORROW I LIBRARY BOOK RETURN,I will return the library book tomorrow.,future,statement
 SHE HAPPY NEG,She is not happy.,present,negative
-YESTERDAY WE SCHOOL GO,We went to school yesterday.,past,statement
-STUDENT CORRIDOR WALK,Students walk in the corridor.,present,statement
-SHE ANNOUNCEMENT LISTEN,She listens to the announcement.,present,statement
-I SCHOOL GO NEG,I do not go to school.,present,negative
-YOU ID CARD HAVE,Do you have an ID card?,present,question
-THEY TEXTBOOK BRING,They bring a textbook.,present,statement
-I TV WATCH,I watch TV.,present,statement
-I STUDENT,I am a student.,present,statement
-HE SING,He sings.,present,statement
-WE CLASSROOM CLEAN,We clean the classroom.,present,statement
-I VACATION HAPPY,I am happy for vacation.,present,statement
-THIS TERM I STUDY HARD,I study hard this term.,present,statement
-SHE WORKBOOK WRITE,She writes in a workbook.,present,statement
-HE MILK DRINK,He drinks milk.,present,statement
-I HOME GO,I go home.,present,statement
-TOMORROW SHE SCHOOL GO,She will go to school tomorrow.,future,statement
-TOMORROW WE SING,We will sing tomorrow.,future,statement
-TOMORROW SHE MARKET GO,She will go to the market tomorrow.,future,statement
-I PARTNER HELP,I help a partner.,present,statement
-TOMORROW WE WATER DRINK,We will drink water tomorrow.,future,statement
-THEY PLAY,They play.,present,statement
-I PLAY NEG,I do not play.,present,negative
-HE MEANING ASK,He asks the meaning.,present,statement
-YOU ANSWER CHECK,Do you check the answer?,present,question
-TOMORROW WE SCHOOL GO,We will go to school tomorrow.,future,statement
-TODAY SUNSHINE BRIGHT,Today the sunshine is bright.,present,statement
-SHE DOCTOR,She is a doctor.,present,statement
-SCHOOL SAFETY IMPORTANT,School safety is important.,present,statement
-I READY NEG,I am not ready.,present,negative
-WE PLAYGROUND PLAY,We play in the playground.,present,statement
-THEY GAME WIN,They win the game.,present,statement
-I DUSTBIN PAPER THROW,I throw paper in the dustbin.,present,statement
-YOUR SEMESTER EXAM WHEN,When is your semester examination?,present,question
-I TEACHER MEET,I meet the teacher.,present,statement
-TOMORROW HE SCHOOL GO,He will go to school tomorrow.,future,statement
-TOMORROW I APPLE EAT,I will eat an apple tomorrow.,future,statement
-SHE SLEEP,She sleeps.,present,statement
-I WORK NEG,I do not work.,present,negative
-HE UNDERSTAND,He understands.,present,statement
-I WORK,I work.,present,statement
-HE MY SCHOOLMATE,He is my schoolmate.,present,statement
-SHE SICK,She is sick.,present,statement
-SHE SCHOOLMATE MEET,She meets a schoolmate.,present,statement
-TOMORROW COMPETITION START,The competition will start tomorrow.,future,statement
-HE NAME AMIT,His name is Amit.,present,statement
-SHE PRIZE WIN,She wins a prize.,present,statement
-MORNING SESSION START,The morning session starts.,present,statement
-SHE FOOD EAT NEG,She does not eat food.,present,negative
-YESTERDAY I WATER DRINK,I drank water yesterday.,past,statement
+TEACHER GOOD MARK GIVE,The teacher gives good marks.,present,statement
+WE BUS STOP GO,We go to the bus stop.,present,statement
+TOMORROW HE DESK CLEAN,He will clean a desk tomorrow.,future,statement
+SHE GO WHERE,Where does she go?,present,question
+I WATER BOTTLE NEED,I need a water bottle.,present,statement
+TOMORROW PARENT TEACHER MEETING,Tomorrow is the parent teacher meeting.,future,statement
 WE PHYSICAL EDUCATION PLAY,We play in physical education.,present,statement
-YOU HUNGRY,Are you hungry?,present,question
-SHE MILK DRINK,She drinks milk.,present,statement
-TOMORROW I TRIP GO,I will go on a trip tomorrow.,future,statement
-I PARAGRAPH WRITE,I write a paragraph.,present,statement
+THEY LUNCHBOX SHARE,They share a lunchbox.,present,statement
+TOMORROW THEY CINEMA GO,They will go to the cinema tomorrow.,future,statement
+TOMORROW THEY LUNCHBOX SHARE,They will share a lunchbox tomorrow.,future,statement
+THEY RUN,They run.,present,statement
+YESTERDAY SHE SCIENCE LAB GO,She went to the science lab yesterday.,past,statement
+I GEOGRAPHY LIKE,I like geography.,present,statement
+SHE DRAWING MAKE,She makes a drawing.,present,statement
+I WATER DRINK,I drink water.,present,statement
+WE TIRED,We are tired.,present,statement
+HE LUNCHBOX SHARE,He shares a lunchbox.,present,statement
+HE STUDENT,He is a student.,present,statement
+SHE STAPLER USE,She uses a stapler.,present,statement
+MY BADGE CLEAN,My badge is clean.,present,statement
+SHE HAPPY YESTERDAY,She was happy yesterday.,past,statement
+I READY,I am ready.,present,statement
+I PEN BORROW,I borrow a pen.,present,statement
+I THIRSTY,I am thirsty.,present,statement
+TOMORROW I HOMEWORK DO,I will do homework tomorrow.,future,statement
+YESTERDAY HE BOOK READ,He read a book yesterday.,past,statement
+YOU GLUE HAVE,Do you have glue?,present,question
+I COMPASS BRING,I bring a compass.,present,statement
+I CRAYON BRING,I bring a crayon.,present,statement
+SCHOOL FRIEND BEST,My school friend is the best.,present,statement
+WE ART ROOM GO,We go to the art room.,present,statement
+TOMORROW HE BUS STOP GO,He will go to the bus stop tomorrow.,future,statement
+TOMORROW SHE PEN BORROW,She will borrow a pen tomorrow.,future,statement
+HE GOOD BEHAVIOUR SHOW,He shows good behaviour.,present,statement
+I COMPUTER LIKE,I like computer.,present,statement
+TOMORROW WE SING,We will sing tomorrow.,future,statement
+I ENGLISH LIKE,I like English.,present,statement
+SHE HOMEWORK SUBMIT NEG,She does not submit homework.,present,negative
+THEY PEN BORROW NEG,They do not borrow a pen.,present,negative
+YESTERDAY THEY HOMEWORK SUBMIT,They submitted homework yesterday.,past,statement
+TOMORROW I LUNCHBOX SHARE,I will share a lunchbox tomorrow.,future,statement
+I RULER FORGOT,I forgot a ruler.,past,statement
+HE GLASSES WEAR NEG,He does not wear glasses.,present,negative
+SHE COLOR PENCIL USE,She uses a colour pencil.,present,statement
+YESTERDAY THEY BOOK RETURN,They returned a book yesterday.,past,statement
+YESTERDAY I PLAY,I played yesterday.,past,statement
+I CHART PAPER NEED,I need chart paper.,present,statement
+SHE DIARY USE,She uses a diary.,present,statement
+WE SPORTS ROOM GO,We go to the sports room.,present,statement
+SHE SCHOOL GO,She goes to school.,present,statement
+THEY SCHOOL GO,They go to school.,present,statement
+WE GROUP PROJECT DO,We do a group project.,present,statement
+HE COLOR PENCIL BRING NEG,He does not bring a colour pencil.,present,negative
+HE BICYCLE SCHOOL COME,He comes to school by bicycle.,present,statement
+YOU MUSIC LIKE,Do you like music?,present,question
+YESTERDAY I FOLDER LOSE,I lost a folder yesterday.,past,statement
+I WASHROOM GO PERMISSION,May I go to the washroom?,present,question
+THEY GAME WIN,They win the game.,present,statement
+HE HOMEWORK SUBMIT,He submits homework.,present,statement
+YESTERDAY I LUNCHBOX SHARE,I shared a lunchbox yesterday.,past,statement
+SHE NAME WHAT,What is her name?,present,question
+WE LEARN,We learn.,present,statement
+HE NAME WHAT,What is his name?,present,question
+SCHOOL EVENT TOMORROW,The school event is tomorrow.,present,statement
+YESTERDAY I SPELLING PRACTICE,I practiced spelling yesterday.,past,statement
+SHE SCHOOLMATE MEET,She meets a schoolmate.,present,statement
+I TEXTBOOK CLOSE,I close a textbook.,present,statement
+I BOOK READ,I read a book.,present,statement
+HE FOLDER BRING NEG,He does not bring a folder.,present,negative
+NURSE FIRST AID GIVE,The nurse gives first aid.,present,statement
+YESTERDAY I RAINCOAT WASH,I washed a raincoat yesterday.,past,statement
+I SCHOOL GO,I go to school.,present,statement
+YOU COLOR PENCIL HAVE,Do you have a colour pencil?,present,question
+WHO CLASS MONITOR,Who is the class monitor?,present,question
+YOU PAINTBRUSH HAVE,Do you have a paintbrush?,present,question
+WE PLAY,We play.,present,statement
+YESTERDAY I WORKSHEET SOLVE,I solved a worksheet yesterday.,past,statement
+I SUMMARY READ,I read the summary.,present,statement
+WE PEN BORROW NEG,We do not borrow a pen.,present,negative
+SHE SING,She sings.,present,statement
+HE WORKSHEET SOLVE,He solves a worksheet.,present,statement
+THEY NOTEBOOK OPEN,They open a notebook.,present,statement
+I WASHROOM GO,I go to the washroom.,present,statement
+I PERMISSION ASK,I ask for permission.,present,statement
+WE COMPUTER LAB GO,We go to the computer lab.,present,statement
+HE MILK DRINK,He drinks milk.,present,statement
+TOMORROW I PENCIL BOX BRING,I will bring a pencil box tomorrow.,future,statement
+HE SLEEP,He sleeps.,present,statement
+TODAY SCHOOL BUS LATE,The school bus is late today.,present,statement
+HE PENCIL BOX HAVE,He has a pencil box.,present,statement
+I BOOK RETURN NEG,I do not return a book.,present,negative
+I DRAWING LIKE,I like drawing.,present,statement
+TODAY WE DRAWING CLASS HAVE,We have drawing class today.,present,statement
+HE FOOD EAT,He eats food.,present,statement
+WE ASSIGNMENT CHECK NEG,We do not check an assignment.,present,negative
+TOMORROW SHE MARKET GO,She will go to the market tomorrow.,future,statement
+I SCALE NEED,I need a scale.,present,statement
+TOMORROW THEY HOMEWORK SUBMIT,They will submit homework tomorrow.,future,statement
+SHE WATER DRINK,She drinks water.,present,statement
+HER NOTEBOOK NEAT,Her notebook is neat.,present,statement
+YESTERDAY SHE WASHROOM GO,She went to the washroom yesterday.,past,statement
+I REPORT CARD GET,I get my report card.,present,statement
+TOMORROW SHE WORKSHEET SOLVE,She will solve a worksheet tomorrow.,future,statement
+YOU WINDOW CLOSE,Close the window.,present,statement
+YESTERDAY SHE HOMEWORK SUBMIT,She submitted homework yesterday.,past,statement
+TOMORROW WE MATH EXAM HAVE,We will have math exam tomorrow.,future,statement
+TOMORROW WE WATER DRINK,We will drink water tomorrow.,future,statement
+HE DRAWING STUDY NEG,He does not study drawing.,present,negative
+I PEN BORROW NEG,I do not borrow a pen.,present,negative
+YOU NAME WHAT,What is your name?,present,question
+YESTERDAY THEY PEN BORROW,They borrowed a pen yesterday.,past,statement
+HE STAPLER HAVE,He has a stapler.,present,statement
+YESTERDAY HEADMISTRESS SPEECH GIVE,The headmistress gave a speech yesterday.,past,statement
+I COLOR PENCIL FORGOT,I forgot a colour pencil.,past,statement
+YESTERDAY I NOTEBOOK LOSE,I lost a notebook yesterday.,past,statement
+YESTERDAY I PEN BORROW,I borrowed a pen yesterday.,past,statement
+WE SCHOOL EVENT JOIN,We join the school event.,present,statement
+WE TEAMWORK LEARN,We learn teamwork.,present,statement

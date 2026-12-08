@@ -97,6 +97,23 @@ VERB_CONJUGATIONS = {
     "MARK":      {"I":"mark",   "HE":"marks",   "SHE":"marks",   "YOU":"mark",  "WE":"mark",  "THEY":"mark",  "IT":"marks",  "DEFAULT":"mark"},
     "KEEP":      {"I":"keep",   "HE":"keeps",   "SHE":"keeps",   "YOU":"keep",  "WE":"keep",  "THEY":"keep",  "IT":"keeps",  "DEFAULT":"keep"},
     "SIT":       {"I":"sit",    "HE":"sits",    "SHE":"sits",    "YOU":"sit",   "WE":"sit",   "THEY":"sit",   "IT":"sits",   "DEFAULT":"sit"},
+    "BORROW":    {"I":"borrow", "HE":"borrows", "SHE":"borrows", "YOU":"borrow","WE":"borrow","THEY":"borrow","IT":"borrows","DEFAULT":"borrow"},
+    "RETURN":    {"I":"return", "HE":"returns", "SHE":"returns", "YOU":"return","WE":"return","THEY":"return","IT":"returns","DEFAULT":"return"},
+    "SHARE":     {"I":"share",  "HE":"shares",  "SHE":"shares",  "YOU":"share", "WE":"share", "THEY":"share", "IT":"shares", "DEFAULT":"share"},
+    "SHARPEN":   {"I":"sharpen","HE":"sharpens","SHE":"sharpens","YOU":"sharpen","WE":"sharpen","THEY":"sharpen","IT":"sharpens","DEFAULT":"sharpen"},
+    "WASH":      {"I":"wash",   "HE":"washes",  "SHE":"washes",  "YOU":"wash",  "WE":"wash",  "THEY":"wash",  "IT":"washes", "DEFAULT":"wash"},
+    "EXPLAIN":   {"I":"explain","HE":"explains","SHE":"explains","YOU":"explain","WE":"explain","THEY":"explain","IT":"explains","DEFAULT":"explain"},
+    "LEND":      {"I":"lend",   "HE":"lends",   "SHE":"lends",   "YOU":"lend",  "WE":"lend",  "THEY":"lend",  "IT":"lends",  "DEFAULT":"lend"},
+    "LOSE":      {"I":"lose",   "HE":"loses",   "SHE":"loses",   "YOU":"lose",  "WE":"lose",  "THEY":"lose",  "IT":"loses",  "DEFAULT":"lose"},
+    "BREAK":     {"I":"break",  "HE":"breaks",  "SHE":"breaks",  "YOU":"break", "WE":"break", "THEY":"break", "IT":"breaks", "DEFAULT":"break"},
+    "POLISH":    {"I":"polish", "HE":"polishes","SHE":"polishes","YOU":"polish","WE":"polish","THEY":"polish","IT":"polishes","DEFAULT":"polish"},
+    "COMB":      {"I":"comb",   "HE":"combs",   "SHE":"combs",   "YOU":"comb",  "WE":"comb",  "THEY":"comb",  "IT":"combs",  "DEFAULT":"comb"},
+    "CUT":       {"I":"cut",    "HE":"cuts",    "SHE":"cuts",    "YOU":"cut",   "WE":"cut",   "THEY":"cut",   "IT":"cuts",   "DEFAULT":"cut"},
+    "STICK":     {"I":"stick",  "HE":"sticks",  "SHE":"sticks",  "YOU":"stick", "WE":"stick", "THEY":"stick", "IT":"sticks", "DEFAULT":"stick"},
+    "RECITE":    {"I":"recite", "HE":"recites", "SHE":"recites", "YOU":"recite","WE":"recite","THEY":"recite","IT":"recites","DEFAULT":"recite"},
+    "PREPARE":   {"I":"prepare","HE":"prepares","SHE":"prepares","YOU":"prepare","WE":"prepare","THEY":"prepare","IT":"prepares","DEFAULT":"prepare"},
+    "FILL":      {"I":"fill",   "HE":"fills",   "SHE":"fills",   "YOU":"fill",  "WE":"fill",  "THEY":"fill",  "IT":"fills",  "DEFAULT":"fill"},
+    "RING":      {"I":"ring",   "HE":"rings",   "SHE":"rings",   "YOU":"ring",  "WE":"ring",  "THEY":"ring",  "IT":"rings",  "DEFAULT":"ring"},
 }
 
 # Past tense: verb base → past form
@@ -121,6 +138,10 @@ PAST_TENSE = {
     "TRAIN":"trained","WEAR":"wore","TIE":"tied","THROW":"threw",
     "CLEAN":"cleaned","FORGET":"forgot","GET":"got","SIGN":"signed",
     "JOIN":"joined","IMPROVE":"improved","MARK":"marked","KEEP":"kept","SIT":"sat",
+    "BORROW":"borrowed","RETURN":"returned","SHARE":"shared","SHARPEN":"sharpened",
+    "WASH":"washed","EXPLAIN":"explained","LEND":"lent","LOSE":"lost","BREAK":"broke",
+    "POLISH":"polished","COMB":"combed","CUT":"cut","STICK":"stuck","RECITE":"recited",
+    "PREPARE":"prepared","FILL":"filled","RING":"rang",
 }
 
 # REVERSE past-tense map: inflected form → base verb
@@ -144,7 +165,8 @@ STRIP_AUXILIARIES = {
 # Location nouns → need "to" before them with motion verbs
 LOCATION_NOUNS = {"SCHOOL","HOME","MARKET","PARK","CINEMA","HOSPITAL",
                   "CHURCH","TEMPLE","MOSQUE","OFFICE","GARDEN","FIELD",
-                  "LIBRARY","ROOM","CLASS","GROUND","CLASSROOM","PLAYGROUND","CORRIDOR"}
+                  "LIBRARY","ROOM","CLASS","GROUND","CLASSROOM","PLAYGROUND","CORRIDOR",
+                  "CANTEEN","WASHROOM"}
 
 # Countable nouns → need "a / an"
 COUNTABLE_NOUNS = {
@@ -157,7 +179,10 @@ COUNTABLE_NOUNS = {
     "PARAGRAPH","SUMMARY","EXAMPLE","REMINDER","NOTICE","ANNOUNCEMENT","PERIOD",
     "EVENT","COMPETITION","PRIZE","REWARD","PARTNER","PREFECT","CLASSMATE",
     "SCHOOLMATE","VISITOR","GUARDIAN","COUNSELLOR","DUSTBIN","MATCH","COACH",
-    "CLOUD","APPLICATION","SHOELACE",
+    "CLOUD","APPLICATION","SHOELACE","ERASER","SHARPENER","RULER","SCALE",
+    "CRAYON","NOTEBOOK","DIARY","FOLDER","COMPASS","PAINTBRUSH","STAPLER",
+    "UNIFORM","BELT","BADGE","SWEATER","RAINCOAT","UMBRELLA","WATCH",
+    "HANDKERCHIEF","STORYBOOK","POEM","ESSAY","DESK","BENCH",
 }
 
 # WH-words
@@ -180,7 +205,7 @@ ADJECTIVES = {
     "TALL","SHORT","BIG","SMALL","FAST","SLOW","GOOD","BAD",
     "HOT","COLD","WARM","CLEAN","DIRTY","BUSY","FREE","READY",
     "AFRAID","BORED","EXCITED","SURPRISED","PROUD","SORRY","FINE",
-    "NEAT","MESSY","BRIGHT","IMPORTANT","NICE","OPEN",
+    "NEAT","MESSY","BRIGHT","IMPORTANT","NICE","OPEN","HEAVY","SHARP","FULL","LATE","PRESENT","ABSENT",
 }
 
 # Identity nouns (use "a/an" with BE)
@@ -301,7 +326,7 @@ class RuleBasedTranslator:
             # but KEEP "HAVE" or "DO" when used as a content verb (e.g. I HAVE BOOK, I DO THAT)
             if t in STRIP_AUXILIARIES:
                 next_tok = tokens[i+1].upper() if i + 1 < len(tokens) else ""
-                if t == "HAVE" and next_tok and next_tok not in (STRIP_AUXILIARIES | {"NOT", "NEG"}):
+                if t == "HAVE" and (not next_tok or next_tok not in (STRIP_AUXILIARIES | {"NOT", "NEG"})):
                     out.append(t)
                 elif t in {"DO", "DOES"} and next_tok in {"THAT", "THIS", "IT", "HOMEWORK", "WORK", "SOMETHING", "NOTHING"}:
                     out.append("DO")
