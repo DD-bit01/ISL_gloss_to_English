@@ -17,11 +17,25 @@ MODEL_CONFIG = {
         "model_name": "google/mt5-small",
         "prefix": "translate ISL gloss to English: ",
         "output_dir": "models/mt5_isl",
+        "direction": "gloss2en",
     },
     "flan_t5": {
         "model_name": "google/flan-t5-small",
         "prefix": "Translate the following Indian Sign Language gloss sequence to natural English: ",
         "output_dir": "models/flan_t5_isl",
+        "direction": "gloss2en",
+    },
+    "flan_t5_en2gloss": {
+        "model_name": "google/flan-t5-small",
+        "prefix": "Translate English to ISL gloss: ",
+        "output_dir": "models/flan_t5_en2gloss",
+        "direction": "en2gloss",
+    },
+    "mt5_en2gloss": {
+        "model_name": "google/mt5-small",
+        "prefix": "translate English to ISL gloss: ",
+        "output_dir": "models/mt5_en2gloss",
+        "direction": "en2gloss",
     },
 }
 
@@ -48,8 +62,7 @@ class ModelTranslator:
         if not os.path.isdir(model_dir):
             print(f"[ModelTranslator] Model dir not found: {model_dir}")
             print("[ModelTranslator] Falling back to rule-based translator.")
-            from src.rule_based_translator import RuleBasedTranslator
-            self.fallback = RuleBasedTranslator()
+            self.fallback = self._rule_fallback()
             return
 
         try:
@@ -74,7 +87,8 @@ class ModelTranslator:
             return result
 
         cfg = MODEL_CONFIG[self.model_key]
-        input_text = cfg["prefix"] + gloss_input.strip().upper()
+        raw_in = gloss_input.strip() if cfg.get("direction") == "en2gloss" else gloss_input.strip().upper()
+        input_text = cfg["prefix"] + raw_in
 
         inputs = self.tokenizer(input_text, return_tensors="pt", truncation=True, max_length=128)
         outputs = self.model.generate(
@@ -93,6 +107,9 @@ class ModelTranslator:
         }
 
     def _rule_fallback(self):
+        if MODEL_CONFIG[self.model_key].get("direction") == "en2gloss":
+            from src.english_to_gloss import EnglishToGlossTranslator
+            return EnglishToGlossTranslator()
         from src.rule_based_translator import RuleBasedTranslator
         return RuleBasedTranslator()
 

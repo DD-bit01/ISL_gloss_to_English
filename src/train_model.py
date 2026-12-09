@@ -29,20 +29,38 @@ MODEL_CONFIG = {
         "model_name": "google/mt5-small",
         "prefix": "translate ISL gloss to English: ",
         "output_dir": "models/mt5_isl",
-        "max_input_length": 64,
-        "max_target_length": 64,
+        "max_input_length": 48,
+        "max_target_length": 48,
+        "direction": "gloss2en",
     },
     "flan_t5": {
         "model_name": "google/flan-t5-small",
         "prefix": "Translate the following Indian Sign Language gloss sequence to natural English: ",
         "output_dir": "models/flan_t5_isl",
-        "max_input_length": 128,
-        "max_target_length": 64,
+        "max_input_length": 48,
+        "max_target_length": 48,
+        "direction": "gloss2en",
+    },
+    "flan_t5_en2gloss": {
+        "model_name": "google/flan-t5-small",
+        "prefix": "Translate English to ISL gloss: ",
+        "output_dir": "models/flan_t5_en2gloss",
+        "max_input_length": 48,
+        "max_target_length": 48,
+        "direction": "en2gloss",
+    },
+    "mt5_en2gloss": {
+        "model_name": "google/mt5-small",
+        "prefix": "translate English to ISL gloss: ",
+        "output_dir": "models/mt5_en2gloss",
+        "max_input_length": 48,
+        "max_target_length": 48,
+        "direction": "en2gloss",
     },
 }
 
 
-def train(model_key: str, epochs: int = 20, batch_size: int = 8, lr: float = 5e-4):
+def train(model_key: str, epochs: int = 20, batch_size: int = 8, lr: float = 5e-4, resume: bool = False):
     try:
         import torch
         from torch.utils.data import Dataset as TorchDataset
@@ -65,13 +83,30 @@ def train(model_key: str, epochs: int = 20, batch_size: int = 8, lr: float = 5e-
     print(f"  Batch Size     : {batch_size}")
     print(f"{'='*60}\n")
 
-    # Load and split data
-    raw = load_dataset(data_path)
-    train_raw, val_raw, _ = split_dataset(raw)
-    train_data = prepare_for_model(train_raw, cfg["prefix"])
-    val_data   = prepare_for_model(val_raw,   cfg["prefix"])
+    # Load train/val splits directly if available for exact consistency
+    train_csv = os.path.join(base_dir, "data", "train.csv")
+    val_csv   = os.path.join(base_dir, "data", "val.csv")
+    if os.path.isfile(train_csv) and os.path.isfile(val_csv):
+        train_raw = load_dataset(train_csv)
+        val_raw   = load_dataset(val_csv)
+    else:
+        raw = load_dataset(data_path)
+        train_raw, val_raw, _ = split_dataset(raw)
 
-    if model_key == "mt5":
+    if cfg.get("direction") == "en2gloss":
+        train_data = [
+            {"input_text": cfg["prefix"] + x["english"], "target_text": x["gloss"]}
+            for x in train_raw
+        ]
+        val_data = [
+            {"input_text": cfg["prefix"] + x["english"], "target_text": x["gloss"]}
+            for x in val_raw
+        ]
+    else:
+        train_data = prepare_for_model(train_raw, cfg["prefix"])
+        val_data   = prepare_for_model(val_raw,   cfg["prefix"])
+
+    if "mt5" in model_key:
         local_mt5 = os.path.join(base_dir, "pretrained_mt5_small")
         model_source = local_mt5 if os.path.isdir(local_mt5) else cfg["model_name"]
     else:
@@ -158,7 +193,7 @@ def train(model_key: str, epochs: int = 20, batch_size: int = 8, lr: float = 5e-
     )
 
     start = time.time()
-    trainer.train()
+    trainer.train(resume_from_checkpoint=resume)
     elapsed = time.time() - start
 
     trainer.save_model(output_dir)
@@ -183,9 +218,10 @@ def train(model_key: str, epochs: int = 20, batch_size: int = 8, lr: float = 5e-
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Train ISL Gloss-to-English model")
-    parser.add_argument("--model",      choices=["mt5", "flan_t5"], default="mt5")
+    parser.add_argument("--model",      choices=["mt5", "flan_t5", "flan_t5_en2gloss", "mt5_en2gloss"], default="mt5")
     parser.add_argument("--epochs",     type=int,   default=20)
     parser.add_argument("--batch_size", type=int,   default=8)
     parser.add_argument("--lr",         type=float, default=5e-4)
+    parser.add_argument("--resume",     action="store_true")
     args = parser.parse_args()
-    train(args.model, args.epochs, args.batch_size, args.lr)
+    train(args.model, args.epochs, args.batch_size, args.lr, args.resume)

@@ -320,8 +320,11 @@ with st.sidebar:
             label_visibility="collapsed",
         )
     else:
-        approach = "English → ISL Gloss"
-        st.caption("Rule-Based (English → ISL Gloss)")
+        approach = st.selectbox(
+            "Approach",
+            ["Rule-Based (English → ISL)", "Flan-T5 (Fine-tuned, English → ISL)", "mT5 (Fine-tuned, English → ISL)"],
+            label_visibility="collapsed",
+        )
     st.divider()
     st.caption(
         "Phase 3 · ISL AI Translator\n\n"
@@ -331,6 +334,10 @@ with st.sidebar:
 # ── Helper ────────────────────────────────────────────────────────────────────
 def run_translation(text_in: str, approach: str, direction: str) -> dict:
     if direction == "English → ISL Gloss":
+        if approach.startswith("Flan-T5"):
+            return get_model_translator("flan_t5_en2gloss").translate(text_in)
+        if approach.startswith("mT5"):
+            return get_model_translator("mt5_en2gloss").translate(text_in)
         return get_en_to_gloss_translator().translate(text_in)
     if approach == "Rule-Based":
         return get_rule_translator().translate(text_in)
@@ -551,11 +558,13 @@ elif page == "Evaluate":
 
     if st.button("Run Evaluation →", type="primary"):
         approach_map = {
-            "Rule-Based":           "rule_based",
-            "mT5 (Fine-tuned)":     "mt5",
-            "Flan-T5 (Fine-tuned)": "flan_t5",
-            "Prompt-Based":         "prompt",
-            "English → ISL Gloss":  "en_to_gloss",
+            "Rule-Based":                         "rule_based",
+            "mT5 (Fine-tuned)":                   "mt5",
+            "Flan-T5 (Fine-tuned)":               "flan_t5",
+            "Prompt-Based":                       "prompt",
+            "Rule-Based (English → ISL)":         "en_to_gloss",
+            "Flan-T5 (Fine-tuned, English → ISL)": "flan_t5_en2gloss",
+            "mT5 (Fine-tuned, English → ISL)":    "mt5_en2gloss",
         }
         with st.spinner("Evaluating…"):
             from evaluation.evaluate import evaluate_approach

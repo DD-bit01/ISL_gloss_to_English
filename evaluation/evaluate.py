@@ -97,7 +97,15 @@ def _simple_chrf(references, hypotheses, beta=2):
         R = r_total / count
         if P + R == 0:
             scores.append(0.0)
-        else:
+        elif approach in ("flan_t5_en2gloss", "mt5_en2gloss"):
+        from src.model_translator import ModelTranslator
+        translator = ModelTranslator(approach)
+        references = [d["gloss"] for d in test_data]
+        glosses    = [d["english"] for d in test_data]
+        t0 = time.time()
+        hypotheses = [translator.translate(g)["translation"] for g in glosses]
+        elapsed = time.time() - t0
+    else:
             f = (1 + beta**2) * P * R / (beta**2 * P + R)
             scores.append(f)
     return round(sum(scores) / len(scores) * 100, 2) if scores else 0.0
@@ -127,6 +135,14 @@ def evaluate_approach(approach: str, test_data: list[dict]) -> dict:
     elif approach == "en_to_gloss":
         from src.english_to_gloss import EnglishToGlossTranslator
         translator = EnglishToGlossTranslator()
+        references = [d["gloss"] for d in test_data]
+        glosses    = [d["english"] for d in test_data]
+        t0 = time.time()
+        hypotheses = [translator.translate(g)["translation"] for g in glosses]
+        elapsed = time.time() - t0
+    elif approach in ("flan_t5_en2gloss", "mt5_en2gloss"):
+        from src.model_translator import ModelTranslator
+        translator = ModelTranslator(approach)
         references = [d["gloss"] for d in test_data]
         glosses    = [d["english"] for d in test_data]
         t0 = time.time()
@@ -172,19 +188,23 @@ def print_report(result: dict):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--approach", default="rule_based",
-                        choices=["rule_based", "mt5", "flan_t5", "prompt", "en_to_gloss", "all"])
+                        choices=["rule_based", "mt5", "flan_t5", "prompt", "en_to_gloss", "flan_t5_en2gloss", "mt5_en2gloss", "all"])
     parser.add_argument("--save_json", action="store_true")
     args = parser.parse_args()
 
     base = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    data = load_dataset(os.path.join(base, "data", "isl_dataset.csv"))
-    _, _, test_data = split_dataset(data)
+    test_csv = os.path.join(base, "data", "test.csv")
+    if os.path.isfile(test_csv):
+        test_data = load_dataset(test_csv)
+    else:
+        data = load_dataset(os.path.join(base, "data", "isl_dataset.csv"))
+        _, _, test_data = split_dataset(data)
 
     if not test_data:
         # Use all data if split is too small
-        test_data = data[:20]
+        test_data = load_dataset(os.path.join(base, "data", "isl_dataset.csv"))[:20]
 
-    approaches = ["rule_based", "mt5", "flan_t5", "prompt", "en_to_gloss"] if args.approach == "all" else [args.approach]
+    approaches = ["rule_based", "mt5", "flan_t5", "prompt", "en_to_gloss", "flan_t5_en2gloss", "mt5_en2gloss"] if args.approach == "all" else [args.approach]
     all_results = []
 
     for ap in approaches:
