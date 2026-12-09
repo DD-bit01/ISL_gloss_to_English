@@ -97,15 +97,7 @@ def _simple_chrf(references, hypotheses, beta=2):
         R = r_total / count
         if P + R == 0:
             scores.append(0.0)
-        elif approach in ("flan_t5_en2gloss", "mt5_en2gloss"):
-        from src.model_translator import ModelTranslator
-        translator = ModelTranslator(approach)
-        references = [d["gloss"] for d in test_data]
-        glosses    = [d["english"] for d in test_data]
-        t0 = time.time()
-        hypotheses = [translator.translate(g)["translation"] for g in glosses]
-        elapsed = time.time() - t0
-    else:
+        else:
             f = (1 + beta**2) * P * R / (beta**2 * P + R)
             scores.append(f)
     return round(sum(scores) / len(scores) * 100, 2) if scores else 0.0
