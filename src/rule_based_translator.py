@@ -128,6 +128,18 @@ VERB_CONJUGATIONS = {
     "HURT":      {"I":"hurt",   "HE":"hurts",   "SHE":"hurts",   "YOU":"hurt",  "WE":"hurt",  "THEY":"hurt",  "IT":"hurts",  "DEFAULT":"hurt"},
     "PAIN":      {"I":"pain",   "HE":"pains",   "SHE":"pains",   "YOU":"pain",  "WE":"pain",  "THEY":"pain",  "IT":"pains",  "DEFAULT":"pain"},
     "FEEL":      {"I":"feel",   "HE":"feels",   "SHE":"feels",   "YOU":"feel",  "WE":"feel",  "THEY":"feel",  "IT":"feels",  "DEFAULT":"feel"},
+    "BEAT":      {"I":"beat",   "HE":"beats",   "SHE":"beats",   "YOU":"beat",  "WE":"beat",  "THEY":"beat",  "IT":"beats",  "DEFAULT":"beat"},
+    "FIGHT":     {"I":"fight",  "HE":"fights",  "SHE":"fights",  "YOU":"fight", "WE":"fight", "THEY":"fight", "IT":"fights", "DEFAULT":"fight"},
+    "CRY":       {"I":"cry",    "HE":"cries",   "SHE":"cries",   "YOU":"cry",   "WE":"cry",   "THEY":"cry",   "IT":"cries",  "DEFAULT":"cry"},
+    "SHOUT":     {"I":"shout",  "HE":"shouts",  "SHE":"shouts",  "YOU":"shout", "WE":"shout", "THEY":"shout", "IT":"shouts", "DEFAULT":"shout"},
+    "BULLY":     {"I":"bully",  "HE":"bullies", "SHE":"bullies", "YOU":"bully", "WE":"bully", "THEY":"bully", "IT":"bullies","DEFAULT":"bully"},
+    "SLAP":      {"I":"slap",   "HE":"slaps",   "SHE":"slaps",   "YOU":"slap",  "WE":"slap",  "THEY":"slap",  "IT":"slaps",  "DEFAULT":"slap"},
+    "KICK":      {"I":"kick",   "HE":"kicks",   "SHE":"kicks",   "YOU":"kick",  "WE":"kick",  "THEY":"kick",  "IT":"kicks",  "DEFAULT":"kick"},
+    "CHEAT":     {"I":"cheat",  "HE":"cheats",  "SHE":"cheats",  "YOU":"cheat", "WE":"cheat", "THEY":"cheat", "IT":"cheats", "DEFAULT":"cheat"},
+    "COMPLAIN":  {"I":"complain","HE":"complains","SHE":"complains","YOU":"complain","WE":"complain","THEY":"complain","IT":"complains","DEFAULT":"complain"},
+    "SCOLD":     {"I":"scold",  "HE":"scolds",  "SHE":"scolds",  "YOU":"scold", "WE":"scold", "THEY":"scold", "IT":"scolds", "DEFAULT":"scold"},
+    "STOP":      {"I":"stop",   "HE":"stops",   "SHE":"stops",   "YOU":"stop",  "WE":"stop",  "THEY":"stop",  "IT":"stops",  "DEFAULT":"stop"},
+    "LOOK":      {"I":"look",   "HE":"looks",   "SHE":"looks",   "YOU":"look",  "WE":"look",  "THEY":"look",  "IT":"looks",  "DEFAULT":"look"},
 }
 
 # Past tense: verb base → past form
@@ -160,6 +172,9 @@ PAST_TENSE = {
     "TEASE":"teased","STEAL":"stole","SPILL":"spilled","COPY":"copied",
     "HIDE":"hid","HEAR":"heard","FALL":"fell","HURT":"hurt",
     "PAIN":"pained","FEEL":"felt",
+    "BEAT":"beat","FIGHT":"fought","CRY":"cried","SHOUT":"shouted",
+    "BULLY":"bullied","SLAP":"slapped","KICK":"kicked","CHEAT":"cheated",
+    "COMPLAIN":"complained","SCOLD":"scolded","STOP":"stopped","LOOK":"looked",
 }
 
 # REVERSE past-tense map: inflected form → base verb
@@ -369,6 +384,13 @@ class RuleBasedTranslator:
     # ------------------------------------------------------------------
     def _translate(self, tokens: list, original: str = "") -> dict:
 
+        # ── 0. Extract leading vocative (MAAM / SIR / PLEASE) ─────────
+        vocative = None
+        if tokens and tokens[0] in {"MAAM", "MA'AM", "MADAM", "SIR", "PLEASE"}:
+            v = tokens[0]
+            vocative = "Ma'am" if v in {"MAAM", "MA'AM", "MADAM"} else v.capitalize()
+            tokens = tokens[1:]
+
         # ── 1. Extract tense ──────────────────────────────────────────
         tense = "present"
         tense_word = None
@@ -452,8 +474,10 @@ class RuleBasedTranslator:
             sentence += f" {tense_word}"
         sentence += end_punc
 
-        # ── 8. Capitalize ─────────────────────────────────────────────
+        # ── 8. Capitalize & re-attach vocative if any ─────────────────
         sentence = sentence[0].upper() + sentence[1:] if sentence else sentence
+        if vocative:
+            sentence = f"{vocative}, {sentence[0].lower()}{sentence[1:]}" if sentence else vocative
 
         return {
             "translation":   sentence,
