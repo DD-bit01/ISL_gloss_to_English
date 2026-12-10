@@ -1,4 +1,4 @@
-# Comparative Study of Rule-Based, Prompt-Based, and Fine-Tuned Encoder–Decoder Models for Indian Sign Language Gloss-to-English Translation
+# Comparative Study of Rule-Based, Prompt-Based, and Fine-Tuned Encoder–Decoder Models for Bidirectional Indian Sign Language Gloss–English Translation
 
 **Authors:** Md Dilnawaz Ahmad¹, Rina Damdoo¹  
 ¹ Department of Computer Science and Engineering, Indian Institute of Information Technology, Design and Manufacturing (IIITDM) Kurnool, Andhra Pradesh, India  
@@ -8,113 +8,105 @@
 
 ## Abstract
 
-Indian Sign Language (ISL) possesses an independent grammatical structure—frequently exhibiting Subject–Object–Verb (SOV) word order, sentence-initial or sentence-final temporal markers, clause-final negation (`NEG`), and WH-question markers—that differs substantially from English Subject–Verb–Object (SVO) syntax. Direct token-by-token mapping of recognized ISL sign glosses therefore yields ungrammatical and unnatural English text. In this paper, we present the **Phase 3 ISL Gloss-to-English Translation System**, designed specifically for school-level communication and vocabulary. We curate a parallel ISL gloss–English corpus of 254 sentence pairs (expanded from an initial 99-pair benchmark) annotated with tense and sentence type, and conduct a controlled empirical comparison across four translation paradigms: (1) a linguistic **Rule-Based** engine with input normalization, (2) **Few-Shot Prompting** of an instruction-tuned model (`Flan-T5-small`), (3) **Fine-Tuned `Flan-T5-small`** (80M parameters), and (4) **Fine-Tuned `mT5-small`** (300M parameters). Experimental evaluation on held-out test sets using BLEU, chrF, and inference latency demonstrates that the Rule-Based system achieves **70.04 BLEU** and **93.99 chrF** at **0.0 ms** latency on 39 unseen test pairs. Among neural models, fine-tuning `Flan-T5-small` improves BLEU from **5.58** (un-finetuned prompting) to **45.41** (+39.83 BLEU) on a 16-pair test split, while expanding training data from 99 to 254 pairs and tuning the learning rate (`1e-3`) boosts `mT5-small` from **0.72 BLEU** to **19.64 BLEU** (a 27× improvement). Our findings highlight why instruction-tuned models outperform span-corruption multilingual models in low-resource gloss translation and motivate a hybrid neural–linguistic architecture.
+Indian Sign Language (ISL) possesses an independent grammatical structure—frequently exhibiting Subject–Object–Verb (SOV) word order, lexical temporal markers, clause-final negation (`NEG`), and WH-question markers—that differs substantially from English Subject–Verb–Object (SVO) syntax. Direct token-by-token mapping of recognized ISL sign glosses therefore yields ungrammatical English text. In this paper, we present a bidirectional **Phase 3 ISL Gloss–English Translation System** tailored for school-level communication, vocabulary, classroom supplies, and student complaints. We construct a parallel corpus expanded across three stages (**99 → 254 → 1,122 unique pairs**, split 785 train / 168 validation / 169 test) covering 90+ school-domain terms and student complaints, and compare four paradigms: (1) linguistic **Rule-Based** translation (both `ISL → English` and `English → ISL Gloss`), (2) **Few-Shot Prompting** (`Flan-T5-small`), (3) **Fine-Tuned `Flan-T5-small`** (80M parameters, both directions), and (4) **Fine-Tuned `mT5-small`** (300M parameters). On 169 unseen test sentences, scaling the dataset to 1,122 pairs boosts **`Flan-T5-small`** (`ISL → English`) from 45.41 to **80.57 BLEU** (**88.25 chrF**) and **`mT5-small`** from 0.72 to **75.73 BLEU** (**86.21 chrF**), both surpassing the Rule-Based baseline (60.95 BLEU / 86.76 chrF) in BLEU. For reverse **`English → ISL Gloss`** translation (e.g., *"When is your semester examination?"* → `YOUR SEMESTER EXAM WHEN`), Rule-Based achieves **73.49 BLEU / 97.30 chrF** at 0.06 ms latency while Fine-Tuned `Flan-T5-small` achieves **69.37 BLEU / 88.17 chrF**. These results demonstrate how corpus scaling unlocks strong neural generalization even in compact encoder–decoder Transformers.
 
-**Keywords:** Indian Sign Language (ISL), Gloss-to-English Translation, mT5, Flan-T5, Rule-Based NLP, Low-Resource Machine Translation, Assistive Technology.
+**Keywords:** Indian Sign Language (ISL), Bidirectional Gloss Translation, mT5, Flan-T5, Rule-Based NLP, Low-Resource Machine Translation, Assistive Technology.
 
 ---
 
 ## 1. Introduction
 
-Sign language serves as the primary medium of communication for millions of deaf and hard-of-hearing individuals. In India, Indian Sign Language (ISL) is widely used across schools and communities, yet a persistent communication barrier exists between ISL users and non-signers—particularly in classroom environments. Automated ISL translation systems are typically structured as a multi-stage pipeline: Phase 1 addresses isolated alphabet and numeral recognition, Phase 2 performs continuous or isolated word-level sign recognition to emit a sequence of gloss tokens, and **Phase 3** translates those gloss sequences into grammatically well-formed, natural English sentences.
+Sign language serves as the primary medium of communication for millions of deaf and hard-of-hearing individuals. In India, Indian Sign Language (ISL) is widely used across schools and communities, yet a persistent communication barrier exists between ISL users and non-signers—particularly in classroom environments. Automated ISL translation systems are typically structured as a multi-stage pipeline: Phase 1 addresses isolated alphabet and numeral recognition, Phase 2 performs word-level sign recognition to emit a sequence of gloss tokens, and **Phase 3** translates those gloss sequences into grammatically well-formed, natural English sentences (and vice versa for teacher-to-student classroom communication).
 
-A central challenge in Phase 3 is that ISL is not a word-for-word encoding of English. For example, the ISL gloss sequence `YESTERDAY I SCHOOL GO` expresses past time lexically at the start of the utterance, omits the English preposition *"to"*, and places the verb `GO` in sentence-final SOV position. A literal translation (*"Yesterday I school go"*) is ungrammatical, whereas the intended school-level English output is *"I went to school yesterday."* Similarly, negation is often marked post-verbally (`HE SCHOOL GO NEG` → *"He does not go to school."*), and WH-questions place interrogative tokens at the end (`YOU LIVE WHERE` → *"Where do you live?"*).
+A central challenge in Phase 3 is that ISL is not a word-for-word encoding of English. For example, the ISL gloss sequence `YESTERDAY I SCHOOL GO` expresses past time lexically at the start of the utterance, omits the English preposition *"to"*, and places the verb `GO` in sentence-final SOV position. A literal translation (*"Yesterday I school go"*) is ungrammatical, whereas the intended school-level English output is *"I went to school yesterday."* Conversely, an English classroom question such as *"When is your semester examination?"* must drop the copula *"is"*, normalize *"examination"* → `EXAM`, and relocate *"When"* to clause-final position to form the ISL gloss `YOUR SEMESTER EXAM WHEN`. Similarly, negation uses clause-final `NEG` (`HE SCHOOL GO NEG` ↔ *"He does not go to school."*).
 
-Because large-scale, aligned ISL gloss-to-English corpora remain scarce—existing datasets such as ISLTranslate, iSign, and SanketVaani-1K focus primarily on video-to-text or sign recognition—low-resource translation techniques must be carefully benchmarked. In this work, we design, implement, and evaluate a complete Phase 3 translation system comparing rule-based, prompt-based, and fine-tuned sequence-to-sequence models (`Flan-T5-small` and `mT5-small`) under controlled experimental conditions, and deploy the system via an interactive web interface.
+Because aligned, school-vocabulary ISL gloss–English corpora remain scarce—existing datasets such as ISLTranslate, iSign, and SanketVaani-1K focus primarily on video recognition or sentence-level video-to-text—dataset scaling and model selection must be evaluated systematically. In this work, we build a 1,122-pair school-domain corpus (incorporating 90 school terms, daily classroom supplies, and 70 student complaints) and benchmark rule-based, prompt-based, and fine-tuned `Flan-T5-small` and `mT5-small` models across both translation directions.
 
 ---
 
 ## 2. Related Work
 
-Neural machine translation (NMT) for sign language glosses commonly adopts encoder–decoder Transformer architectures. Raffel et al. (2020) introduced the Text-to-Text Transfer Transformer (T5), unifying NLP tasks under a single sequence-to-sequence framework. Xue et al. (2021) extended T5 to **mT5**, a massively multilingual model pretrained on 101 languages using span corruption. Subsequently, Chung et al. (2022) demonstrated that instruction fine-tuning (**Flan-T5**) across 1,800+ tasks substantially improves zero-shot and few-shot generalization even at small parameter scales (80M parameters).
+Neural machine translation (NMT) for sign language glosses commonly adopts encoder–decoder Transformer architectures. Raffel et al. (2020) introduced the Text-to-Text Transfer Transformer (T5), unifying NLP tasks under a single sequence-to-sequence framework [1]. Xue et al. (2021) extended T5 to **mT5**, a multilingual model pretrained on 101 languages using span corruption [2]. Subsequently, Chung et al. (2022) demonstrated that instruction fine-tuning (**Flan-T5**) across 1,800+ tasks substantially improves zero-shot and few-shot generalization even at compact parameter scales (80M parameters) [3].
 
-In the Indian Sign Language domain, prior resources such as SanketVaani-1K, iSign, and ISLTranslate have advanced sign video recognition and sentence-level translation, yet aligned, school-vocabulary gloss-to-English datasets remain limited. Consequently, comparing deterministic linguistic rules against low-resource fine-tuning of pretrained encoder–decoder models is essential before selecting a production architecture.
+In the ISL domain, prior resources such as SanketVaani-1K, iSign, and ISLTranslate have advanced video sign recognition, yet clean bidirectional gloss–English benchmarks for school communication remain limited. Our work bridges this gap by evaluating how corpus scaling from 99 to 1,122 pairs transforms neural convergence for both `Flan-T5-small` and `mT5-small`.
 
 ---
 
-## 3. Dataset Construction
+## 3. Dataset Construction & Scaling
 
-To evaluate all approaches on school-level communication, we constructed a parallel ISL gloss–English dataset (`isl_dataset.csv`) annotated with `gloss`, `english`, `tense` (`present`, `past`, `future`), and `sentence_type` (`statement`, `question`, `negative`).
+We constructed a parallel ISL gloss–English corpus (`isl_dataset.csv`) annotated with `gloss`, `english`, `tense` (`present`, `past`, `future`), and `sentence_type` (`statement`, `question`, `negative`). To study the impact of data scale under identical 70% / 15% / 15% splits (seed 42), we expanded the corpus across three stages:
 
-- **Initial Benchmark (99 pairs):** Split 70% / 15% / 15% (seed 42) into **69 training**, **14 validation**, and **16 test** pairs.
-- **Expanded Corpus (254 pairs):** To mitigate neural underfitting—particularly for larger multilingual models—we expanded the corpus to **254 pairs**, split into **177 training**, **38 validation**, and **39 test** pairs.
+1. **Stage 1 (99 pairs):** 69 train / 14 validation / 16 test — foundational SOV, tense, NEG, and WH patterns.
+2. **Stage 2 (254 pairs):** 177 train / 38 validation / 39 test — expanded pronoun, verb, and location coverage.
+3. **Stage 3 (1,122 pairs):** **785 train / 168 validation / 169 test** — incorporates **90 school-domain terms** (classroom, headmaster, blackboard, timetable, assignment, semester, prefect, counsellor, first aid, etc.), everyday student supplies (eraser, sharpener, scale, notebook, water bottle, uniform), classroom permission requests, and **70 student complaints** (peer behavior, broken fans/lights/desks, academic difficulties, and health issues).
 
-| Tense / Type | Example ISL Gloss | Target English |
+| Category | Example ISL Gloss | Target English |
 |---|---|---|
-| Present Statement | `I SCHOOL GO` | I go to school. |
 | Past Statement | `YESTERDAY I SCHOOL GO` | I went to school yesterday. |
-| Future Statement | `TOMORROW I SCHOOL GO` | I will go to school tomorrow. |
-| 3rd-Person Agreement | `HE FOOD EAT` | He eats food. |
-| WH-Question | `YOU LIVE WHERE` | Where do you live? |
-| Negation | `HE SCHOOL GO NEG` | He does not go to school. |
-| Stative Predicate | `SHE HAPPY` | She is happy. |
+| Future Statement | `TOMORROW WE PEN BORROW` | We will borrow a pen tomorrow. |
+| WH-Question | `YOUR SEMESTER EXAM WHEN` | When is your semester examination? |
+| Negation | `HE FOLDER BRING NEG` | He does not bring a folder. |
+| Student Complaint | `CLASSROOM FAN WORK NEG` | The classroom fan does not work. |
+| Health Complaint | `I HEADACHE HAVE` | I have a headache. |
 
 ---
 
 ## 4. Methodology
 
-### 4.1 Rule-Based Linguistic Translator
-Our rule-based engine (`RuleBasedTranslator`) executes a deterministic pipeline:
-1. **Input Normalization:** Converts tokens to uppercase, maps negation variants (`NOT`, `DON'T`, `DID NOT`) to `NEG` (preserving past tense from `DID`), maps inflected past forms (`ATE` → `EAT`, `WENT` → `GO`) to base lemmas, and strips redundant auxiliaries while preserving content uses of `HAVE` and `DO` (e.g., `I DO THAT YESTERDAY` → *"I did that yesterday."*).
-2. **Feature Extraction:** Identifies temporal markers (`YESTERDAY`, `TODAY`, `TOMORROW`), `NEG`, and WH-words (`WHERE`, `WHAT`, `WHO`, `WHEN`, `HOW`).
-3. **SVO Reordering & Realization:** Extracts subject and final verb, applies subject–verb agreement and irregular past conjugation across 50+ verbs, inserts `"to"` before location nouns with motion verbs and `"a/an"` before countable nouns, and handles stative `BE` predicates.
+### 4.1 Rule-Based Linguistic Translators (Bidirectional)
+- **`ISL → English` (`RuleBasedTranslator`):** Performs (1) input normalization (mapping `NOT`/`DID NOT` → `NEG`, lemmatizing past verbs such as `ATE` → `EAT`, preserving content uses of `HAVE` and `DO`), (2) temporal, `NEG`, and WH-feature detection, and (3) SVO reordering, subject–verb agreement across 75+ verbs, article (`a/an`) and preposition (`to`) insertion, and stative `BE` realization.
+- **`English → ISL Gloss` (`EnglishToGlossTranslator`):** Expands contractions (`doesn't` → `DOES NOT`), strips articles (`a/an/the`), copula/auxiliaries (`is/am/are/do/does/did/will`), and prepositions (`to/at/in/on`) while preserving content `DO`/`HAVE`, normalizes nouns (`examination` → `EXAM`), lemmatizes verbs (`went` → `GO`), and reorders SVO into `[TIME] + [SUBJECT] + [OBJECTS] + [VERB] + [WH] + [NEG]`. For example, *"When is your semester examination?"* yields `YOUR SEMESTER EXAM WHEN`.
 
 ### 4.2 Fine-Tuned Encoder–Decoder Models (`Flan-T5-small` & `mT5-small`)
-We fine-tuned two pretrained sequence-to-sequence models using PyTorch and Hugging Face `Seq2SeqTrainer`:
-- **`google/flan-t5-small` (~80M parameters):** Prefix `"Translate the following Indian Sign Language gloss sequence to natural English: "`, trained for **20 epochs** (`batch_size=8`, `lr=5e-4`, AdamW, warmup 10 steps, weight decay 0.01).
-- **`google/mt5-small` (~300M parameters):** Prefix `"translate ISL gloss to English: "`, evaluated in two runs:
-  - *Run 1 (99 pairs):* 12 epochs, `batch_size=8`, `lr=5e-4`.
-  - *Run 2 (254 pairs):* 20 epochs, `batch_size=16`, `lr=1e-3`.
-
-In all runs, target padding tokens were masked with `-100` in the label tensor so cross-entropy loss was computed solely over valid English tokens, and the checkpoint with lowest validation loss was retained. Inference used beam search (`num_beams=4`).
+We fine-tuned pretrained sequence-to-sequence models using PyTorch and Hugging Face `Seq2SeqTrainer` with AdamW, warmup of 10 steps, weight decay 0.01, `-100` padding masking on target labels, `max_length=48`, and beam search (`num_beams=4`):
+- **`Flan-T5-small` (80M, `ISL → English`):** Trained on 785 pairs for **10 epochs** (`batch_size=16`, `lr=5e-4`).
+- **`Flan-T5-small` (80M, `English → ISL Gloss`):** Trained on 785 reversed pairs for **10 epochs** (`batch_size=16`, `lr=5e-4`).
+- **`mT5-small` (300M, `ISL → English`):** Evaluated across all three dataset scales: Stage 1 (12 epochs, `lr=5e-4`), Stage 2 (20 epochs, `lr=1e-3`), and Stage 3 on 785 pairs (10 epochs, `batch_size=16`, `lr=1e-3`).
 
 ### 4.3 Prompt-Based Baseline
-To measure zero-training capability, `PromptTranslator` queries un-finetuned `google/flan-t5-small` with a 7-example few-shot prompt specifying SOV-to-SVO reordering, tense rules, and negation handling.
-
-### 4.4 English-to-ISL-Gloss Translation Analysis
-To support bidirectional classroom communication (enabling teachers and non-signers to convert natural English into ISL glosses), we implemented `EnglishToGlossTranslator` (`src/english_to_gloss.py`). Its pipeline performs: (1) contraction expansion (`doesn't` → `DOES NOT`) and punctuation removal, (2) tense, negation, and WH-question detection, (3) removal of English-specific function words (articles `a/an/the`, copula/auxiliaries `is/am/are/do/does/did/will`, and prepositions `to/at/in/on`) while preserving content uses of `HAVE` and `DO`, (4) lexical normalization (e.g., `EXAMINATION` → `EXAM`) and verb lemmatization (`went` → `GO`, `eats` → `EAT`), and (5) structural reordering from English SVO to ISL `[TIME] + [SUBJECT] + [OBJECTS] + [VERB] + [WH] + [NEG]`.
-
-For example, *"When is your semester examination?"* strips `"is"`, maps `"examination"` → `EXAM`, and relocates `"When"` to clause-final position, producing **`YOUR SEMESTER EXAM WHEN`**. Similarly, *"I went to school yesterday."* maps `"went"` → `GO`, drops `"to"`, and front-shifts `"yesterday"` to yield **`YESTERDAY I SCHOOL GO`**.
+`PromptTranslator` evaluates un-finetuned `google/flan-t5-small` with a 7-example few-shot prompt specifying SOV-to-SVO reordering, tense, and negation rules.
 
 ---
 
 ## 5. Experimental Results & Discussion
 
-All models were evaluated on held-out unseen test splits using corpus **BLEU** (Papineni et al., 2002), **chrF** (Popović, 2015), and average inference latency (ms/sentence) on CPU.
+All approaches were evaluated on held-out unseen test splits using corpus **BLEU** [4], **chrF** [5], and average CPU inference latency.
 
-### 5.1 Training Convergence
-- **`Flan-T5-small` (99 pairs, 20 epochs):** Training loss converged from **3.437** to **0.011**; validation loss dropped from **1.072** to **1.005** (best **0.8316** at Epoch 2) in **1,138.6 s**.
-- **`mT5-small` Run 1 (99 pairs, 12 epochs, `lr=5e-4`):** Training loss dropped from **29.60** to **5.353**; validation loss only reached **3.334** in **1,559.2 s**.
-- **`mT5-small` Run 2 (254 pairs, 20 epochs, `lr=1e-3`):** Training loss dropped from **25.51** to **1.296**; validation loss improved from **15.39** to **1.851** in **14,915.5 s**.
+### 5.1 Training Convergence on the 1,122-Pair Corpus (785 Train / 168 Val)
+- **`Flan-T5-small` (`ISL → English`):** Validation loss dropped to **0.2505** (Ep. 6) and **0.2612** (Ep. 10), with final training loss **0.0208** (vs. 1.005 val loss on 99 pairs).
+- **`Flan-T5-small` (`English → ISL Gloss`):** Final training loss reached **0.0544** and validation loss dropped to **0.3436**.
+- **`mT5-small` (`ISL → English`):** Validation loss improved dramatically from **3.334** (Stage 1, 99 pairs) and **1.851** (Stage 2, 254 pairs) down to **0.6137** (Stage 3, 785 train pairs), with training loss reaching **0.0981–0.1396**.
 
-### 5.2 Quantitative Evaluation
+### 5.2 Quantitative Evaluation Across Dataset Scales
 
-| Approach | Dataset / Test Split | BLEU | chrF | Avg Latency (ms) |
-|---|---|---:|---:|---:|
-| **Rule-Based** | 99 pairs / 16 test | 63.73 | 97.04 | **0.0** |
-| **Rule-Based** | 254 pairs / 39 test | **70.04** | **93.99** | **0.0** |
-| **Flan-T5-small (Fine-Tuned)** | 99 pairs / 16 test | **45.41** | **72.02** | 565.2 |
-| **mT5-small (Fine-Tuned, Run 1)** | 99 pairs / 16 test | 0.72 | 18.48 | 1,342.1 |
-| **mT5-small (Fine-Tuned, Run 2)** | 254 pairs / 39 test | **19.64** | **43.96** | 1,272.2 |
-| **Prompt-Based (Un-finetuned)** | 99 pairs / 16 test | 5.58 | 56.54 | 1,397.9 |
-| **English → ISL Gloss (Rule-Based)** | 254 pairs / 39 test | **61.72** | **99.41** | **0.03** |
+| Direction | Approach | Dataset / Test Split | BLEU | chrF | Avg Latency (ms) |
+|---|---|---|---:|---:|---:|
+| ISL → EN | Prompt-Based (Un-finetuned `Flan-T5`) | 99 pairs / 16 test | 5.58 | 56.54 | 1,397.9 |
+| ISL → EN | `mT5-small` (Run 1, `lr=5e-4`) | 99 pairs / 16 test | 0.72 | 18.48 | 1,342.1 |
+| ISL → EN | `mT5-small` (Run 2, `lr=1e-3`) | 254 pairs / 39 test | 19.64 | 43.96 | 1,272.2 |
+| ISL → EN | `Flan-T5-small` (Run 1) | 99 pairs / 16 test | 45.41 | 72.02 | 565.2 |
+| ISL → EN | Rule-Based (`RuleBasedTranslator`) | 1,122 pairs / 169 test | 60.95 | 86.76 | **0.0** |
+| ISL → EN | **`mT5-small` (Run 3, `lr=1e-3`)** | **1,122 pairs / 169 test** | **75.73** | **86.21** | 1,739.6 |
+| ISL → EN | **`Flan-T5-small` (Run 2)** | **1,122 pairs / 169 test** | **80.57** | **88.25** | 734.2 |
+| EN → ISL | **`Flan-T5-small` (`flan_t5_en2gloss`)** | **1,122 pairs / 169 test** | **69.37** | **88.17** | 962.1 |
+| EN → ISL | **Rule-Based (`EnglishToGlossTranslator`)** | **1,122 pairs / 169 test** | **73.49** | **97.30** | **0.06** |
 
 ### 5.3 Key Findings
-1. **Fine-Tuning vs. Prompting:** Un-finetuned `Flan-T5-small` (5.58 BLEU) frequently echoed uppercase gloss tokens. Fine-tuning on just 69 pairs raised BLEU to **45.41** (+39.83 BLEU), proving effective task adaptation.
-2. **Flan-T5 vs. mT5 in Low-Resource Regimes:** `Flan-T5-small` (80M, instruction-pretrained) converged rapidly from initial loss `3.437`, whereas `mT5-small` (300M, span-corruption-pretrained with a 250K multilingual vocabulary) started at `29.60` loss and underfit on 69 pairs (0.72 BLEU). Expanding the dataset to 254 pairs and raising the learning rate to `1e-3` yielded a **27× BLEU gain** (0.72 → 19.64 BLEU) for `mT5-small`.
-3. **Rule-Based Dominance on Structured Grammar:** Deterministic rules achieved **70.04 BLEU** and **93.99 chrF** at **0.0 ms** latency, making a hybrid rule–neural pipeline optimal for school-level deployment.
+1. **Impact of Dataset Scaling on Neural Models:** Increasing the corpus from 99 to 1,122 pairs transformed both neural models: `Flan-T5-small` rose from **45.41 → 80.57 BLEU** (+35.16 BLEU), and `mT5-small` rose from **0.72 → 19.64 → 75.73 BLEU** (+75.01 BLEU), allowing both fine-tuned Transformers to outperform the Rule-Based baseline (`60.95 BLEU`) in `ISL → English` translation by generating missing articles and copulas (e.g., `BLACKBOARD VERY DIRTY` → *"The blackboard is very dirty."*).
+2. **`Flan-T5-small` vs. `mT5-small`:** `Flan-T5-small` (80M params) consistently outperforms `mT5-small` (300M params) in both accuracy (**80.57 vs. 75.73 BLEU**) and inference speed (**734 ms vs. 1,740 ms**), confirming that instruction pretraining provides a stronger inductive bias than span corruption for compact sign-gloss translation.
+3. **Bidirectional Symmetry (`English → ISL Gloss`):** For reverse translation, deterministic rules achieve **73.49 BLEU / 97.30 chrF** at 0.06 ms, while fine-tuned `Flan-T5-small` reaches **69.37 BLEU / 88.17 chrF** and accurately maps unseen classroom questions such as *"When is your semester examination?"* → `YOUR SEMESTER EXAM WHEN`.
 
 ---
 
 ## 6. System Deployment
 
-The translation module was packaged into a four-page Streamlit web application (*Translate*, *Dataset Explorer*, *Evaluate*, and *About*) with a high-contrast monochrome interface, deployed both locally (serving all four engines) and on Streamlit Community Cloud (`islglosstoenglish.streamlit.app`) for real-time accessibility.
+The bidirectional translation system is deployed via a four-page Streamlit web application (*Translate*, *Dataset*, *Evaluate*, *About*) supporting both `ISL Gloss → English` and `English → ISL Gloss` locally (all fine-tuned neural and rule-based engines) and on Streamlit Community Cloud (`islglosstoenglish.streamlit.app`).
 
 ---
 
 ## 7. Conclusion & Future Work
 
-We presented a comparative study of rule-based, prompt-based, and fine-tuned encoder–decoder approaches for ISL Gloss-to-English translation. Results demonstrate that instruction-tuned `Flan-T5-small` outperforms `mT5-small` under low-resource constraints, while expanding training data from 99 to 254 pairs substantially improves `mT5-small` convergence. Future work will focus on validating an expanded 1,000+ pair corpus with ISL educators, integrating directly with Phase 2 video-based gloss recognition, and adding Text-to-Speech (TTS) output for classroom deployment.
+We presented a bidirectional Phase 3 ISL Gloss–English translation system evaluated across 1,122 school-domain parallel pairs. Experimental results prove that scaling training data from 99 to 1,122 pairs enables fine-tuned `Flan-T5-small` (**80.57 BLEU**) and `mT5-small` (**75.73 BLEU**) to surpass rule-based `ISL → English` translation (**60.95 BLEU**), while rule-based `English → ISL Gloss` achieves **73.49 BLEU / 97.30 chrF** alongside `Flan-T5-small` (**69.37 BLEU**). Future work will validate the dataset with ISL educators, integrate directly with Phase 2 sign recognition, and incorporate Text-to-Speech (TTS) audio playback.
 
 ---
 
