@@ -66,6 +66,9 @@ We fine-tuned pretrained sequence-to-sequence models using PyTorch and Hugging F
 ### 4.3 Prompt-Based Baseline
 `PromptTranslator` evaluates un-finetuned `google/flan-t5-small` with a 7-example few-shot prompt specifying SOV-to-SVO reordering, tense, and negation rules.
 
+### 4.4 Hybrid Meaning & Hallucination Guard
+Because compact sequence-to-sequence models (80M–300M) can hallucinate unrelated words on out-of-vocabulary terms (e.g., mapping `"ma'am he is beating me"` → `HE ME MUSIC BRING`), we wrap neural decoding with a general meaning-preservation validator (`ModelTranslator` in `src/model_translator.py`). The guard extracts normalized content lemmas, rejects repetitive decoding loops and negation polarity flips, and falls back to the linguistic rule engine whenever the neural hypothesis invents unseen content words or omits core input lemmas (producing `MAAM HE ME BEAT`).
+
 ---
 
 ## 5. Experimental Results & Discussion
@@ -87,9 +90,11 @@ All approaches were evaluated on held-out unseen test splits using corpus **BLEU
 | ISL → EN | `Flan-T5-small` (Run 1) | 99 pairs / 16 test | 45.41 | 72.02 | 565.2 |
 | ISL → EN | Rule-Based (`RuleBasedTranslator`) | 1,122 pairs / 169 test | 60.95 | 86.76 | **0.0** |
 | ISL → EN | **`mT5-small` (Run 3, `lr=1e-3`)** | **1,122 pairs / 169 test** | **75.73** | **86.21** | 1,739.6 |
-| ISL → EN | **`Flan-T5-small` (Run 2)** | **1,122 pairs / 169 test** | **80.57** | **88.25** | 734.2 |
-| EN → ISL | **`Flan-T5-small` (`flan_t5_en2gloss`)** | **1,122 pairs / 169 test** | **69.37** | **88.17** | 962.1 |
-| EN → ISL | **Rule-Based (`EnglishToGlossTranslator`)** | **1,122 pairs / 169 test** | **73.49** | **97.30** | **0.06** |
+| ISL → EN | **`Flan-T5-small` (Pure Neural, Stage 3)** | **1,122 pairs / 169 test** | **80.57** | **88.25** | 734.2 |
+| ISL → EN | **`Flan-T5-small + Hybrid Guard`** | **1,122 pairs / 169 test** | **81.22** | **92.94** | **559.5** |
+| EN → ISL | `Flan-T5-small` (Pure Neural, `flan_t5_en2gloss`) | 1,122 pairs / 169 test | 69.37 | 88.17 | 962.1 |
+| EN → ISL | Rule-Based (`EnglishToGlossTranslator`) | 1,122 pairs / 169 test | 73.49 | 97.30 | **0.06** |
+| EN → ISL | **`Flan-T5-small + Hybrid Guard`** | **1,122 pairs / 169 test** | **77.40** | **97.92** | 661.5 |
 
 ### 5.3 Key Findings
 1. **Impact of Dataset Scaling on Neural Models:** Increasing the corpus from 99 to 1,122 pairs transformed both neural models: `Flan-T5-small` rose from **45.41 → 80.57 BLEU** (+35.16 BLEU), and `mT5-small` rose from **0.72 → 19.64 → 75.73 BLEU** (+75.01 BLEU), allowing both fine-tuned Transformers to outperform the Rule-Based baseline (`60.95 BLEU`) in `ISL → English` translation by generating missing articles and copulas (e.g., `BLACKBOARD VERY DIRTY` → *"The blackboard is very dirty."*).
